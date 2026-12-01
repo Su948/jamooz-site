@@ -57,6 +57,7 @@ export const jmz807p: ProductDetailConfig = {
     { item: "Rated Input", value: "5 V / 2 A; USB-C charging", status: "Confirmed" },
     { item: "Controls", value: "Three-button side panel", status: "Confirmed" },
     { item: "Product Size", value: "300 × 270 × 130 mm", status: "Confirmed" },
+    { item: "Net Weight", value: "1 kg", status: "Confirmed" },
     { item: "Rear Strap", value: "Adjustable woven strap and buckle", status: "Confirmed" },
   ],
   inquiryCopy: "Tell us your quantity, target market and branding or packaging requirements. Our team will confirm the final commercial terms with your quotation.",

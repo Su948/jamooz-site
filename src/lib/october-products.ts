@@ -62,7 +62,7 @@ export const jmzCspl003: ProductDetailConfig = {
   featuresIntro:'The supplied product notes describe bidirectional kneading, two intensity settings and separately controlled warmth.',
   features:[{title:'Four-point kneading',copy:'Four contacts work beneath the knitted surface to create a coordinated kneading rhythm.'},{title:'Choose the intensity',copy:'Two intensity levels and forward or reverse operation offer different kneading feels.'},{title:'Independent warmth',copy:'Use the dedicated heat button to add or switch off warmth.'},{title:'Compact cordless design',copy:'A 2000mAh battery, three-button panel and removable cover support everyday use and care.'}],
   specsIntro:'Electrical and dimensional values follow the supplied product information. Packaging weight, packing dimensions and final commercial terms are available on request.',
-  specs:specs([['Model','JMZ-CSPL003'],['Functions','Kneading / heating'],['Charging Input','DC 5 V / 2 A'],['Battery Voltage','DC 7.4 V'],['Battery Capacity','2000mAh'],['Rated Power','20 W'],['Control','Physical buttons'],['Product Size','330 × 232 × 85 mm']]),relatedLinks,inquiryCopy,
+  specs:specs([['Model','JMZ-CSPL003'],['Functions','Kneading / heating'],['Charging Input','DC 5 V / 2 A'],['Battery Voltage','DC 7.4 V'],['Battery Capacity','2000mAh'],['Rated Power','20 W'],['Control','Physical buttons'],['Product Size','330 × 232 × 85 mm'],['Net Weight','1.1 kg'],['Color Box Size','330 × 240 × 130 mm']]),relatedLinks,inquiryCopy,
 };
 
 export const jmz727: ProductDetailConfig = {

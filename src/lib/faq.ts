@@ -139,6 +139,21 @@ export const productFaqs: Record<string, readonly FaqEntry[]> = {
       question: "What is the price and MOQ?",
       answer: "Volume prices range from US$8.40–9.40 per piece, with MOQ 50 pcs. A sample is US$14.",
     },
+    {
+      question: "What should I confirm before ordering a sample?",
+      answer: "Specify JMZ-903, your delivery country and any branding or packaging requirements. Ask our team to confirm the sample configuration, included accessories, packaging and shipping cost before payment. The published sample price is US$14; final terms are confirmed with your quotation.",
+      link: { label: "Request a JMZ-903 sample", href: "#inquiry" },
+    },
+    {
+      question: "Can I customize the logo, color and packaging?",
+      answer: "Logo printing, custom color and color-box orders start from 500 pcs; corrugated-box customization starts from 300 pcs. Send your artwork and target quantity. Changes to the structure or functions require a separate feasibility review and quotation.",
+      link: { label: "Review the OEM / ODM process", href: "/oem-odm" },
+    },
+    {
+      question: "How can I request documents for my destination market?",
+      answer: "Send the JMZ-903 model, intended configuration and destination country with your inquiry. Our team will confirm the available specifications and applicable reports for that configuration. Review our manufacturing evidence as a starting point; each document has its own scope.",
+      link: { label: "Review manufacturing evidence", href: "/oem-odm#manufacturing-evidence" },
+    },
   ],
 };
 

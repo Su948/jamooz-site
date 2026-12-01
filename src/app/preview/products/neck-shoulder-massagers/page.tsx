@@ -26,6 +26,7 @@ const products = [
   jmz729s, jmz807p, jmz706h, jmz706w, jmz801, jmzCspl002, jmzCspl003, jmzCspl005,
 ];
 const spec = (p: typeof products[number], names: string[]) => p.specs.find(s => names.includes(s.item) && s.status === 'Confirmed')?.value ?? 'Confirm with sample';
+const optionalSpec = (p: typeof products[number], names: string[]) => p.specs.find(s => names.includes(s.item) && s.status === 'Confirmed')?.value;
 const price = (p: typeof products[number]) => p.customPricing ? 'Custom Quote' : p.priceRange;
 const breadcrumbItems = [
   { name: 'Home', href: '/' },
@@ -72,8 +73,12 @@ export default function NeckCategoryPreview({ showPreviewNotice = true }: { show
       ['03','Pillow formats','729S / 807P / 801 / CSPL002 / CSPL003 / CSPL005','Compare pillow dimensions, contact layout and support. A smaller format or larger battery alone does not establish a better experience.'],
     ].map(([n,title,models,copy])=><div key={n} className="border-t border-violet-300 pt-5"><span className="text-xs text-violet-600">{n}</span><h3 className="mt-3 text-xl font-semibold">{title}</h3><p className="mt-2 text-xs font-semibold text-violet-600">{models}</p><p className="mt-3 text-sm leading-7 text-zinc-600">{copy}</p></div>)}</div></div></section>
 
-    <section id="compare" className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"><p className="text-xs font-bold uppercase tracking-widest text-violet-600">Side by side</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">A clearer shortlist.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-600">Use the confirmed specifications below to shortlist samples. Unlisted details require confirmation and do not mean that a function is absent.</p>
-      <div className="mt-7 grid gap-3 md:grid-cols-2">{products.map(p=><div key={p.slug} className="rounded-2xl border border-violet-100 bg-white p-5"><Link href={`/products/${p.slug}`} className="text-sm font-bold text-violet-700">{p.model} →</Link><dl className="mt-4 grid grid-cols-[90px_1fr] gap-x-4 gap-y-3 text-xs leading-6"><dt className="text-zinc-500">Functions</dt><dd>{p.badges.slice(0,3).join(' / ')}</dd><dt className="text-zinc-500">Controls</dt><dd>{spec(p,['Controls','Control','Control Method'])}</dd><dt className="text-zinc-500">Product size</dt><dd>{spec(p,['Product Size','Product Dimensions','Dimensions'])}</dd></dl></div>)}</div>
+    <section id="compare" className="mx-auto max-w-[1280px] scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16"><p className="text-xs font-bold uppercase tracking-widest text-violet-600">Side by side</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">A clearer shortlist.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-600">Use the confirmed specifications below to shortlist samples. Battery, net weight and color-box details are shown where available. Unlisted details require confirmation and do not mean that a function is absent. Confirm final packing and shipping weight with your quotation.</p>
+      <div className="mt-7 grid gap-3 md:grid-cols-2">{products.map(p=><div key={p.slug} className="rounded-2xl border border-violet-100 bg-white p-5"><Link href={`/products/${p.slug}`} className="text-sm font-bold text-violet-700">{p.model} →</Link><dl className="mt-4 grid grid-cols-[90px_1fr] gap-x-4 gap-y-3 text-xs leading-6"><dt className="text-zinc-500">Functions</dt><dd>{p.badges.slice(0,3).join(' / ')}</dd><dt className="text-zinc-500">Controls</dt><dd>{spec(p,['Controls','Control','Control Method'])}</dd><dt className="text-zinc-500">Product size</dt><dd>{spec(p,['Product Size','Product Dimensions','Dimensions'])}</dd>{[
+        ['Battery / charging', optionalSpec(p, ['Power Source', 'Battery', 'Battery / Charging', 'Battery Capacity'])],
+        ['Net weight', optionalSpec(p, ['Net Weight'])],
+        ['Color box', optionalSpec(p, ['Color Box Size', 'Color Box'])],
+      ].filter(([, value]) => value).map(([label, value]) => <div key={label} className="contents"><dt className="text-zinc-500">{label}</dt><dd className="min-w-0 break-words">{value}</dd></div>)}</dl></div>)}</div>
     </section>
 
     <section className="mx-auto max-w-[1280px] px-5 pb-4 sm:px-8">
