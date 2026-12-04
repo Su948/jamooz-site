@@ -181,8 +181,8 @@ export default function Jmz702PreviewPage() {
             <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#a9c4e4]">Factory inquiry</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[44px]">Interested in JMZ-702?</h2>
             <p className="mt-5 max-w-lg leading-7 text-white/68">Tell us your quantity, target market and customization requirements. Our team will prepare the next-step product and quotation details.</p>
-            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border border-white/12 bg-white">
-              <Image src="/products/jmz-702/JMZ-702-01-home-card.webp" alt="JMZ-702 heated vibration egg massage chair" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-contain" />
+            <div className="mt-8 overflow-hidden rounded-3xl">
+              <Image src="/products/jmz-702/JMZ-702-01-home-card.webp" alt="JMZ-702 heated vibration egg massage chair" width={1200} height={900} sizes="(min-width: 1024px) 38vw, 100vw" className="block h-auto w-full" />
             </div>
             <div className="mt-5 rounded-2xl border border-white/12 bg-white/[0.06] p-5">
               <p className="text-xs font-black uppercase tracking-[0.14em] text-[#a9c4e4]">Model</p>
