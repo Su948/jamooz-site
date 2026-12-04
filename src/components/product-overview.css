@@ -108,3 +108,36 @@
  .product-overview-compact .regional-price-card > div:first-child { display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:12px; }
  .product-overview-compact .regional-price-card > div:first-child .text-3xl { font-size:23px; white-space:nowrap; }
 }
+
+/* Mobile-only purchase summary. The approved desktop overview stays unchanged. */
+.product-mobile-purchase { display: none; }
+@media (max-width: 1023px) {
+  .product-overview-compact > div { gap: 16px; }
+  .product-overview-compact [aria-label$="product image gallery"] > div:first-child { height: clamp(200px, 30svh, 280px); aspect-ratio: auto; }
+  .product-overview-compact [aria-label$="product image gallery"] > div:last-child button { width: 44px; height: 44px; }
+  .product-overview-details { display: flex; flex-direction: column; }
+  .product-overview-details > * { order: 4; }
+  .product-overview-details > p:first-child { order: 0; font-size: 10px; letter-spacing: .12em; }
+  .product-overview-details > h1 { order: 1; font-size: 25px; line-height: 1.15; margin-top: 6px; }
+  .product-overview-details > .product-mobile-purchase { display: block; order: 2; margin-top: 12px; }
+  .product-overview-details > h1 + p { order: 3; }
+  .product-mobile-purchase > p:first-child { font-size: 21px; }
+  .product-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .product-mobile-actions a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid #244f82; border-radius: 24px; font-size: 14px; font-weight: 700; color: #244f82; background: white; }
+  .product-mobile-actions a:first-child { color: white; background: #244f82; }
+  .product-inquiry { padding-block: 28px; }
+  .product-inquiry > div { gap: 20px; }
+  .product-inquiry-selected { display: none; }
+}
+
+/* Match each photo's native ratio; no letterboxing or product/text cropping. */
+.product-overview-compact [aria-label$="product image gallery"] > .product-gallery-frame:first-child {
+  height: auto;
+  --gallery-height-limit: clamp(280px, 50vh, 440px);
+}
+@media (max-width: 1023px) {
+  .product-overview-compact [aria-label$="product image gallery"] > .product-gallery-frame:first-child {
+    height: auto;
+    --gallery-height-limit: 280px;
+  }
+}

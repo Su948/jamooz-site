@@ -16,6 +16,8 @@ export default function FloatingContactActions() {
     buildWhatsAppInquiryMessage({ sourcePage: pathname }),
   );
   const showQuoteButton = pathname !== "/rfq";
+  // Product-page forms already include the current model and source page.
+  const quoteHref = /^\/products\/jmz-[a-z0-9]+\/?$/i.test(pathname) ? "#inquiry" : "/rfq";
 
   return (
     <div
@@ -39,7 +41,7 @@ export default function FloatingContactActions() {
 
       {showQuoteButton ? (
         <Link
-          href="/rfq"
+          href={quoteHref}
           data-analytics-location="floating_contact"
           aria-label="Request a free quote"
           className="pointer-events-auto inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-black text-white shadow-[0_12px_30px_rgba(101,45,190,0.32)] ring-1 ring-white/70 transition duration-200 hover:-translate-y-1 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300 sm:px-7 sm:text-base"

@@ -12,11 +12,12 @@ type ProductGalleryProps = {
 
 export default function ProductGallery({ model, images, showSourceLabel = true }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
   const active = images[activeIndex];
 
   return (
     <div className="min-w-0" aria-label={`${model} product image gallery`}>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#dfe5ee] bg-white">
+      <div className="product-gallery-frame relative overflow-hidden rounded-3xl" style={{ aspectRatio: ratios[active.src] ?? 4 / 3, width: `min(100%, calc(var(--gallery-height-limit, 440px) * ${ratios[active.src] ?? 4 / 3}))`, marginInline: "auto" }}>
         <Image
           key={active.src}
           src={active.src}
@@ -25,6 +26,7 @@ export default function ProductGallery({ model, images, showSourceLabel = true }
           preload={activeIndex === 0}
           sizes="(min-width: 1024px) 52vw, 100vw"
           className="object-contain"
+          onLoad={event => { const img = event.currentTarget; if (img.naturalWidth && img.naturalHeight) setRatios(previous => ({ ...previous, [active.src]: img.naturalWidth / img.naturalHeight })); }}
         />
         {showSourceLabel && <span className="absolute left-4 top-4 rounded-full border border-white/80 bg-white/92 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-[#24456f] shadow-sm backdrop-blur">
           Supplied product image

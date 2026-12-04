@@ -72,13 +72,22 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
           </div>
           <ProductGallery model={product.model} images={product.gallery} showSourceLabel={false} />
 
-          <div className="min-w-0">
+          <div className="product-overview-details min-w-0">
             <p className={sectionLabel}>{product.model} · {product.eyebrow}</p>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-[#17243a] sm:text-5xl lg:text-[58px]">{compact ? "Electric Cupping Massager with Heat & EMS" : product.name}</h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-[#607086] sm:text-lg sm:leading-8">{compact ? "Rechargeable cupping and gua sha device with independently adjustable suction, warming and EMS." : product.description}</p>
 
             <div className="mt-7 flex flex-wrap gap-2">
               {product.badges.map((badge) => <span key={badge} className="rounded-full border border-[#ccd8e6] bg-white/85 px-3.5 py-2 text-xs font-bold text-[#24456f]">{badge}</span>)}
+            </div>
+
+            <div className="product-mobile-purchase">
+              <p className="font-bold text-[#244f82]">{product.regionalPricing ? "Market pricing below" : product.customPricing ? "Custom Quote" : product.priceRange}</p>
+              <p className="mt-1 text-sm text-[#334055]">{product.moq}</p>
+              <div className="product-mobile-actions">
+                <a href="#inquiry">Request a Quote</a>
+                <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp Us</a>
+              </div>
             </div>
 
             {product.regionalPricing ? <RegionalPricingCard config={product.regionalPricing} moq={product.moq} samplePrice={product.samplePrice} leadTime={product.leadTime} /> : <div className="product-overview-price mt-8 rounded-2xl border border-white/85 bg-white/82 p-5 shadow-[0_20px_55px_rgba(38,67,105,0.09)] backdrop-blur sm:p-6">
@@ -172,13 +181,13 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
 
       <RelatedProducts items={relatedProducts} guides={category?.guides ?? []} />
 
-      <section id="inquiry" className="scroll-mt-24 bg-[#172b48] py-20 text-white sm:py-24">
+      <section id="inquiry" className="product-inquiry scroll-mt-24 bg-[#172b48] py-20 text-white sm:py-24">
         <div className={`${shell} grid gap-12 lg:grid-cols-[.82fr_1.18fr]`}>
           <div>
             <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#a9c4e4]">Factory inquiry</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-[44px]">Interested in {product.model}?</h2>
             <p className="mt-5 max-w-lg leading-7 text-white/68">{product.inquiryCopy}</p>
-            <div className="mt-8 rounded-3xl border border-white/12 bg-white/[0.06] p-6">
+            <div className="product-inquiry-selected mt-8 rounded-3xl border border-white/12 bg-white/[0.06] p-6">
               <p className="text-xs font-black uppercase tracking-[0.14em] text-[#a9c4e4]">Selected product</p>
               <p className="mt-3 text-2xl font-black">{product.model}</p>
               <p className="mt-2 text-sm leading-6 text-white/65">{product.name}</p>
