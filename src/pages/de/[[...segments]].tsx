@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import Head from 'next/head';
+import Script from 'next/script';
+import type { GetStaticPaths, GetStaticProps } from 'next';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import routes from '@/lib/german-routes.json';
+import GermanConfigurator from '@/lib/GermanConfigurator';
+import GoogleTagManager from '@/components/GoogleTagManager';
+import MicrosoftClarity from '@/components/MicrosoftClarity';
+import { saveAnalyticsConsent, useAnalyticsConsent } from '@/lib/analytics-consent';
+import { trackConversionEvent } from '@/lib/analytics';
+import { oemOptions } from '@/lib/rfq';
+
+type Props = { title: string; description: string; markup: string; header: string; footer: string; url: string; english: string };
+const domain = 'https://www.jmz.global';
+
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: routes.map(route => ({ params: { segments: route.split('/').filter(Boolean) } })), fallback: false,
+});
+export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
+  const segments = (params?.segments ?? []) as string[];
+  const route = '/' + segments.join('/');
+  if (!routes.includes(route)) return { notFound: true };
+  const dir = path.join(process.cwd(), 'src/content/de');
+  const read = (name: string) => fs.readFileSync(path.join(dir, name), 'utf8');
+  const content = JSON.parse(read((segments.join('_') || 'home') + '.json'));
+  const english = route === '/contact' ? '/rfq' : route === '/certifications' ? '/about#quality-evidence' : route;
+  return {props:{...content, url:'/de'+route.replace(/\/$/,''), english, header:read('header.html').replace('__EN__',english), footer:read('footer.html')}};
+};
+
+export default function GermanPage({title,description,markup,header,footer,url,english}:Props) {
+  const [host,setHost] = useState<Element|null>(null);
+  const consent=useAnalyticsConsent();
+  useEffect(()=>{
+    setHost(document.querySelector('de-configurator'));
+    const controller = new AbortController();
+    document.querySelectorAll<HTMLFormElement>('form').forEach(form=>{
+      let startedAt=Date.now(), busy=false;
+      const product=form.elements.namedItem('product') as HTMLTextAreaElement|null;
+      const selected=new URLSearchParams(location.search).get('modell');
+      if(product && selected && !product.value) product.value=selected;
+      const oem=form.elements.namedItem('oem') as HTMLSelectElement|null;
+      if(oem) Array.from(oem.options).forEach((option,i)=>{option.value=oemOptions[i]??option.value;});
+      form.addEventListener('input',()=>trackConversionEvent('form_start',{form_id:form.id,form_method:'online'}),{once:true,signal:controller.signal});
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();
+        if(busy)return;
+        busy=true;
+        const button=form.querySelector<HTMLButtonElement>('[type=submit]');
+        const status=form.querySelector<HTMLElement>('[aria-live]');
+        if(button) button.disabled=true;
+        if(status) status.textContent='Ihre Anfrage wird gesendet …';
+        try {
+          const response=await fetch('/api/rfq',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),startedAt,sourcePage:url})});
+          const result=await response.json();
+          if(!response.ok || !result.delivered || !result.reference) throw new Error();
+          if(status)status.textContent='Vielen Dank! Ihre Anfrage wurde zugestellt. Referenz: '+result.reference;
+          trackConversionEvent('generate_lead',{form_id:form.id,form_method:'online',lead_id:result.reference});
+          form.reset(); startedAt=Date.now();
+        } catch { if(status)status.textContent='Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an lee@jamooz.cn.'; }
+        finally {busy=false;if(button)button.disabled=false;}
+      },{signal:controller.signal});
+    });
+    return ()=>controller.abort();
+  },[url]);
+  return <>
+    <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
+    <GoogleTagManager/><MicrosoftClarity/>
+    <div dangerouslySetInnerHTML={{__html:header}}/><div dangerouslySetInnerHTML={{__html:markup}}/>
+    {host && createPortal(<GermanConfigurator/>,host)}
+    <div dangerouslySetInnerHTML={{__html:footer}}/>
+    {(consent==='unset'|| url==='/de/privacy') && <aside className={consent==='unset'?'fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-3xl rounded-2xl border border-violet-200 bg-white p-5 shadow-xl':'mx-auto max-w-3xl p-5'}>
+      <strong>Datenschutzeinstellungen</strong><p>Mit Ihrer Zustimmung messen wir die Nutzung unserer Website. <a href="/de/privacy">Datenschutzhinweise</a></p>
+      <button className="p-3 font-semibold" onClick={()=>saveAnalyticsConsent('denied')}>Nur erforderliche Cookies</button><button className="p-3 font-semibold text-violet-800" onClick={()=>saveAnalyticsConsent('granted')}>Analyse erlauben</button>
+    </aside>}
+    <Script src="/de-assets/interactions.js" strategy="afterInteractive"/>
+  </>;
+}

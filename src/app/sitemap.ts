@@ -1,3 +1,4 @@
+import germanRoutes from '@/lib/german-routes.json';
 import type { MetadataRoute } from "next";
 import { companyFacts } from "@/lib/company";
 
@@ -111,5 +112,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return indexablePages;
+  const localized = germanRoutes.map(route => {
+    const en = companyFacts.website + (route === '/contact' ? '/rfq' : route);
+    const de = companyFacts.website + '/de' + route.replace(/\/$/, '');
+    return { en, de, alternates: { languages: { en, de, 'x-default': en } } };
+  });
+  return [
+    ...indexablePages.map(page => {
+      const pair = localized.find(entry => entry.en.replace(/\/$/, '') === page.url.replace(/\/$/, ''));
+      return pair ? { ...page, alternates: pair.alternates } : page;
+    }),
+    ...localized.map(({ de, alternates }) => de.endsWith('/certifications') ? { url: de } : { url: de, alternates }),
+  ];
 }

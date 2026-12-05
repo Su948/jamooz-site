@@ -1,0 +1,5 @@
+{
+  "title": "Datenschutz bei Anfragen",
+  "description": "Zur Bearbeitung Ihrer Anfrage verwenden wir die angegebenen Kontakt-, Unternehmens- und Projektdaten. Anfragen werden über einen E-Mail-Dienst an den Vertrieb weitergeleitet. Bitte geben Sie keine Zahlungsdaten an.",
+  "markup": "<main class=\"mx-auto max-w-3xl px-5 py-16 space-y-6\"><h1 class=\"text-4xl font-semibold\">Datenschutz bei Anfragen</h1><p>Zur Bearbeitung Ihrer Anfrage verwenden wir die angegebenen Kontakt-, Unternehmens- und Projektdaten. Anfragen werden über einen E-Mail-Dienst an den Vertrieb weitergeleitet. Bitte geben Sie keine Zahlungsdaten an.</p><p>Für Fragen zu Auskunft, Berichtigung oder Löschung schreiben Sie an <a href=\"mailto:lee@jamooz.cn\">lee@jamooz.cn</a>. Geben Sie, falls vorhanden, Ihre Anfragenummer an.</p><a class=\"inline-flex rounded-full bg-violet-700 px-5 py-3 text-white\" href=\"/privacy\" hreflang=\"en\" title=\"Englischsprachige Seite\">Vollständige Datenschutzhinweise (Englisch)</a></main>"
+}
