@@ -99,7 +99,16 @@ const handProducts: readonly BodyAreaProduct[] = [
   { model:'JMZ-802', category:'Hand & Wrist', name:'3-in-1 Air Pressure Hand & Wrist Massager', image:'/products/jmz-802/01-hero.webp', href:'/products/jmz-802', price:'US$13.30–15.10 / pc' },
   { model:'JMZ-722', category:'Elbow Care', name:'3-in-1 Elbow Massager', image:'/products/jmz-722/01-hero.webp', href:'/products/jmz-722', price:'US$18.00–21.00 / pc' },
 ];
+const lowerLegGroup = {
+  title: 'Calf & Lower Leg Care',
+  ariaLabel: 'Calf and lower leg massagers',
+  products: octoberProductCards.filter(product => product.model === 'JMZ-818'),
+};
 const bodyAreaProductGroups = {
+  p3: lowerLegGroup,
+  p4: lowerLegGroup,
+  p5: lowerLegGroup,
+  p6: lowerLegGroup,
   p7: { title:'Hand, Wrist & Elbow Care', ariaLabel:'Hand, wrist and elbow care products', products:handProducts },
   p8: { title:'Hand, Wrist & Elbow Care', ariaLabel:'Hand, wrist and elbow care products', products:handProducts },
   p1: { title: 'Head & Eye Care', ariaLabel: 'Head and eye care products', products: headProducts },
