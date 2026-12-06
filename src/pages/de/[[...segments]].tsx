@@ -3,7 +3,7 @@ import path from 'node:path';
 import Head from 'next/head';
 import Script from 'next/script';
 import type { GetStaticPaths, GetStaticProps } from 'next';
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import routes from '@/lib/german-routes.json';
 import GermanConfigurator from '@/lib/GermanConfigurator';
@@ -29,6 +29,10 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const english = route === '/contact' ? '/rfq' : route === '/certifications' ? '/about#quality-evidence' : route;
   return {props:{...content, url:'/de'+route.replace(/\/$/,''), english, header:read('header.html').replace('__EN__',english), footer:read('footer.html')}};
 };
+
+const StaticMarkup = memo(function StaticMarkup({ html }: { html: string }) {
+  return <div dangerouslySetInnerHTML={{__html: html}}/>;
+});
 
 export default function GermanPage({title,description,markup,header,footer,url,english}:Props) {
   const [host,setHost] = useState<Element|null>(null);
@@ -68,9 +72,9 @@ export default function GermanPage({title,description,markup,header,footer,url,e
   return <>
     <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
     <GoogleTagManager/><MicrosoftClarity/>
-    <div dangerouslySetInnerHTML={{__html:header}}/><div dangerouslySetInnerHTML={{__html:markup}}/>
+    <StaticMarkup html={header}/><StaticMarkup html={markup}/>
     {host && createPortal(<GermanConfigurator/>,host)}
-    <div dangerouslySetInnerHTML={{__html:footer}}/>
+    <StaticMarkup html={footer}/>
     {(consent==='unset'|| url==='/de/privacy') && <aside className={consent==='unset'?'fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-3xl rounded-2xl border border-violet-200 bg-white p-5 shadow-xl':'mx-auto max-w-3xl p-5'}>
       <strong>Datenschutzeinstellungen</strong><p>Mit Ihrer Zustimmung messen wir die Nutzung unserer Website. <a href="/de/privacy">Datenschutzhinweise</a></p>
       <button className="p-3 font-semibold" onClick={()=>saveAnalyticsConsent('denied')}>Nur erforderliche Cookies</button><button className="p-3 font-semibold text-violet-800" onClick={()=>saveAnalyticsConsent('granted')}>Analyse erlauben</button>
