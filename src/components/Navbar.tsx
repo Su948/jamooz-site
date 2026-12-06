@@ -10,7 +10,7 @@ function PreviewNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
   const germanRoute = pathname === '/rfq' ? '/contact' : pathname;
   const germanHref = germanRoutes.includes(germanRoute) ? '/de' + germanRoute.replace(/\/$/, '') : '/de';
   const homepage = pathname.startsWith('/preview') ? '/preview' : '/';

@@ -6,7 +6,7 @@ import { contactLinks } from "@/lib/company";
 import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 export default function FloatingContactActions() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
 
   if (pathname.startsWith("/preview") || pathname === "/analytics-test") {
     return null;
