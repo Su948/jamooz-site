@@ -74,7 +74,7 @@ if (mobileToggle) {
   mobileToggle.setAttribute('aria-label','Navigationsmenü');
   mobileToggle.onclick = () => { nav.hidden = !nav.hidden; mobileToggle.setAttribute('aria-expanded',String(!nav.hidden)); };
 }
-document.querySelectorAll('[aria-label$="product image gallery"]').forEach(gallery => {
+document.querySelectorAll('[data-product-gallery], [aria-label$="product image gallery"]').forEach(gallery => {
   const main = gallery.querySelector('img');
   const thumbs = [...gallery.querySelectorAll('button[aria-pressed]')];
   const arrows = gallery.querySelectorAll('button:not([aria-pressed])');

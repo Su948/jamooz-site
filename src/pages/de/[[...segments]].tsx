@@ -7,6 +7,9 @@ import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import routes from '@/lib/german-routes.json';
 import GermanConfigurator from '@/lib/GermanConfigurator';
+import GermanCustomPage from '@/lib/GermanCustomPage';
+import GermanRegionalPricingCard from '@/lib/GermanRegionalPricingCard';
+import { jmzV002 } from '@/lib/preview-products/november-products';
 import GoogleTagManager from '@/components/GoogleTagManager';
 import MicrosoftClarity from '@/components/MicrosoftClarity';
 import { saveAnalyticsConsent, useAnalyticsConsent } from '@/lib/analytics-consent';
@@ -36,9 +39,11 @@ const StaticMarkup = memo(function StaticMarkup({ html }: { html: string }) {
 
 export default function GermanPage({title,description,markup,header,footer,url,english}:Props) {
   const [host,setHost] = useState<Element|null>(null);
+  const [regionalHost,setRegionalHost]=useState<Element|null>(null);
   const consent=useAnalyticsConsent();
   useEffect(()=>{
     setHost(document.querySelector('de-configurator'));
+    setRegionalHost(document.querySelector('de-regional-price'));
     const controller = new AbortController();
     document.querySelectorAll<HTMLFormElement>('form').forEach(form=>{
       let startedAt=Date.now(), busy=false;
@@ -72,8 +77,9 @@ export default function GermanPage({title,description,markup,header,footer,url,e
   return <>
     <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
     <GoogleTagManager/><MicrosoftClarity/>
-    <StaticMarkup html={header}/><StaticMarkup html={markup}/>
+    <StaticMarkup html={header}/>{url==='/de/custom' ? <GermanCustomPage/> : <StaticMarkup html={markup}/>}
     {host && createPortal(<GermanConfigurator/>,host)}
+    {regionalHost && jmzV002.regionalPricing && createPortal(<GermanRegionalPricingCard config={{...jmzV002.regionalPricing,specialMarketLabel:'Japan, Südkorea, Festlandchina, Hongkong, Macao und Taiwan',defaultMarketLabel:'Alle anderen Märkte'}} moq="Mindestbestellmenge 50 Stück"/>,regionalHost)}
     <StaticMarkup html={footer}/>
     {(consent==='unset'|| url==='/de/privacy') && <aside className={consent==='unset'?'fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-3xl rounded-2xl border border-violet-200 bg-white p-5 shadow-xl':'mx-auto max-w-3xl p-5'}>
       <strong>Datenschutzeinstellungen</strong><p>Mit Ihrer Zustimmung messen wir die Nutzung unserer Website. <a href="/de/privacy">Datenschutzhinweise</a></p>
@@ -82,3 +88,4 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     <Script src="/de-assets/interactions.js" strategy="afterInteractive"/>
   </>;
 }
+
