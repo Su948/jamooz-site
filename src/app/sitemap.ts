@@ -115,13 +115,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const localized = germanRoutes.map(route => {
     const en = companyFacts.website + (route === '/contact' ? '/rfq' : route);
     const de = companyFacts.website + '/de' + route.replace(/\/$/, '');
-    return { en, de, alternates: { languages: { en, de, 'x-default': en } } };
+    const it = companyFacts.website + '/it' + route.replace(/\/$/, '');
+    return { en, de, it, alternates: { languages: { en, de, it, 'x-default': en } } };
   });
   return [
     ...indexablePages.map(page => {
       const pair = localized.find(entry => entry.en.replace(/\/$/, '') === page.url.replace(/\/$/, ''));
       return pair ? { ...page, alternates: pair.alternates } : page;
     }),
+    ...localized.map(({ it, alternates }) => it.endsWith('/certifications') ? { url: it } : { url: it, alternates }),
     ...localized.map(({ de, alternates }) => de.endsWith('/certifications') ? { url: de } : { url: de, alternates }),
   ];
 }
+
