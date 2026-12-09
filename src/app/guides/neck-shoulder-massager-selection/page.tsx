@@ -7,12 +7,12 @@ import { jmzCspl005 } from "@/lib/preview-products/november-products";
 const pagePath = "/guides/neck-shoulder-massager-selection";
 
 export const metadata: Metadata = {
-  title: "Neck & Shoulder Massager Selection Guide | JAMOOZ",
-  description: "Compare JAMOOZ neck and shoulder massagers by format, confirmed functions and buyer use case for wholesale, private label and OEM/ODM projects.",
+  title: "Neck Massage Pillow Comparison for Wholesale & OEM | JAMOOZ",
+  description: "Compare JAMOOZ neck massage pillows and wearable massagers for wholesale and OEM projects. Review kneading, heat, controls and model-specific sample options.",
   alternates: { canonical: pagePath },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Neck & Shoulder Massager Selection Guide | JAMOOZ",
+    title: "Neck Massage Pillow Comparison for Wholesale & OEM | JAMOOZ",
     description: "Compare neck and shoulder massage-device formats for wholesale and OEM/ODM projects.",
     url: pagePath,
     type: "article",
@@ -64,13 +64,13 @@ export default function NeckShoulderSelectionGuidePage() {
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Neck & Shoulder Selection Guide", href: pagePath }]} />
           <div className="mt-10 max-w-5xl">
             <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-700">Product selection guide</p>
-            <h1 className="mt-5 text-[42px] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-6xl lg:text-[68px]">Choose the Right Neck &amp; Shoulder Massager</h1>
+            <h1 className="mt-5 text-[42px] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-6xl lg:text-[68px]">Compare Neck Massage Pillows for Your Product Range</h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-zinc-600">Compare {products.length} available models by confirmed functions and physical design, then open the product page for detailed specifications, pricing and OEM/ODM options.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {[`${products.length} available models`, "MOQ from 50 pcs", "Samples available", "OEM/ODM support"].map((item) => <span key={item} className="rounded-full border border-violet-200 bg-white px-4 py-2.5 text-sm font-bold text-violet-800">{item}</span>)}
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/rfq" className="inline-flex min-h-12 items-center justify-center rounded-full bg-violet-700 px-7 py-3.5 text-sm font-black text-white transition hover:bg-violet-800">REQUEST A RECOMMENDATION</Link>
+              <Link href="/rfq?product=Neck%20massage%20pillow%20selection" className="inline-flex min-h-12 items-center justify-center rounded-full bg-violet-700 px-7 py-3.5 text-sm font-black text-white transition hover:bg-violet-800">REQUEST A RECOMMENDATION</Link>
               <Link href="/products/neck-shoulder-massagers" className="inline-flex min-h-12 items-center justify-center rounded-full border border-violet-300 bg-white px-7 py-3.5 text-sm font-black text-violet-800 transition hover:bg-violet-50">VIEW CATEGORY</Link>
             </div>
           </div>
@@ -93,11 +93,40 @@ export default function NeckShoulderSelectionGuidePage() {
                   <div className="mt-5 flex flex-wrap gap-2">
                     {product.tags.map((tag) => <span key={tag} className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-800">{tag}</span>)}
                   </div>
-                  <Link href={product.href} className="mt-7 inline-flex items-center gap-2 text-sm font-black text-violet-700 hover:text-violet-900">VIEW PRODUCT <span aria-hidden>→</span></Link>
+                  <div className="mt-7 flex flex-wrap items-center gap-5">
+                    <Link href={product.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-violet-700 hover:text-violet-900">VIEW SPECIFICATIONS <span aria-hidden>→</span></Link>
+                    <Link href={`/rfq?product=${encodeURIComponent(product.model)}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-black text-violet-700 hover:text-violet-900">QUOTE THIS MODEL <span aria-hidden>→</span></Link>
+                  </div>
                 </div>
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-violet-100 bg-violet-50/50 py-16 sm:py-20" aria-labelledby="pillow-shortlist">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+          <h2 id="pillow-shortlist" className="text-3xl font-semibold tracking-tight sm:text-4xl">Which neck massage pillow should you sample?</h2>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-zinc-700">For wholesale and private-label projects, compare the physical format first. Then choose the controls and warming options your product range needs. Battery capacity alone does not establish runtime.</p>
+          <div className="mt-9 grid gap-6 lg:grid-cols-3">
+            <article className="rounded-2xl border border-violet-200 bg-white p-6">
+              <h3 className="text-xl font-semibold">Compare speed and intensity controls</h3>
+              <p className="mt-4 text-base leading-7 text-zinc-700">JMZ-706W offers four-point kneading with three speeds. JMZ-706H uses three intensity levels and includes a chair strap. Review the difference with physical samples.</p>
+              <div className="mt-5 flex flex-wrap gap-5 text-sm font-bold text-violet-800"><Link href="/products/jmz-706w">Compare JMZ-706W →</Link><Link href="/products/jmz-706h">Compare JMZ-706H →</Link></div>
+            </article>
+            <article className="rounded-2xl border border-violet-200 bg-white p-6">
+              <h3 className="text-xl font-semibold">Compare size and warming options</h3>
+              <p className="mt-4 text-base leading-7 text-zinc-700">JMZ-807P measures 300 × 270 × 130 mm and offers three warming levels. JMZ-729S measures 580 × 440 × 120 mm with two warming levels and a removable cover.</p>
+              <div className="mt-5 flex flex-wrap gap-5 text-sm font-bold text-violet-800"><Link href="/products/jmz-807p">Review JMZ-807P →</Link><Link href="/products/jmz-729s">Review JMZ-729S →</Link></div>
+            </article>
+            <article className="rounded-2xl border border-violet-200 bg-white p-6">
+              <h3 className="text-xl font-semibold">Compare pillow and wearable formats</h3>
+              <p className="mt-4 text-base leading-7 text-zinc-700">JMZ-R006 has a wearable U-shaped format and double lanyards. Compare its wearing position with the pillow models before choosing a neck and shoulder product for your channel.</p>
+              <div className="mt-5 flex flex-wrap gap-5 text-sm font-bold text-violet-800"><Link href="/products/jmz-r006">Review JMZ-R006 →</Link><Link href="/products/neck-shoulder-massagers">See the full category →</Link></div>
+            </article>
+          </div>
+          <div className="mt-9 flex flex-wrap items-center gap-6"><Link href="/rfq?product=Neck%20massage%20pillow%20sample%20shortlist" className="inline-flex min-h-12 items-center justify-center rounded-full bg-violet-700 px-7 py-3.5 text-base font-bold text-white">REQUEST SAMPLE OPTIONS</Link><Link href="/oem-odm" className="text-base font-bold text-violet-800">Review OEM / ODM development →</Link></div>
+          <p className="mt-5 text-sm leading-7 text-zinc-600">Sample availability, customization minimums, documentation and delivery schedules are confirmed for the selected model and destination market.</p>
         </div>
       </section>
 
@@ -123,7 +152,7 @@ export default function NeckShoulderSelectionGuidePage() {
             <h2 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Need help narrowing the range?</h2>
             <p className="mt-4 max-w-3xl leading-7 text-white/72">Tell us your channel, target price, quantity, destination market and preferred massage format. We will help identify the models worth sampling.</p>
           </div>
-          <Link href="/rfq" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-black text-violet-800 transition hover:bg-violet-50">DISCUSS YOUR PRODUCT LINE</Link>
+          <Link href="/rfq?product=Neck%20massage%20pillow%20selection" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-black text-violet-800 transition hover:bg-violet-50">DISCUSS YOUR PRODUCT LINE</Link>
         </div>
       </section>
     </main>
