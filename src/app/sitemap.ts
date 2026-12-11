@@ -116,15 +116,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const en = companyFacts.website + (route === '/contact' ? '/rfq' : route);
     const de = companyFacts.website + '/de' + route.replace(/\/$/, '');
     const it = companyFacts.website + '/it' + route.replace(/\/$/, '');
-    return { en, de, it, alternates: { languages: { en, de, it, 'x-default': en } } };
+    // Only pair indexable, equivalent pages. /rfq is noindex and
+    // the English certificate destination is an About-page section.
+    const languages: Record<string, string> = route === '/contact' || route === '/certifications'
+      ? { de, it }
+      : { en, de, it, 'x-default': en };
+    return { en, de, it, alternates: { languages } };
   });
   return [
     ...indexablePages.map(page => {
       const pair = localized.find(entry => entry.en.replace(/\/$/, '') === page.url.replace(/\/$/, ''));
       return pair ? { ...page, alternates: pair.alternates } : page;
     }),
-    ...localized.map(({ it, alternates }) => it.endsWith('/certifications') ? { url: it } : { url: it, alternates }),
-    ...localized.map(({ de, alternates }) => de.endsWith('/certifications') ? { url: de } : { url: de, alternates }),
+    ...localized.map(({ it, alternates }) => ({ url: it, alternates })),
+    ...localized.map(({ de, alternates }) => ({ url: de, alternates })),
   ];
 }
+
 

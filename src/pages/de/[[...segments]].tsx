@@ -75,7 +75,7 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     return ()=>controller.abort();
   },[url]);
   return <>
-    <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="alternate" hrefLang="it" href={domain+url.replace(/^\/de/,"/it")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
+    <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="alternate" hrefLang="it" href={domain+url.replace(/^\/de/,"/it")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && url!=='/de/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
     <GoogleTagManager/><MicrosoftClarity/>
     <StaticMarkup html={header}/><nav aria-label="Sprachen" className="mx-auto max-w-7xl px-5 py-2 text-right text-sm"><a href={url.replace(/^\/de/,"/it")} hrefLang="it">Italiano</a></nav>{url==='/de/custom' ? <GermanCustomPage/> : <StaticMarkup html={markup}/>}
     {host && createPortal(<GermanConfigurator/>,host)}
@@ -88,5 +88,6 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     <Script src="/de-assets/interactions.js" strategy="afterInteractive"/>
   </>;
 }
+
 
 
