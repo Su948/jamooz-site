@@ -1,3 +1,4 @@
+import localizedTitles from '@/lib/localized-page-titles.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import Head from 'next/head';
@@ -30,7 +31,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const read = (name: string) => fs.readFileSync(path.join(dir, name), 'utf8');
   const content = JSON.parse(read((segments.join('_') || 'home') + '.json'));
   const english = route === '/contact' ? '/rfq' : route === '/certifications' ? '/about#quality-evidence' : route;
-  return {props:{...content, url:'/it'+route.replace(/\/$/,''), english, header:read('header.html').replaceAll('__EN__',english).replaceAll('__DE__','/de'+route.replace(/\/$/,'')), footer:read('footer.html')}};
+  return {props:{...content, title: localizedTitles[route as keyof typeof localizedTitles]?.it ?? content.title, url:'/it'+route.replace(/\/$/,''), english, header:read('header.html').replaceAll('__EN__',english).replaceAll('__DE__','/de'+route.replace(/\/$/,'')), footer:read('footer.html')}};
 };
 
 const StaticMarkup = memo(function StaticMarkup({ html }: { html: string }) {
@@ -75,7 +76,16 @@ export default function ItalianPage({title,description,markup,header,footer,url,
     return ()=>controller.abort();
   },[url]);
   return <>
-    <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="it_IT"/><link rel="alternate" hrefLang="de" href={domain+url.replace(/^\/it/,"/de")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="it" href={domain+url}/>{url!=='/it/certifications' && url!=='/it/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/it-assets/site.css"/></Head>
+    <Head><title>{title + " | JAMOOZ"}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="it_IT"/><link rel="alternate" hrefLang="de" href={domain+url.replace(/^\/it/,"/de")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="it" href={domain+url}/>{url!=='/it/certifications' && url!=='/it/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/it-assets/site.css"/></Head>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': domain + url + '#webpage',
+      url: domain + url,
+      name: title,
+      inLanguage: 'it',
+      isPartOf: { '@id': domain + '/#website' },
+    }).replace(/</g, '\\u003c') }} />
     <GoogleTagManager/><MicrosoftClarity/>
     <StaticMarkup html={header}/>{url==='/it/custom' ? <ItalianCustomPage/> : <StaticMarkup html={markup}/>}
     {host && createPortal(<ItalianConfigurator/>,host)}

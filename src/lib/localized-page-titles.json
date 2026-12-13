@@ -1,0 +1,142 @@
+{
+  "/about": {
+    "de": "Ihr Entwicklungspartner für Massagegeräte",
+    "it": "Sviluppo e produzione di massaggiatori"
+  },
+  "/certifications": {
+    "de": "Zertifikate und Prüfberichte",
+    "it": "Certificati e rapporti di prova"
+  },
+  "/contact": {
+    "de": "Angebot anfordern",
+    "it": "Contatti e preventivi"
+  },
+  "/custom": {
+    "de": "Individuelle Kopfhautpflege-Serie",
+    "it": "Linea personalizzata per la cura del cuoio capelluto"
+  },
+  "/guides/choose-scalp-massager-supplier": {
+    "de": "So wählen Sie einen Lieferanten für Kopfhautmassagegeräte",
+    "it": "Come scegliere un fornitore di massaggiatori per il cuoio capelluto"
+  },
+  "/guides/ems-vs-vibration-scalp-massager": {
+    "de": "Kopfhautmassagegeräte mit EMS oder Vibration: Unterschiede der Funktionsweise",
+    "it": "Massaggiatori per il cuoio capelluto a confronto – EMS e vibrazione"
+  },
+  "/guides/factory-audit-checklist": {
+    "de": "Checkliste für das Audit eines Massagegeräteherstellers",
+    "it": "Come verificare una fabbrica di massaggiatori"
+  },
+  "/guides/neck-shoulder-massager-selection": {
+    "de": "Nacken- und Schultermassagegeräte im Vergleich",
+    "it": "Come scegliere un massaggiatore per collo e spalle"
+  },
+  "/": {
+    "de": "OEM- und ODM-Massagegeräte vom Hersteller in China",
+    "it": "Produttore di massaggiatori OEM e ODM in Cina"
+  },
+  "/oem-odm": {
+    "de": "Ihr Massagegerät mit JAMOOZ entwickeln",
+    "it": "Sviluppo di massaggiatori OEM e ODM"
+  },
+  "/privacy": {
+    "de": "Datenschutz und Anfrageinformationen",
+    "it": "Privacy e gestione delle richieste"
+  },
+  "/products": {
+    "de": "Massagegeräte im Großhandel – OEM und ODM ab 50 Stück",
+    "it": "Massaggiatori all’ingrosso OEM e ODM da 50 pezzi"
+  },
+  "/products/cupping-gua-sha": {
+    "de": "Elektrisches Schröpfmassagegerät für den Körper",
+    "it": "Massaggiatori elettrici per coppettazione"
+  },
+  "/products/jmz-702": {
+    "de": "JMZ-702 – Eiförmiger Massagesitz mit Wärme und Vibration",
+    "it": "JMZ-702 – Sedile massaggiante con calore e vibrazione"
+  },
+  "/products/jmz-706h": {
+    "de": "JMZ-706H – Kabelloses Vierpunkt-Nackenmassagekissen mit Wärme",
+    "it": "JMZ-706H – Cuscino massaggiante senza fili per il collo"
+  },
+  "/products/jmz-706w": {
+    "de": "JMZ-706W – Vierpunkt-Massagekissen für Nacken und Trapezmuskel",
+    "it": "JMZ-706W – Cuscino massaggiante per collo e trapezio"
+  },
+  "/products/jmz-722": {
+    "de": "JMZ-722 – 3-in-1-Ellenbogenmassagegerät",
+    "it": "JMZ-722 – Massaggiatore per il gomito 3 in 1"
+  },
+  "/products/jmz-723": {
+    "de": "JMZ-723 – Wiederaufladbarer EMS-Gurt mit Wärmefunktion",
+    "it": "JMZ-723 – Fascia lombare ricaricabile con EMS e calore"
+  },
+  "/products/jmz-727": {
+    "de": "JMZ-727 – Massagegurt mit EMS, Wärme und Nahinfrarot",
+    "it": "JMZ-727 – Fascia con EMS, calore e vicino infrarosso"
+  },
+  "/products/jmz-729s": {
+    "de": "JMZ-729S – Konturiertes elektrisches Nackenmassagekissen",
+    "it": "JMZ-729S – Cuscino massaggiante sagomato per il collo"
+  },
+  "/products/jmz-801": {
+    "de": "JMZ-801 – Cloud Nackenstützkissen",
+    "it": "JMZ-801 – Cuscino cervicale Cloud"
+  },
+  "/products/jmz-802": {
+    "de": "JMZ-802 – 3-in-1-Luftdruckmassagegerät für Hand und Handgelenk",
+    "it": "JMZ-802 – Massaggiatore a compressione per mano e polso"
+  },
+  "/products/jmz-807p": {
+    "de": "JMZ-807P – Cloud Plus Nackenmassagekissen mit Wärme",
+    "it": "JMZ-807P – Cuscino massaggiante riscaldato Cloud Plus"
+  },
+  "/products/jmz-818": {
+    "de": "JMZ-818 – Kabellose Wadenmassagegeräte mit Luftdruck",
+    "it": "JMZ-818 – Massaggiatori senza fili a compressione per i polpacci"
+  },
+  "/products/jmz-901": {
+    "de": "JMZ-901 – Rotierendes EMS-Kopfhautmassagegerät mit LED-Licht",
+    "it": "JMZ-901 – Massaggiatore rotante per il cuoio capelluto con EMS e LED"
+  },
+  "/products/jmz-903": {
+    "de": "JMZ-903 – Elektrisches Schröpfmassagegerät mit Wärme & EMS",
+    "it": "JMZ-903 – Massaggiatore per coppettazione con calore ed EMS"
+  },
+  "/products/jmz-908": {
+    "de": "JMZ-908 – Augenmassagegerät mit EMS, Luftdruck und Wärme",
+    "it": "JMZ-908 – Massaggiatore per occhi con compressione, EMS e calore"
+  },
+  "/products/jmz-cspl002": {
+    "de": "JMZ-CSPL002 – Nackenkissen mit greifender Knetmassage",
+    "it": "JMZ-CSPL002 – Cuscino cervicale con massaggio a impastamento"
+  },
+  "/products/jmz-cspl003": {
+    "de": "JMZ-CSPL003 – Kompaktes Nackenmassagekissen",
+    "it": "JMZ-CSPL003 – Cuscino massaggiante compatto per il collo"
+  },
+  "/products/jmz-cspl005": {
+    "de": "JMZ-CSPL005 – Kabelloses Knetmassagekissen mit Wärmefunktion",
+    "it": "JMZ-CSPL005 – Cuscino massaggiante senza fili con calore"
+  },
+  "/products/jmz-f002": {
+    "de": "JMZ-F002 – 4-in-1-Massagegurt mit Dehnfunktion",
+    "it": "JMZ-F002 – Fascia massaggiante 4 in 1 con funzione di stretching"
+  },
+  "/products/jmz-r006": {
+    "de": "JMZ-R006 – 3D-Knetmassagegerät für Nacken und Schultern",
+    "it": "JMZ-R006 – Massaggiatore 3D per collo e spalle"
+  },
+  "/products/jmz-v002": {
+    "de": "JMZ-V002 – EMS-Pad für Hüfte und Körper mit vier Programmen",
+    "it": "JMZ-V002 – Elettrostimolatore EMS per fianchi e corpo con 4 programmi"
+  },
+  "/products/neck-shoulder-massagers": {
+    "de": "Nacken- und Schultermassagegeräte vom Hersteller",
+    "it": "Massaggiatori per collo e spalle dal produttore"
+  },
+  "/products/scalp-massagers": {
+    "de": "Kopfhautmassagegeräte für Marken und Händler",
+    "it": "Massaggiatori per il cuoio capelluto per marchi e distributori"
+  }
+}

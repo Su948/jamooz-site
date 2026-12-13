@@ -1,3 +1,4 @@
+import localizedTitles from '@/lib/localized-page-titles.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import Head from 'next/head';
@@ -30,7 +31,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const read = (name: string) => fs.readFileSync(path.join(dir, name), 'utf8');
   const content = JSON.parse(read((segments.join('_') || 'home') + '.json'));
   const english = route === '/contact' ? '/rfq' : route === '/certifications' ? '/about#quality-evidence' : route;
-  return {props:{...content, url:'/de'+route.replace(/\/$/,''), english, header:read('header.html').replace('__EN__',english), footer:read('footer.html')}};
+  return {props:{...content, title: localizedTitles[route as keyof typeof localizedTitles]?.de ?? content.title, url:'/de'+route.replace(/\/$/,''), english, header:read('header.html').replace('__EN__',english), footer:read('footer.html')}};
 };
 
 const StaticMarkup = memo(function StaticMarkup({ html }: { html: string }) {
@@ -75,7 +76,16 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     return ()=>controller.abort();
   },[url]);
   return <>
-    <Head><title>{title} | JAMOOZ</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="alternate" hrefLang="it" href={domain+url.replace(/^\/de/,"/it")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && url!=='/de/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
+    <Head><title>{title + " | JAMOOZ"}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="alternate" hrefLang="it" href={domain+url.replace(/^\/de/,"/it")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && url!=='/de/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/></Head>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': domain + url + '#webpage',
+      url: domain + url,
+      name: title,
+      inLanguage: 'de',
+      isPartOf: { '@id': domain + '/#website' },
+    }).replace(/</g, '\\u003c') }} />
     <GoogleTagManager/><MicrosoftClarity/>
     <StaticMarkup html={header}/><nav aria-label="Sprachen" className="mx-auto max-w-7xl px-5 py-2 text-right text-sm"><a href={url.replace(/^\/de/,"/it")} hrefLang="it">Italiano</a></nav>{url==='/de/custom' ? <GermanCustomPage/> : <StaticMarkup html={markup}/>}
     {host && createPortal(<GermanConfigurator/>,host)}
