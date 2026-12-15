@@ -8,11 +8,11 @@ import { companyFacts } from "@/lib/company";
  */
 const productLastModified: Record<string, string> = {
   "jmz-723": "2026-10-24",
-  "jmz-cspl003": "2026-10-24",
-  "jmz-727": "2026-10-24",
-  "jmz-818": "2026-10-24",
+  "jmz-cspl003": "2026-12-15",
+  "jmz-727": "2026-12-15",
+  "jmz-818": "2026-12-15",
   "jmz-729s": "2026-10-24",
-  "jmz-908": "2026-11-11",
+  "jmz-908": "2026-12-15",
   "jmz-802": "2026-11-11",
   "jmz-903": "2026-11-24",
   "jmz-807p": "2026-10-24",
@@ -22,8 +22,8 @@ const productLastModified: Record<string, string> = {
   "jmz-722": "2026-10-24",
   "jmz-801": "2026-10-24",
   "jmz-cspl002": "2026-11-26",
-  "jmz-cspl005": "2026-10-28",
-  "jmz-f002": "2026-10-28",
+  "jmz-cspl005": "2026-12-15",
+  "jmz-f002": "2026-12-15",
   "jmz-v002": "2026-10-28",
 };
 
@@ -121,15 +121,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const languages: Record<string, string> = route === '/contact' || route === '/certifications'
       ? { de, it }
       : { en, de, it, 'x-default': en };
-    return { en, de, it, alternates: { languages } };
+    // Both localized homepages gained new product and certificate links.
+    const lastModified = route === '/' ? '2026-12-15' : undefined;
+    return { en, de, it, lastModified, alternates: { languages } };
   });
   return [
     ...indexablePages.map(page => {
       const pair = localized.find(entry => entry.en.replace(/\/$/, '') === page.url.replace(/\/$/, ''));
       return pair ? { ...page, alternates: pair.alternates } : page;
     }),
-    ...localized.map(({ it, alternates }) => ({ url: it, alternates })),
-    ...localized.map(({ de, alternates }) => ({ url: de, alternates })),
+    ...localized.map(({ it, alternates, lastModified }) => ({ url: it, alternates, lastModified })),
+    ...localized.map(({ de, alternates, lastModified }) => ({ url: de, alternates, lastModified })),
   ];
 }
 
