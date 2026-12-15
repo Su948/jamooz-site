@@ -3,7 +3,7 @@ import ProductDetailTemplate from '@/components/ProductDetailTemplate';
 import { jmz727 } from '@/lib/october-products';
 
 export const metadata: Metadata = {
-  title:'EMS & Near-Infrared Heated Waist Belt | JAMOOZ',
+  title:'JMZ-727 EMS & Near-Infrared Heated Waist Belt | JAMOOZ',
   description:jmz727.seoDescription,
   alternates:{canonical:'/products/jmz-727'},
 };

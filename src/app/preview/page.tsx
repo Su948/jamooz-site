@@ -438,7 +438,7 @@ export default function HomepagePreview(){
     <section id="solutions" className="scroll-mt-24 bg-white py-10 md:py-14">
       <div className="mx-auto max-w-[1440px] px-3 md:px-6">
         <div className="relative mx-auto overflow-hidden" style={{aspectRatio:'1920 / 1059'}}>
-          <img src={painImage} alt="JAMOOZ body pain solution" width="1920" height="1059" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
+          <img src={painImage} alt="Body map for choosing a massager by target area" width="1920" height="1059" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
           <div aria-hidden="true" className="absolute inset-y-0 left-0 overflow-hidden bg-[#faf8ff]" style={{width:pct(1000,1920)}}>
             <img src={painImage} alt="" width="1920" height="1059" loading="lazy" decoding="async" className="absolute top-0 h-full max-w-none" style={{left:'-8%',width:'192%'}} />
           </div>

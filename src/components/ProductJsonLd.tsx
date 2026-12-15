@@ -12,6 +12,7 @@ export type ProductJsonLdProps = {
   /** Root-relative product page path, e.g. "/products/jmz-901". */
   path: string;
   /** Published USD price strings used to build an AggregateOffer. */
+  quoteOnly?: boolean;
   prices?: readonly string[];
 };
 
@@ -23,15 +24,14 @@ const parseUsdPrice = (price: string) => {
   return match ? Number(match[1]) : null;
 };
 
-/** Product identity is useful even when a custom quote has no public Offer.
- * Rich-result eligibility is separate; never invent prices, ratings or stock.
- */
+/** Quote-only models have a public detail page but no published offer. */
 export default function ProductJsonLd({
   model,
   name,
   description,
   images,
   path,
+  quoteOnly = false,
   prices = [],
 }: ProductJsonLdProps) {
   const priceValues = prices
@@ -39,16 +39,30 @@ export default function ProductJsonLd({
     .filter((price): price is number => price !== null && Number.isFinite(price));
 
 
-  const product = {
+  const details = {
     "@context": "https://schema.org",
-    "@type": "Product",
     name: `${model} ${name}`,
+    description,
+    image: images.map(absolute),
+    url: absolute(path),
+  };
+  const product = quoteOnly ? {
+    ...details,
+    "@type": "ItemPage",
+    identifier: model,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: companyFacts.brandName },
+    potentialAction: {
+      "@type": "AskAction",
+      name: "Request a quote",
+      target: absolute(path) + "#inquiry",
+    },
+  } : {
+    ...details,
+    "@type": "Product",
     sku: model,
     mpn: model,
     brand: { "@type": "Brand", name: companyFacts.brandName },
-    description,
-    image: images.map((image) => absolute(image)),
-    url: absolute(path),
     ...(priceValues.length ? { offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",

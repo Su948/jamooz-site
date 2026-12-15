@@ -3,7 +3,7 @@ import ProductDetailTemplate from '@/components/ProductDetailTemplate';
 import { jmz818 } from '@/lib/october-products';
 
 export const metadata: Metadata = {
-  title:'Cordless Air Compression Calf Massagers | OEM | JAMOOZ',
+  title:'JMZ-818 Cordless Air Compression Calf Massagers | JAMOOZ',
   description:jmz818.seoDescription,
   alternates:{canonical:'/products/jmz-818'},
 };

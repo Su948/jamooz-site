@@ -62,6 +62,7 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
               description={product.description}
               images={product.gallery.map((image) => image.src)}
               path={sourcePage}
+              quoteOnly={product.customPricing}
               prices={product.customPricing
                 ? undefined
                 : product.regionalPricing?.currency === "USD"

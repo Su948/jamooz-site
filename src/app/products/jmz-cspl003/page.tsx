@@ -3,7 +3,7 @@ import ProductDetailTemplate from '@/components/ProductDetailTemplate';
 import { jmzCspl003 } from '@/lib/october-products';
 
 export const metadata: Metadata = {
-  title:'Mini Kneading Neck Massage Pillow | OEM | JAMOOZ',
+  title:'JMZ-CSPL003 Mini Kneading Neck Massage Pillow | JAMOOZ',
   description:jmzCspl003.seoDescription,
   alternates:{canonical:'/products/jmz-cspl003'},
 };
