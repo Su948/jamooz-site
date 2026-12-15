@@ -9,14 +9,12 @@ import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 const pagePath = "/guides/ems-vs-vibration-scalp-massager";
 const pageTitle = "EMS vs Vibration Scalp Massager: How the Two Mechanisms Differ | JAMOOZ";
-// The 53-word summary at the top of the page doubles as the meta description so
-// the search snippet cannot drift from the page itself.
 const pageSummary =
   "EMS scalp massagers deliver adjustable low-frequency electrical pulses through electrodes in contact with the skin, while vibration devices oscillate the contact head using a motor and pass no current to the skin. The choice changes how the device touches the scalp, how it is maintained, and how the bill of materials is built.";
 
 export const metadata: Metadata = {
   title: pageTitle,
-  description: pageSummary,
+  description: "Compare EMS and vibration scalp massagers. Learn how electrodes and motor-driven heads work and what to check when testing samples for your brand.",
   alternates: { canonical: pagePath },
   robots: { index: true, follow: true },
 };

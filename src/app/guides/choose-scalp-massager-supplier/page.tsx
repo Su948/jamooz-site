@@ -9,14 +9,12 @@ import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 const pagePath = "/guides/choose-scalp-massager-supplier";
 const pageTitle = "How to Choose a Scalp Massager Supplier | OEM Checklist for B2B Buyers | JAMOOZ";
-// The 52-word summary at the top of the page doubles as the meta description so
-// the search snippet cannot drift from the page itself.
 const pageSummary =
   "Choose a scalp massager supplier by confirming five things in writing: the MOQ and volume price tiers, the customisation scope and its minimum order per item, the sample process, the packaging specification, and the documentation provided for your destination market. Each answer should be traceable to a specification sheet or a quotation.";
 
 export const metadata: Metadata = {
   title: pageTitle,
-  description: pageSummary,
+  description: "Compare scalp massager suppliers on minimum orders, volume pricing, customization, samples, packaging and model-specific documents before placing an order.",
   alternates: { canonical: pagePath },
   robots: { index: true, follow: true },
 };

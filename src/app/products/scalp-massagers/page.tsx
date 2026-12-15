@@ -9,14 +9,12 @@ import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 const pagePath = "/products/scalp-massagers";
 
-// The 56-word summary published at the top of the page doubles as the meta
-// description, so the search snippet cannot drift from the page itself.
 const pageSummary =
   "JAMOOZ manufactures custom scalp massagers for B2B brands and distributors, and is based in Xiamen, China. Our current scalp massager, JMZ-901, combines two-speed rotation, two EMS levels, red LED light and a refillable 5 mL ampoule tank, with volume prices from US$14.80–19.00 per piece at MOQ 50 pcs and custom logo, colour and retail packaging options.";
 
 export const metadata: Metadata = {
   title: "Custom Scalp Massager Manufacturer | OEM & ODM Scalp Care Devices | JAMOOZ",
-  description: pageSummary,
+  description: "Explore the JMZ-901 scalp massager with rotating heads, EMS and a refillable 5 mL tank. Compare volume prices from 50 units and private label options.",
   alternates: { canonical: pagePath },
   robots: { index: true, follow: true },
 };
