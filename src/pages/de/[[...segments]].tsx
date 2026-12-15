@@ -1,3 +1,4 @@
+import { localizedWhatsApp } from '@/lib/localized-whatsapp';
 import localizedTitles from '@/lib/localized-page-titles.json';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +32,11 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const read = (name: string) => fs.readFileSync(path.join(dir, name), 'utf8');
   const content = JSON.parse(read((segments.join('_') || 'home') + '.json'));
   const english = route === '/contact' ? '/rfq' : route === '/certifications' ? '/about#quality-evidence' : route;
-  return {props:{...content, title: localizedTitles[route as keyof typeof localizedTitles]?.de ?? content.title, url:'/de'+route.replace(/\/$/,''), english, header:read('header.html').replace('__EN__',english), footer:read('footer.html')}};
+  const url = '/de'+route.replace(/\/$/,'');
+  const localize = (html: string) => localizedWhatsApp(html, 'de', route, domain + url);
+  // The homepage cards already carry individual model-specific messages.
+  const markup = route === '/' ? content.markup : localize(content.markup);
+  return {props:{...content, markup, title: localizedTitles[route as keyof typeof localizedTitles]?.de ?? content.title, url, english, header:read('header.html').replace('__EN__',english), footer: localize(read('footer.html'))}};
 };
 
 const StaticMarkup = memo(function StaticMarkup({ html }: { html: string }) {
