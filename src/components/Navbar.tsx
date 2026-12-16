@@ -39,7 +39,7 @@ function PreviewNavbar() {
     ['Buyer Guide', '/guides/choose-scalp-massager-supplier'],
     ['Product Comparison', '/guides/ems-vs-vibration-scalp-massager'],
     ['Neck & Shoulder Selection', '/guides/neck-shoulder-massager-selection'],
-    ['Factory Audit & Evidence', '/guides/factory-audit-checklist'],
+    ['Factory Audit & Evidence', '/certifications'],
   ] as const;
 
   const closeMobileMenu = () => {

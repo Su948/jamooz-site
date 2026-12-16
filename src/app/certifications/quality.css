@@ -1,0 +1,68 @@
+.quality{background:linear-gradient(115deg,#fff,#f3f8fa);color:#101820;padding-bottom:1px;font:16px/1.45 Arial,sans-serif;--line:1px solid #dae2e7;--teal:#087878}
+.quality .q-wrap{width:min(1460px,91%);margin:auto}
+.quality .q-hero{background:linear-gradient(117deg,#101d2b 0%,#14293a 53%,#087d7b);color:white;text-align:center;padding:clamp(45px,4vw,72px) 5% 112px}
+.q-hero span{display:inline-block;background:#087879;border-radius:40px;padding:6px 18px;color:#efffff;font-weight:600;font-size:clamp(11px,1.1vw,18px)}
+.quality h1{font:bold clamp(30px,3vw,48px)/1.09 Arial,sans-serif;letter-spacing:-.035em;color:white;max-width:990px;text-wrap:balance;margin:18px auto}
+.q-hero p{font-size:clamp(16px,1.25vw,21px);max-width:870px;margin:auto;color:#ecf5fa;text-wrap:balance}
+.q-four,.q-audits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.4vw,26px)}
+.q-audits{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.q-card{background:white;border:var(--line);border-radius:13px;box-shadow:0 7px 14px #1125330d,0 2px 3px #10273306;overflow:hidden}
+.quality h2{font:bold clamp(23px,1.9vw,31px)/1.2 Arial,sans-serif;letter-spacing:-.035em;margin:clamp(38px,3.5vw,60px) 0 24px}
+.quality h3{font:bold clamp(17px,1.22vw,21px)/1.2 Arial,sans-serif;letter-spacing:-.02em}
+.quality small{font-size:14px;display:block;color:#475569;margin-top:6px}
+.q-stats{margin-top:-44px}
+.q-stats>div,.q-tests>div{display:flex;align-items:center;gap:14px;padding:16px;min-height:88px}
+.q-stats svg,.q-tests .q-missing{width:44px;height:44px;flex:none;background:#e3f4f2;border-radius:9px;padding:9px;color:var(--teal)}
+.q-audits article{display:grid;align-items:center;grid-template-columns:27% auto;gap:5%;padding:clamp(16px,1.6vw,28px)}
+.q-audits article h3{font-size:clamp(19px,1.5vw,24px)}
+.q-audits p{margin:12px 0 16px}
+.quality button,.quality summary{cursor:pointer}
+.quality .q-action{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:white;border-radius:8px;padding:10px 14px;font:600 15px/1.35 Arial,sans-serif;min-height:44px}
+.quality .q-action:hover{background:#0f4c4c}
+.quality .q-paper,.q-missing,.q-photo{display:grid;position:relative;place-items:center;width:100%;aspect-ratio:3/4;background:white;border-radius:5px;box-shadow:0 3px 9px #1232;overflow:hidden;cursor:zoom-in}
+.q-missing{font-size:14px;color:#526373;text-align:center;padding:8px;cursor:default}
+.q-paper img{object-fit:contain}
+.q-tabs{display:flex;gap:6px 24px;flex-wrap:wrap;border-bottom:var(--line);margin-bottom:24px}
+.q-tabs button{padding:6px 2px 10px;border-bottom:3px solid transparent}
+.q-tabs button[aria-pressed=true]{color:var(--teal);border-color:currentColor;font-weight:bold}
+.q-doc{display:flex;flex-direction:column;padding:18px}
+.q-doc>div{background:#f0f4f8;margin:-18px -18px 18px;padding:18px 26%;border-bottom:var(--line)}
+.q-doc small{margin-bottom:16px}
+.q-doc button.q-action{margin-top:auto}
+.q-table{max-width:100%;overflow-x:auto;scroll-behavior:smooth;border:var(--line);border-radius:12px;background:white}
+.q-table table{width:100%;table-layout:auto;border-collapse:collapse;text-align:left;font-size:15px}
+.q-table th,.q-table td{white-space:normal;overflow-wrap:anywhere;word-break:normal;padding:12px 14px;border:var(--line)}
+.q-table th{background:#eff4f8}
+.q-photo{aspect-ratio:16/10}
+.q-photo img{object-fit:cover}
+.q-tests .q-photo,.q-tests .q-missing{width:clamp(54px,4.5vw,80px);aspect-ratio:1;height:auto;flex:none;font-size:30px}
+.quality details{margin:22px 0 44px;color:var(--teal);font-weight:600}
+.quality summary{padding:10px 0 18px}
+.quality figure{min-width:0;margin:0;overflow:visible}
+.quality figcaption{margin:10px 0 0;padding-inline:5px;overflow:visible;overflow-wrap:anywhere}
+@media(max-width:959px){.q-table table{min-width:940px}}
+.quality section{scroll-margin-top:100px}
+.quality dialog{margin:auto;max-width:94vw;max-height:92dvh;border-radius:12px;padding:12px;background:white}
+.quality dialog::backdrop{background:#071929d9}
+.quality dialog .q-close{z-index:20;position:fixed;right:4vw;top:5vh;background:#0f4c4c;color:white;font-size:28px;border-radius:50%;width:44px;height:44px;z-index:20}
+.quality dialog img{width:auto;height:auto;max-width:90vw;max-height:86dvh}
+
+@media(max-width:1100px){.q-four{grid-template-columns:repeat(2,minmax(0,1fr))}.q-audits{grid-template-columns:1fr}.q-audits article{grid-template-columns:min(27%,155px) auto}}
+@media(max-width:640px){.q-four{grid-template-columns:1fr}.q-stats{grid-template-columns:1fr 1fr;gap:8px}.q-stats>div{display:block;padding:12px}.q-stats svg{margin-bottom:8px;width:35px;height:35px}.q-stats h3{font-size:15px}.q-stats small{font-size:12px}.quality .q-hero{padding-bottom:78px}.q-audits article{display:flex;flex-direction:column;gap:20px}.q-audits article>button,.q-audits article>.q-missing{width:145px}.q-tabs{font-size:14px;gap:4px 14px}.q-doc>div{padding:16px 24%}.quality .q-action{width:100%}}
+
+.q-missing svg{width:75%}.q-missing strong{color:#086d71;overflow-wrap:anywhere}
+
+.q-protected{display:block;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.q-protected img,.q-protected svg{pointer-events:none}
+.q-protected svg,.q-protected:after{position:absolute;inset:0;width:100%;height:100%;z-index:10}
+.q-protected:after{content:'';background:transparent}
+.q-paper .q-protected{width:100%;height:100%}
+.q-paper .q-protected img{width:100%;height:100%;object-fit:contain}
+.quality .q-view section{width:min(86vw,760px)}
+.quality .q-view .q-protected img{width:100%;height:auto;max-height:none}
+.q-view footer{position:sticky;bottom:-12px;z-index:12;background:white;border-top:var(--line);padding:12px;color:#183244}
+.quality .q-link{display:block;color:#096968;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:10px 0}
+.quality .q-inquiry{width:min(94vw,680px);padding:26px}
+.quality .q-inquiry h2{margin:0 32px 20px 0}
+.q-inquiry .q-close{position:sticky!important;float:right;top:0!important;right:0!important}
+.quality .q-inquiry details{margin:0}
