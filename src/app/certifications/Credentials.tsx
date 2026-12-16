@@ -34,7 +34,7 @@ export default function Credentials({files}:{files:string[]}){
      <path d={src.endsWith('battery.webp')?'M2 6h18v12H2ZM22 10v4M12 8l-4 5h5l-3 4':src.endsWith('ipx7.webp')?'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM9 15l2 2 4-5':'M4 9a8 8 0 0 1 15-1l2 2m0-6v6h-6M20 15a8 8 0 0 1-15 1l-2-2m0 6v-6h6'}/>
     </svg>}</div>
    return <button className={isDoc?'q-paper':'q-photo'} aria-label={'Enlarge '+title} onClick={()=>open(src,title,isDoc)}>
-    {isDoc?<WatermarkedCertificate src={src} title={title}/>:<Image src={src} alt={title} fill sizes="(max-width:640px) 80vw, 320px"/>}
+    {isDoc?<WatermarkedCertificate src={src} title={title}/>:<Image src={src} alt={title} fill loading="lazy" sizes="(max-width:640px) 91vw, (max-width:1100px) 45vw, (max-width:1600px) 30vw, 480px"/>}
    </button>
  }
  return <div className="quality">
@@ -73,9 +73,10 @@ export default function Credentials({files}:{files:string[]}){
    <small>Use this matrix to plan verification. Applicable standards and available records depend on the exact model, configuration and destination.</small>
    <h2>In-House Testing Lab &amp; Quality Control</h2>
    <div className="q-four q-tests">{tests.map(([name,title])=><div key={name} className="q-card">{photo('/certificates/'+name,title,false)}<h3>{title}</h3></div>)}</div>
-   <details><summary>Explore the factory &amp; sample showroom</summary>
-    <div className="q-four">{tour.map(([name,title])=><figure key={name}>{photo('/certificates/'+name+'.webp',title,false)}<figcaption>{title}</figcaption></figure>)}</div>
-   </details>
+   <section aria-labelledby="factory-tour">
+    <h2 id="factory-tour">Inside Our Factory &amp; Showroom</h2>
+    <div className="q-four q-tour">{tour.map(([name,title])=><figure key={name}>{photo('/certificates/'+name+'.webp',title,false)}<figcaption>{title}</figcaption></figure>)}</div>
+   </section>
   </div>
   <dialog className="q-view" aria-label={preview?.title} ref={modal} onClick={e=>{if(e.target===e.currentTarget)modal.current?.close()}}>
    <button className="q-close" aria-label="Close preview" onClick={()=>modal.current?.close()}>×</button>
