@@ -31,6 +31,8 @@ const defaultProductLastModified = "2026-10-24";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const indexablePages: MetadataRoute.Sitemap = [
+    { url: companyFacts.website + "/blog", lastModified: "2026-12-18", changeFrequency: "weekly", priority: 0.7 },
+    { url: companyFacts.website + "/blog/scalp-massager-hair-tangle-test", lastModified: "2026-12-18", changeFrequency: "monthly", priority: 0.7 },
     { url: `${companyFacts.website}/privacy`, lastModified: "2026-10-24", changeFrequency: "yearly", priority: 0.2 },
     {
       url: companyFacts.website,
@@ -134,5 +136,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized.map(({ de, alternates, lastModified }) => ({ url: de, alternates, lastModified })),
   ];
 }
-
-
