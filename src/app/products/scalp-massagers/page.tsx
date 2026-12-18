@@ -38,7 +38,7 @@ function ArrowIcon() {
 }
 
 const whatsappUrl = contactLinks.whatsapp(
-  buildWhatsAppInquiryMessage({ sourcePage: pagePath, product: "Scalp massagers (category)" }),
+  buildWhatsAppInquiryMessage({ sourcePage: pagePath, product: "JMZ-901 scalp massager — category inquiry" }),
 );
 
 const breadcrumbItems = [
@@ -94,6 +94,18 @@ const supplierChecks = [
 ];
 
 const faqs = [
+  {
+    question: "Is JMZ-901 an electric scalp massager or a manual scalp brush?",
+    answer: "JMZ-901 is an electric, rechargeable scalp massager with two rotation speeds, two EMS levels, red LED light and a refillable 5 mL tank. Compare those powered functions with your retail brief rather than treating it as a manual shampoo brush.",
+  },
+  {
+    question: "What should buyers confirm about a red light scalp massager?",
+    answer: "JMZ-901 includes red LED light. The published specifications do not establish wavelength, irradiance or hair-growth efficacy. If your product brief requires those characteristics or claims, request model-specific evidence before selecting a sample or preparing packaging.",
+  },
+  {
+    question: "Can a 50-piece scalp massager order include my custom logo?",
+    answer: "The standard JMZ-901 product MOQ is 50 pcs. Custom logos, product colours and colour boxes have separate minimums of 500 pcs; custom colours are counted per colour. Corrugated-box customisation starts from 300 pcs. Confirm the exact configuration and quotation before ordering.",
+  },
   {
     question: "What makes a portable scalp massager suitable for retail?",
     answer: "Four checks: how it is powered, whether the contact head suits daily home use, whether the packaging can carry retail branding, and whether the supplier supports repeat orders.",
@@ -334,7 +346,7 @@ export default function ScalpMassagersPage() {
             </div>
           </div>
           <div className="min-w-0 rounded-3xl border border-white/12 bg-white/[0.07] p-5 backdrop-blur sm:p-8">
-            <InquiryForm id="scalp-massagers-inquiry-form" sourcePage={pagePath} theme="dark" initialProduct="Scalp massagers (category)" submitLabel="REQUEST FACTORY QUOTE" detailsOpen includeTargetMarket />
+            <InquiryForm id="scalp-massagers-inquiry-form" sourcePage={pagePath} theme="dark" initialProduct="JMZ-901 scalp massager — category inquiry" submitLabel="REQUEST FACTORY QUOTE" detailsOpen includeTargetMarket />
           </div>
         </div>
       </section>
