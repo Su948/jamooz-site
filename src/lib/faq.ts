@@ -104,6 +104,16 @@ export const productFaqs: Record<string, readonly FaqEntry[]> = {
   ],
   "jmz-802": [
     {
+      question: "How do I choose between a hand and wrist massager and an elbow massager?",
+      answer: "Choose the contact area and functions before comparing prices. JMZ-802 is a hand and wrist device combining air pressure, bidirectional kneading and warming. JMZ-722 is an elbow wrap combining air compression, EMS and warming. They serve different product formats; compare the intended contact area and a physical sample before selecting a model for your range.",
+      link: { label: "Compare the JMZ-722 elbow format", href: "/products/jmz-722" },
+    },
+    {
+      question: "What should I confirm before ordering a JMZ-802 sample?",
+      answer: "Specify JMZ-802, your destination country and whether you need a standard or customised sample. Confirm the control settings, hand and wrist fit, included accessories, packaging, applicable documentation and shipping cost. The published standard sample price is US$18.50; availability and final terms are confirmed with the quotation.",
+      link: { label: "Request a JMZ-802 sample quotation", href: "#inquiry" },
+    },
+    {
       question: "How do the pressure levels differ?",
       answer:
         "It has 5 air pressure levels, from gentler to firmer. It also provides two-way kneading with 3 speed levels, reversing direction approximately every 5 seconds.",
@@ -126,7 +136,7 @@ export const productFaqs: Record<string, readonly FaqEntry[]> = {
     {
       question: "Can JMZ-802 be supplied as a private-label product?",
       answer:
-        "Yes. Standard customisation minimums are 500 pcs for a logo, 500 pcs per colour, 500 pcs for a colour box and 300 pcs for a corrugated box. Artwork method, sample timing and production schedule are confirmed with the final quotation.",
+        "Yes. The standard product MOQ is 50 pcs, while customisation has separate minimums: 500 pcs for a logo, 500 pcs per colour, 500 pcs for a colour box and 300 pcs for a corrugated box. A 50-piece standard order does not establish eligibility for those custom options. Artwork method, sample timing and production schedule are confirmed with the final quotation.",
     },
   ],
   "jmz-903": [
