@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { jmz729s, jmz801, jmzCspl002 } from "@/lib/preview-products/new-products";
+import { jmz807p, jmz706w, jmz706h } from "@/lib/preview-products/planned-products";
+import { jmzCspl003 } from "@/lib/october-products";
+import { jmzR006Specs } from "@/lib/preview-products/jmz-r006";
 import { jmzCspl005 } from "@/lib/preview-products/november-products";
 
 const pagePath = "/guides/neck-shoulder-massager-selection";
@@ -31,6 +35,27 @@ const products = [
   { model: "JMZ-R006", name: "3D Kneading Neck & Shoulder Massager", image: "/products/jmz-r006/JMZ-R006-02-hero.png", href: "/products/jmz-r006", tags: ["3D kneading", "Heating", "Type-C", "USB rechargeable"] },
   { model: jmzCspl005.model, name: jmzCspl005.name, image: jmzCspl005.gallery[0].src, href: `/products/${jmzCspl005.slug}`, tags: jmzCspl005.badges },
 ] as const;
+
+
+const comparisonSources = [
+  jmz706h, jmz706w, jmz729s, jmz801, jmz807p,
+  jmzCspl002, jmzCspl003, { model: "JMZ-R006", specs: jmzR006Specs }, jmzCspl005,
+];
+
+function comparisonValues(model: string, field: RegExp) {
+  const source = comparisonSources.find((item) => item.model === model);
+  const values = source?.specs
+    .filter((item) => item.status === "Confirmed" && field.test(item.item))
+    .map((item) => `${item.item}: ${item.value}`);
+  return values?.length ? values : ["Confirm with sample"];
+}
+
+const comparisonFields = [
+  { label: "Modes & adjustment", field: /mode|program|speed|intensity|kneading/i },
+  { label: "Warming", field: /heat/i },
+  { label: "Battery & charging", field: /battery|charging/i },
+  { label: "Product size", field: /^Product Size/i },
+];
 
 const buyerChecks = [
   ["Format", "Decide whether your channel needs a pillow, compact neck support or wearable U-shaped massager."],
@@ -71,8 +96,47 @@ export default function NeckShoulderSelectionGuidePage() {
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/rfq?product=Neck%20massage%20pillow%20selection" className="inline-flex min-h-12 items-center justify-center rounded-full bg-violet-700 px-7 py-3.5 text-sm font-black text-white transition hover:bg-violet-800">REQUEST A RECOMMENDATION</Link>
-              <Link href="/products/neck-shoulder-massagers" className="inline-flex min-h-12 items-center justify-center rounded-full border border-violet-300 bg-white px-7 py-3.5 text-sm font-black text-violet-800 transition hover:bg-violet-50">VIEW CATEGORY</Link>
+              <a href="#model-comparison" className="inline-flex min-h-12 items-center justify-center rounded-full border border-violet-300 bg-white px-7 py-3.5 text-sm font-black text-violet-800 transition hover:bg-violet-50">COMPARE ALL 9 MODELS</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="model-comparison" aria-labelledby="comparison-title" className="scroll-mt-28 border-y border-violet-100 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <h2 id="comparison-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Compare specifications side by side</h2>
+          <p id="comparison-help" className="mt-5 max-w-4xl text-base leading-8 text-zinc-700">Compare the published specifications for all {products.length} models. Speed, intensity and massage modes describe different controls. Battery capacity does not establish runtime. Unlisted details require confirmation and do not mean a function is absent.</p>
+          <p className="mt-3 text-sm leading-7 text-zinc-600">On smaller screens, swipe horizontally or focus the table and use the arrow keys. Open a model for its full specifications and documentation scope.</p>
+          <div tabIndex={0} role="region" aria-label="Neck massager specification comparison" aria-describedby="comparison-help" className="mt-8 max-w-full overflow-x-auto rounded-2xl border border-violet-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700">
+            <table className="w-full min-w-[1120px] border-collapse text-left text-sm">
+              <caption className="sr-only">Confirmed neck and shoulder massager specifications by model</caption>
+              <thead className="bg-violet-50 text-violet-950">
+                <tr>
+                  <th scope="col" className="sticky left-0 z-20 min-w-[190px] border-b border-violet-200 bg-violet-50 p-4">Model &amp; format</th>
+                  {comparisonFields.map((column) => <th key={column.label} scope="col" className="min-w-[180px] border-b border-violet-200 p-4">{column.label}</th>)}
+                  <th scope="col" className="min-w-[170px] border-b border-violet-200 p-4">Sample &amp; quotation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {products.map((product) => (
+                  <tr key={product.model}>
+                    <th scope="row" className="sticky left-0 z-10 border-b border-violet-100 bg-white p-4 align-top">
+                      <Link href={product.href} className="inline-flex min-h-11 items-center font-bold text-violet-800 underline underline-offset-4">{product.model}</Link>
+                      <span className="mt-2 block max-w-[190px] font-normal leading-6 text-zinc-700">{product.name}</span>
+                    </th>
+                    {comparisonFields.map((column) => (
+                      <td key={column.label} className="border-b border-violet-100 p-4 align-top text-zinc-700">
+                        <ul className="space-y-3">{comparisonValues(product.model, column.field).map((value) => <li key={value} className="leading-6">{value}</li>)}</ul>
+                      </td>
+                    ))}
+                    <td className="border-b border-violet-100 p-4 align-top">
+                      <Link href={`/rfq?product=${encodeURIComponent(product.model)}`} className="inline-flex min-h-11 items-center rounded-full bg-violet-700 px-4 py-2 font-bold text-white">Quote {product.model}</Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
