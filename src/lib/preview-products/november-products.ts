@@ -2,7 +2,7 @@ import type { ProductDetailConfig, ProductImage } from "@/lib/product-detail";
 
 const gallery = (slug: string, alts: readonly string[]): readonly ProductImage[] =>
   alts.map((alt, index) => ({
-    src: `/products/${slug}/${String(index + 1).padStart(2, "0")}.jpg`,
+    src: index === 0 ? `/products/${slug}/01-hero.webp` : `/products/${slug}/${String(index + 1).padStart(2, "0")}.jpg`,
     alt,
   }));
 

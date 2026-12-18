@@ -91,9 +91,6 @@ const neckProducts: readonly BodyAreaProduct[] = [
     price: 'US$21.50–26.00 / pc',
   },
 ];
-const neckCardImage = (model: string) => model === 'JMZ-R006'
-  ? '/products/jmz-r006/JMZ-R006-01-home-card-wide.jpg'
-  : `/products/${model.toLowerCase()}/01-home-card-wide.jpg`;
 const waistProducts: readonly BodyAreaProduct[] = octoberProductCards.filter(product=>product.model==='JMZ-723'||product.model==='JMZ-727');
 const handProducts: readonly BodyAreaProduct[] = [
   { model:'JMZ-802', category:'Hand & Wrist', name:'3-in-1 Air Pressure Hand & Wrist Massager', image:'/products/jmz-802/01-hero.webp', href:'/products/jmz-802', price:'US$13.30–15.10 / pc' },
@@ -437,7 +434,8 @@ export default function HomepagePreview(){
 
     <section id="solutions" className="scroll-mt-24 bg-white py-10 md:py-14">
       <div className="mx-auto max-w-[1440px] px-3 md:px-6">
-        <div className="relative mx-auto overflow-hidden" style={{aspectRatio:'1920 / 1059'}}>
+        <div className="relative mx-auto overflow-hidden bg-[#faf8ff]">
+          <div className="relative w-full max-lg:w-[190%]" style={{aspectRatio:'1920 / 1059'}}>
           <img src={painImage} alt="Body map for choosing a massager by target area" width="1920" height="1059" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />
           <div aria-hidden="true" className="absolute inset-y-0 left-0 overflow-hidden bg-[#faf8ff]" style={{width:pct(1000,1920)}}>
             <img src={painImage} alt="" width="1920" height="1059" loading="lazy" decoding="async" className="absolute top-0 h-full max-w-none" style={{left:'-8%',width:'192%'}} />
@@ -458,8 +456,8 @@ export default function HomepagePreview(){
               <ellipse cx="653" cy="494" rx="29" ry="98" transform="rotate(-5 653 494)" />
             </g>
           </svg>}
-          <div className="absolute inset-x-0 top-0 z-[5] flex h-[16%] items-center justify-center bg-[#faf8ff] px-4">
-            <h2 className="text-center text-[clamp(18px,2.2vw,38px)] font-semibold tracking-tight text-[#45245f]">Hover Over the Body to Explore Products</h2>
+          <div className="absolute inset-x-0 top-0 z-[5] max-lg:w-[52.63%] flex h-[16%] items-center justify-center bg-[#faf8ff] px-4">
+            <h2 className="text-center text-[clamp(18px,2.2vw,38px)] font-semibold tracking-tight text-[#45245f]"><span className="hidden lg:inline">Hover Over the Body to Explore Products</span><span className="lg:hidden">Tap a Body Area to Explore Products</span></h2>
           </div>
           {painStates.map(p=><button
             key={p.id}
@@ -471,32 +469,33 @@ export default function HomepagePreview(){
             className="absolute z-10 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
             style={{left:pct(p.x-80,1920),top:pct(p.y,1059),width:pct(p.w,1920),height:pct(p.h,1059)}}
           />)}
+          </div>
           {activePainGroup&&<div
             aria-label={activePainGroup.ariaLabel}
             aria-live="polite"
-            className="absolute z-[15] flex flex-col justify-center overflow-hidden bg-[#faf8ff]"
+            className="lg:absolute max-lg:h-auto! max-lg:w-full! max-lg:p-3! z-[15] flex flex-col justify-center overflow-hidden bg-[#faf8ff]"
             style={{left:pct(activePainId==='p9'?920:1030,1920),top:pct(160,1059),width:pct(activePainId==='p9'?990:790,1920),height:pct(875,1059),padding:'clamp(4px,1.2vw,18px)'}}
           >
-            <p className="mb-[clamp(3px,0.7vw,10px)] text-center text-[clamp(7px,0.8vw,13px)] font-black uppercase tracking-[0.18em] text-violet-700">{activePainGroup.title}</p>
-            <div className="grid grid-cols-2 gap-[clamp(4px,1vw,16px)]">
+            <p className="mb-[clamp(3px,0.7vw,10px)] text-center max-lg:text-[12px] text-[clamp(7px,0.8vw,13px)] font-black uppercase tracking-[0.18em] text-violet-700">{activePainGroup.title}</p>
+            <div className="grid grid-cols-2 max-lg:gap-3 gap-[clamp(4px,1vw,16px)]">
               {activePainGroup.products.map(product=><Link
                 key={product.model}
                 href={product.href}
                 aria-label={`View ${product.model} ${product.name}`}
                 className="group flex min-w-0 flex-col overflow-hidden rounded-[clamp(6px,1.2vw,18px)] border border-violet-100 bg-white shadow-[0_8px_30px_rgba(74,47,112,0.08)] transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-[0_12px_34px_rgba(74,47,112,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
-                <span className={`relative block ${activePainId==='p9'?'aspect-[3/1] bg-[#f1f3f6]':'aspect-[4/3] bg-[#f7f7f9]'} overflow-hidden`}>
-                  <NextImage src={activePainId==='p9'?neckCardImage(product.model):product.image} alt={`${product.model} ${product.name}`} fill unoptimized={activePainId==='p9'} loading="lazy" decoding="async" onError={event=>{const image=event.currentTarget;if(!image.dataset.originalFallback){image.dataset.originalFallback='true';image.removeAttribute('srcset');image.src=product.image;}}} sizes="(min-width: 1200px) 280px, 20vw" className="object-contain transition duration-500 group-hover:scale-[1.035]" />
+                <span className={`relative block ${activePainId==='p9'?'lg:aspect-[3/1] max-lg:aspect-[4/3] bg-white':'aspect-[4/3] bg-[#f7f7f9]'} overflow-hidden`}>
+                  <NextImage src={product.image} alt={`${product.model} ${product.name}`} fill loading="lazy" decoding="async" sizes="(min-width: 1200px) 280px, (min-width: 1024px) 24vw, 47vw" className="object-contain transition duration-500 group-hover:scale-[1.035]" />
                 </span>
-                <span className="flex flex-1 flex-col p-[clamp(4px,0.9vw,14px)]">
-                  <span className="text-[clamp(7px,0.72vw,12px)] font-black uppercase tracking-[0.14em] text-violet-700">{product.model} · {product.category}</span>
-                  <span className="mt-[clamp(2px,0.35vw,6px)] text-[clamp(9px,1vw,16px)] font-semibold leading-tight text-[#302050]">{product.name}</span>
-                  <span className="mt-auto pt-[clamp(3px,0.55vw,8px)] text-[clamp(8px,0.85vw,14px)] font-black text-[#302050]">{product.price}</span>
-                  <span className="mt-[clamp(3px,0.55vw,8px)] inline-flex w-full items-center justify-center rounded-full bg-violet-700 px-2 py-[clamp(3px,0.45vw,7px)] text-[clamp(7px,0.75vw,12px)] font-bold text-white transition group-hover:bg-violet-800">View Product →</span>
+                <span className="flex flex-1 flex-col max-lg:p-2 p-[clamp(4px,0.9vw,14px)]">
+                  <span className="max-lg:text-[10px] text-[clamp(7px,0.72vw,12px)] font-black uppercase tracking-[0.14em] text-violet-700">{product.model} · {product.category}</span>
+                  <span className="mt-[clamp(2px,0.35vw,6px)] max-lg:text-[13px] text-[clamp(9px,1vw,16px)] font-semibold leading-tight text-[#302050]">{product.name}</span>
+                  <span className="mt-auto pt-[clamp(3px,0.55vw,8px)] max-lg:text-[11px] text-[clamp(8px,0.85vw,14px)] font-black text-[#302050]">{product.price}</span>
+                  <span className="mt-[clamp(3px,0.55vw,8px)] inline-flex max-lg:min-h-9 w-full items-center justify-center rounded-full bg-violet-700 px-2 py-[clamp(3px,0.45vw,7px)] max-lg:text-[12px] text-[clamp(7px,0.75vw,12px)] font-bold text-white transition group-hover:bg-violet-800">View Product →</span>
                 </span>
               </Link>)}
             </div>
-            {activePainId==='p9'&&<Link href={productCategoryHref('Neck & Shoulder')} className="mt-[clamp(4px,1vw,16px)] inline-flex shrink-0 items-center justify-center self-center rounded-full border border-violet-300 bg-white px-6 py-[clamp(4px,0.6vw,9px)] text-[clamp(9px,0.9vw,14px)] font-bold text-violet-700 transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">View More →</Link>}
+            {activePainId==='p9'&&<Link href={productCategoryHref('Neck & Shoulder')} className="mt-[clamp(4px,1vw,16px)] max-lg:min-h-10 max-lg:text-sm inline-flex shrink-0 items-center justify-center self-center rounded-full border border-violet-300 bg-white px-6 py-[clamp(4px,0.6vw,9px)] text-[clamp(9px,0.9vw,14px)] font-bold text-violet-700 transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">View More →</Link>}
           </div>}
         </div>
       </div>

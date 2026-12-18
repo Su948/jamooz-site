@@ -1,5 +1,5 @@
 export const jmz702Gallery = [
-  { src: "/products/jmz-702/JMZ-702-02-hero.webp", alt: "JMZ-702 heated vibration egg massage chair in a three-quarter view" },
+  { src: "/products/jmz-702/JMZ-702-02-hero.webp", alt: "JMZ-702 heated vibration egg massage chair viewed from the front" },
   { src: "/products/jmz-702/JMZ-702-03-front.webp", alt: "JMZ-702 egg massage chair viewed from the front" },
   { src: "/products/jmz-702/JMZ-702-04-rear-controls.webp", alt: "Rear view of the JMZ-702 showing its three-button control panel and Type-C port" },
   { src: "/products/jmz-702/JMZ-702-05-three-quarter.webp", alt: "JMZ-702 egg massage chair viewed from the opposite side" },

@@ -1,5 +1,5 @@
 export const jmzR006Gallery = [
-  { src: "/products/jmz-r006/JMZ-R006-02-hero.png", alt: "JMZ-R006 rechargeable neck and shoulder massager in ivory and grey" },
+  { src: "/products/jmz-r006/JMZ-R006-01-home-card.webp", alt: "JMZ-R006 rechargeable neck and shoulder massager in ivory and grey" },
   { src: "/products/jmz-r006/JMZ-R006-03-front.png", alt: "Front view of the JMZ-R006 U-shaped neck massager" },
   { src: "/products/jmz-r006/JMZ-R006-04-side-controls.png", alt: "Side view showing the JMZ-R006 three-button control panel" },
   { src: "/products/jmz-r006/JMZ-R006-05-opposite-side.png", alt: "Opposite side profile of the JMZ-R006 massager" },
