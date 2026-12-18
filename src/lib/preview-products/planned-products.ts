@@ -116,6 +116,7 @@ export const jmz706w: ProductDetailConfig = {
 
 export const jmz706h: ProductDetailConfig = {
   relatedLinks: [
+    { href: "/products/jmz-706w", eyebrow: "Compare models", name: "Neck and trapezius massage pillow with three kneading speeds", linkLabel: "View JMZ-706W" },
     { href: "/products/jmz-cspl005", eyebrow: "Compare models", name: "Cordless Heated Kneading Massage Pillow", linkLabel: "View JMZ-CSPL005" },
   ],
   slug: "jmz-706h",
