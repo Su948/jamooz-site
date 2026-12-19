@@ -10,7 +10,7 @@ import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 const pagePath = "/products/scalp-massagers";
 
 const pageSummary =
-  "JAMOOZ manufactures custom scalp massagers for B2B brands and distributors, and is based in Xiamen, China. Our current scalp massager, JMZ-901, combines two-speed rotation, two EMS levels, red LED light and a refillable 5 mL ampoule tank, with volume prices from US$14.80–19.00 per piece at MOQ 50 pcs and custom logo, colour and retail packaging options.";
+  "JAMOOZ manufactures the JMZ-901 scalp massager in Xiamen, China. It combines two rotation speeds, two EMS levels, red LED light and a refillable 5 mL tank. Standard wholesale orders start at 50 units. The unit price is US$19.00 for 50–499 units and US$14.80 for 5,000 or more. Custom logos and printed colour boxes each require at least 500 units.";
 
 export const metadata: Metadata = {
   title: "Custom Scalp Massager Manufacturer | OEM & ODM Scalp Care Devices | JAMOOZ",
@@ -111,8 +111,8 @@ const faqs = [
     answer: "Four checks: how it is powered, whether the contact head suits daily home use, whether the packaging can carry retail branding, and whether the supplier supports repeat orders.",
   },
   {
-    question: "What is the MOQ for your scalp massager?",
-    answer: "50 pcs for JMZ-901.",
+    question: "How much does the JMZ-901 cost at wholesale?",
+    answer: "The standard price per unit is US$19.00 for 50–499 units, US$17.00 for 500–2,999, US$15.30 for 3,000–4,999 and US$14.80 for 5,000 or more. For a custom quote, include your quantity, destination and packaging requirements.",
   },
   {
     question: "What is the minimum order for a custom logo or colour?",
