@@ -45,14 +45,19 @@ const comparisonSources = [
 function comparisonValues(model: string, field: RegExp) {
   const source = comparisonSources.find((item) => item.model === model);
   const values = source?.specs
-    .filter((item) => item.status === "Confirmed" && field.test(item.item))
+    .filter((item) => item.status === "Confirmed" && (field.test(item.item) || (/^(?:Working )?Functions$/.test(item.item) && field.test(item.value))))
     .map((item) => `${item.item}: ${item.value}`);
-  return values?.length ? values : ["Confirm with sample"];
+  // General function rows can omit the controls recorded in supplied badges.
+  const badges = source && "badges" in source ? source.badges.filter((badge) => field.test(badge)) : [];
+  const results = values?.length
+    ? values.every((value) => /^(?:Working )?Functions:/.test(value)) ? [...values, ...badges] : values
+    : badges;
+  return results.length ? results : ["Confirm with sample"];
 }
 
 const comparisonFields = [
-  { label: "Modes & adjustment", field: /mode|program|speed|intensity|kneading/i },
-  { label: "Warming", field: /heat/i },
+  { label: "Modes & adjustment", field: /\b(?:modes?|programs?|speeds?|intensity|kneading)\b/i },
+  { label: "Warming", field: /heat|warm/i },
   { label: "Battery & charging", field: /battery|charging/i },
   { label: "Product size", field: /^Product Size/i },
 ];
