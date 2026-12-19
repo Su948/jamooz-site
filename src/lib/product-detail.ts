@@ -44,6 +44,14 @@ export type ProductRelatedLink = {
   linkLabel: string;
 };
 
+/** Optional 30-second hardware walkthrough shown in the feature area. */
+export type ProductWalkthrough = {
+  title: string;
+  video: string;
+  poster: string;
+  caption: string;
+};
+
 export type ProductDetailConfig = {
   slug: string;
   model: string;
@@ -66,6 +74,7 @@ export type ProductDetailConfig = {
   featuresTitle: string;
   featuresIntro: string;
   features: readonly ProductFeature[];
+  walkthrough?: ProductWalkthrough;
   procurementSpecItems?: readonly string[];
   specsIntro: string;
   specs: readonly ProductSpec[];

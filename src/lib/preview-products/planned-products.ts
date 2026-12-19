@@ -205,6 +205,13 @@ export const jmz901: ProductDetailConfig = {
     { title: "Red LED light", copy: "Red LED light is integrated into the working head." },
     { title: "Refillable 5 mL tank", copy: "A removable ampoule tank is shown with a 5 mL capacity." },
   ],
+  walkthrough: {
+    title: "JMZ-901 Hardware & Detachable Tank Walkthrough (30s)",
+    video: "/videos/jmz901-hardware-walkthrough.mp4",
+    poster: "/videos/jmz901-video-poster.webp",
+    caption:
+      "30-second walkthrough of the JMZ-901 covering the two-button layout (Power/EMS and M-key speed), 2-level EMS bottom blue indicator ring, recessed USB-C port with removable silicone cap, central Red LEDs, and rear push-release 5 mL liquid cartridge.",
+  },
   specsIntro: "These details are taken from the supplied product visuals. Please confirm the final technical sheet before relying on unlisted values.",
   specs: [
     { item: "Model", value: "JMZ-901", status: "Confirmed" },

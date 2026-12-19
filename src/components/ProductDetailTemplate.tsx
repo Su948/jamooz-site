@@ -7,6 +7,7 @@ import ProductGallery from "@/components/ProductGallery";
 import ProductJsonLd from "@/components/ProductJsonLd";
 import RegionalPricingCard from "@/components/RegionalPricingCard";
 import RelatedProducts from "@/components/RelatedProducts";
+import WalkthroughVideo from "@/components/WalkthroughVideo";
 import { contactLinks } from "@/lib/company";
 import { productFaqs } from "@/lib/faq";
 import { liveCategoryFor } from "@/lib/product-categories";
@@ -149,6 +150,23 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
           </div>
         </div>
       </section>
+
+      {product.walkthrough && (
+        <section id="walkthrough" className="scroll-mt-24 border-t border-[#dfe5ee] bg-white py-16 sm:py-20">
+          <div className={shell}>
+            <p className={sectionLabel}>Video walkthrough</p>
+            <h2 className={sectionTitle}>{product.walkthrough.title}</h2>
+            <div className="mt-8 max-w-4xl">
+              <WalkthroughVideo
+                src={product.walkthrough.video}
+                poster={product.walkthrough.poster}
+                title={product.walkthrough.title}
+              />
+              <p className="mt-4 text-sm leading-6 text-[#607086]">{product.walkthrough.caption}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="specifications" className="scroll-mt-24 border-y border-[#dfe5ee] bg-[#f1f5f9] py-20 sm:py-24">
         <div className={shell}>

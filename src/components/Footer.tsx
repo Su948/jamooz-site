@@ -44,6 +44,7 @@ export default function Footer() {
               <li><Link href="/custom" className="hover:text-white">Private label branding</Link></li>
               <li><Link href="/custom" className="hover:text-white">Gift box packaging</Link></li>
               <li><Link href="/certifications" className="hover:text-white">Factory audit &amp; evidence</Link></li>
+              <li><Link href="/blog" className="hover:text-white">Sourcing blog</Link></li>
               <li><Link href="/guides/neck-shoulder-massager-selection" className="hover:text-white">Neck massager selection</Link></li>
               <li>Global delivery support</li>
             </ul>

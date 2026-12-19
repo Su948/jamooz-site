@@ -17,7 +17,7 @@ const productLastModified: Record<string, string> = {
   "jmz-903": "2026-11-24",
   "jmz-807p": "2026-10-24",
   "jmz-706w": "2026-10-24",
-  "jmz-901": "2026-11-11",
+  "jmz-901": "2026-12-18",
   "jmz-706h": "2026-10-24",
   "jmz-722": "2026-10-24",
   "jmz-801": "2026-10-24",
@@ -95,6 +95,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${companyFacts.website}/guides/factory-audit-checklist`,
       lastModified: "2026-11-24",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${companyFacts.website}/blog`,
+      lastModified: "2026-12-18",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${companyFacts.website}/blog/red-light-ems-scalp-massager-applicator-b2b-sourcing-guide`,
+      lastModified: "2026-12-18",
       changeFrequency: "monthly",
       priority: 0.7,
     },
