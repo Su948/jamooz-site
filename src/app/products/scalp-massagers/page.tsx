@@ -282,15 +282,21 @@ export default function ScalpMassagersPage() {
             ))}
           </ol>
           <p className={`mt-8 max-w-3xl ${bodyCopy}`}>
-            Two guides go deeper on the decisions behind this framework —{" "}
+            Use the{" "}
             <Link href="/guides/choose-scalp-massager-supplier" className={guideLinkCls}>
-              the scalp massager supplier checklist
+              scalp massager supplier checklist
             </Link>{" "}
-            and{" "}
+            to shortlist factories, then compare{" "}
             <Link href="/guides/ems-vs-vibration-scalp-massager" className={guideLinkCls}>
-              how EMS and vibration structures differ
-            </Link>
-            .
+              EMS and vibration
+            </Link>{" "}
+            before ordering samples.
+          </p>
+          <p className={`mt-4 max-w-3xl ${bodyCopy}`}>
+            For models with an oil applicator, see{" "}
+            <Link href="/blog/red-light-ems-scalp-massager-applicator-b2b-sourcing-guide" className={guideLinkCls}>
+              how to check a red light and EMS scalp massager for leaks, clogs and hair tangling
+            </Link>.
           </p>
         </div>
       </section>
