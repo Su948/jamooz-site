@@ -81,7 +81,10 @@ export default function ProductCatalogDirectory({ groups }: { groups: readonly C
             <span className="text-violet-700">OEM / ODM · MOQ from 50 pcs</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-zinc-600 md:mt-6 md:text-base md:leading-7">
-            Compare massage devices by application, function and format. Samples, private-label branding and OEM/ODM support are available for global wellness brands and distributors.
+            Compare{" "}
+            <Link href="/products/neck-shoulder-massagers" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">neck and shoulder massagers</Link>,{" "}
+            <Link href="/products/scalp-massagers" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">scalp massagers</Link> and{" "}
+            <Link href="/products/cupping-gua-sha" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">electric cupping devices</Link> by function and format. Samples, private-label branding and OEM/ODM support are available for global wellness brands and distributors.
           </p>
         </div>
       </section>

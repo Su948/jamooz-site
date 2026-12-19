@@ -50,7 +50,7 @@ function PreviewNavbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 text-zinc-900 shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex h-[76px] max-w-[1500px] items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[76px] max-w-[1500px] items-center gap-2 px-2 min-[380px]:gap-6 min-[380px]:px-4 sm:px-6 lg:px-8">
         <Link href={homepage} className="mr-auto flex shrink-0 flex-col leading-none" aria-label="JAMOOZ home"><span className="text-[30px] font-black tracking-[-0.06em] text-violet-800">JAMOOZ</span><span className="mt-1 text-[8px] font-bold uppercase tracking-[0.22em] text-zinc-500">Wellness Technology</span></Link>
         <nav className="hidden h-full items-center gap-8 text-[12px] font-bold tracking-[0.045em] xl:flex" aria-label="Primary navigation">
           <div className="group/products relative flex h-full items-center">
