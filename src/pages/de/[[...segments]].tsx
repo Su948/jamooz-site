@@ -1,3 +1,4 @@
+import { localizedGallery } from '@/lib/localized-gallery';
 import { localizedWhatsApp } from '@/lib/localized-whatsapp';
 import localizedTitles from '@/lib/localized-page-titles.json';
 import fs from 'node:fs';
@@ -35,7 +36,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const url = '/de'+route.replace(/\/$/,'');
   const localize = (html: string) => localizedWhatsApp(html, 'de', route, domain + url);
   // The homepage cards already carry individual model-specific messages.
-  const markup = route === '/' ? content.markup : localize(content.markup);
+  const markup = route === '/' ? content.markup : localizedGallery(localize(content.markup), route);
   return {props:{...content, markup, title: localizedTitles[route as keyof typeof localizedTitles]?.de ?? content.title, url, english, header:read('header.html').replace('__EN__',english), footer: localize(read('footer.html'))}};
 };
 
