@@ -87,8 +87,8 @@ export const jmz727: ProductDetailConfig = {
   featuresLabel:'Three functions',featuresTitle:'EMS, Warmth and Near-Infrared in One Belt',
   featuresIntro:'A flexible wrap and removable controller keep the system straightforward to wear, adjust and store.',
   features:[{title:'Eight EMS modes',copy:'Select one of eight EMS pulse patterns for a different stimulation rhythm.'},{title:'Warmth and near-infrared',copy:'Heating and near-infrared functions complement the EMS system.'},{title:'Convenient controls',copy:'Adjust operation with the main-unit buttons or supplied handheld remote.'},{title:'Rechargeable design',copy:'The main unit contains a 2500mAh battery; the remote contains a 400mAh battery.'}],
-  specsIntro:'Review the JMZ-727 electrical and dimensional specifications below. Please contact us for rated power, product weight and packing weight before ordering.',
-  specs:specs([['Model','JMZ-727'],['Functions','EMS / near-infrared / heating'],['Input','5 V / 2 A'],['EMS Modes','8 modes'],['Battery','Main unit 2500mAh / remote 400mAh'],['Control','Buttons with handheld remote'],['Belt Size','930 × 135 mm'],['Color Box Size','512 × 137 × 49 mm']]),
+  specsIntro:'Before ordering, confirm the rated power, packed weight and whether the extension strap is included in your quotation.',
+  specs:specs([['Model','JMZ-727'],['Functions','EMS / near-infrared / heating'],['Input','5 V / 2 A'],['EMS Modes','8 modes'],['Battery','Main unit 2500mAh / remote 400mAh'],['Control','Buttons with handheld remote'],['Main Belt','930 × 135 mm'],['Extension Strap','350 × 60 mm'],['Net Weight','200 g'],['Color Box Size','512 × 137 × 49 mm']]),
   relatedLinks: [
     { href: "/products/jmz-723", eyebrow: "Compare waist belts", name: "Rechargeable EMS & Heated Waist Belt", linkLabel: "View JMZ-723" },
     ...relatedLinks,
