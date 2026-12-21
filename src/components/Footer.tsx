@@ -1,3 +1,4 @@
+import { FooterWhatsApp } from './FloatingContactActions';
 import Link from 'next/link';
 import { companyFacts, contactLinks } from '@/lib/company';
 import { operationalClaims } from '@/lib/operational-claims';
@@ -55,7 +56,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-white/68">
               <li>{companyFacts.legalName}</li>
               <li><a href={contactLinks.email} data-analytics-location="footer" className="hover:text-white">{companyFacts.contact.email}</a></li>
-              <li><a href={contactLinks.whatsapp("Hello JAMOOZ, I would like to discuss a product project.")} data-analytics-location="footer" className="hover:text-white">WhatsApp: {companyFacts.contact.whatsappDisplay}</a></li>
+              <li><FooterWhatsApp /></li>
               <li className="leading-6">{companyFacts.location.fullAddress}</li>
               <li>{operationalClaims.responseShort}</li>
             </ul>

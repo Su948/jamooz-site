@@ -2,8 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { contactLinks } from "@/lib/company";
+import { companyFacts, contactLinks } from "@/lib/company";
 import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
+
+function productModel(path: string) {
+  return path.match(/^\/products\/(jmz-[a-z0-9]+)\/?$/i)?.[1].toUpperCase();
+}
+
+export function FooterWhatsApp() {
+  const pathname = usePathname() ?? "/";
+  const product = productModel(pathname);
+  const href = contactLinks.whatsapp(
+    product
+      ? buildWhatsAppInquiryMessage({ sourcePage: pathname, product })
+      : "Hello JAMOOZ, I would like to discuss a product project.",
+  );
+  return <a href={href} data-analytics-location="footer" className="hover:text-white">WhatsApp: {companyFacts.contact.whatsappDisplay}</a>;
+}
 
 export default function FloatingContactActions() {
   const pathname = usePathname() ?? '/';
@@ -13,11 +28,11 @@ export default function FloatingContactActions() {
   }
 
   const whatsappUrl = contactLinks.whatsapp(
-    buildWhatsAppInquiryMessage({ sourcePage: pathname }),
+    buildWhatsAppInquiryMessage({ sourcePage: pathname, product: productModel(pathname) }),
   );
   const showQuoteButton = pathname !== "/rfq";
   // Product-page forms already include the current model and source page.
-  const quoteHref = /^\/products\/jmz-[a-z0-9]+\/?$/i.test(pathname) ? "#inquiry" : "/rfq";
+  const quoteHref = productModel(pathname) ? "#inquiry" : "/rfq";
 
   return (
     <div
