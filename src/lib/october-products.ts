@@ -29,8 +29,8 @@ export const jmz723: ProductDetailConfig = {
   customizationOptions,
   featuresLabel:'EMS & warmth',featuresTitle:'Adjustable Waist Comfort with Remote Control',
   featuresIntro:'Choose a pulse pattern, adjust the intensity gradually and add warmth to suit your daily routine.',
-  features:[{title:'Seven pulse modes',copy:'Seven EMS patterns and 15 intensity levels provide adjustable stimulation.'},{title:'Two warming settings',copy:'Select warmth from the remote. The supplied specification lists a maximum temperature of 50°C.'},{title:'Rechargeable system',copy:'A 2000mAh main unit and 300mAh remote provide rechargeable operation.'},{title:'Flexible straps',copy:'The set includes a waist belt, extension strap and smaller arm strap.'}],
-  specsIntro:'Dimensions and operating details follow the supplied specification sheet. Model JMZ-723 is retained as confirmed by the manufacturer. Exact quantity breakpoints and final commercial terms are confirmed in the quotation.',
+  features:[{title:'Seven pulse modes',copy:'Seven EMS patterns and 15 intensity levels provide adjustable stimulation.'},{title:'Two warming settings',copy:'Use the remote to choose between two heat settings. The specified maximum temperature is 50°C.'},{title:'Rechargeable system',copy:'A 2000mAh main unit and 300mAh remote provide rechargeable operation.'},{title:'Flexible straps',copy:'The set includes a waist belt, extension strap and smaller arm strap.'}],
+  specsIntro:'The main unit and remote have separate batteries. For a quote, specify your order quantity and which straps you need in each set. We will confirm the price tier and contents of the set.',
   specs:specs([['Model','JMZ-723'],['Functions','EMS / heating'],['Input','DC 5 V / 2 A'],['Battery','Main unit 2000mAh / remote 300mAh'],['Material','Lycra'],['EMS Modes / Intensity','7 modes / 15 levels'],['Heating','2 warming settings; maximum 50°C'],['Control','Handheld remote control'],['Session','25 minutes with automatic end'],['EMS Output','Maximum 4.1mA'],['Waist Belt','930 × 135 mm'],['Arm Strap','445 × 120 mm'],['Extension Strap','350 × 75 mm'],['Product Weight','Approx. 290 g; weighing scope not specified'],['Charging Time','Main unit approx. 120 min / remote approx. 60 min'],['Supplied Set','Main controller, waist belt, extension strap, arm strap, remote, charging cable and user manual']]),
   relatedLinks: [
     { href: "/products/jmz-727", eyebrow: "Compare waist belts", name: "EMS, Heat & Near-Infrared Waist Belt", linkLabel: "View JMZ-727" },
@@ -59,9 +59,9 @@ export const jmzCspl003: ProductDetailConfig = {
     'JMZ-CSPL003 25-minute session illustration',
   ]),
   featuresLabel:'Compact kneading',featuresTitle:'Four-Point Kneading in a Compact Pillow',
-  featuresIntro:'The supplied product notes describe bidirectional kneading, two intensity settings and separately controlled warmth.',
+  featuresIntro:'Compare the two kneading intensities with the heat off. Then use the dedicated button to switch the heat on.',
   features:[{title:'Four-point kneading',copy:'Four contacts work beneath the knitted surface to create a coordinated kneading rhythm.'},{title:'Choose the intensity',copy:'Two intensity levels and forward or reverse operation offer different kneading feels.'},{title:'Independent warmth',copy:'Use the dedicated heat button to add or switch off warmth.'},{title:'Compact cordless design',copy:'A 2000mAh battery, three-button panel and removable cover support everyday use and care.'}],
-  specsIntro:'Electrical and dimensional values follow the supplied product information. Packaging weight, packing dimensions and final commercial terms are available on request.',
+  specsIntro:'Use the retail box dimensions for shelf planning. For shipping, request the outer carton size, units per carton and gross weight.',
   specs:specs([['Model','JMZ-CSPL003'],['Functions','Kneading / heating'],['Charging Input','DC 5 V / 2 A'],['Battery Voltage','DC 7.4 V'],['Battery Capacity','2000mAh'],['Rated Power','20 W'],['Control','Physical buttons'],['Product Size','330 × 232 × 85 mm'],['Net Weight','1.1 kg'],['Color Box Size','330 × 240 × 130 mm']]),relatedLinks,inquiryCopy,
 };
 
@@ -116,8 +116,8 @@ export const jmz818: ProductDetailConfig = {
   ]),
   featuresLabel:'Calf comfort',featuresTitle:'Rhythmic Compression with Adjustable Warmth',
   featuresIntro:'Choose a compression program and intensity, then add warmth to suit your relaxation routine.',
-  features:[{title:'Three modes, five levels',copy:'Three compression patterns and five intensity levels provide selectable massage settings.'},{title:'Three warmth settings',copy:'Add gentle, medium or high warmth alongside compression.'},{title:'Removable contact pads',copy:'Raised-contact pads provide focused pressure and can be removed for a softer feel.'},{title:'Cordless paired wraps',copy:'Adjust the closures around the calves and recharge both units with the supplied dual charging cable.'}],
-  specsIntro:'Technical values follow the supplied specification sheet, with the JAMOOZ model retained as JMZ-818. Weight is stated per set. Battery capacity and power are quoted as supplied; per-unit allocation, fit range and packing details are confirmed before ordering.',
+  features:[{title:'Three modes, five levels',copy:'Three compression patterns and five intensity levels provide selectable massage settings.'},{title:'Three warmth settings',copy:'Add gentle, medium or high warmth alongside compression.'},{title:'Removable contact pads',copy:'Raised-contact pads provide focused pressure and can be removed for a softer feel.'},{title:'Cordless paired wraps',copy:'Adjust the straps around your calves. Use the included dual charging cable to recharge both wraps.'}],
+  specsIntro:'The listed weight is for the pair. Before ordering, confirm the calf circumference range, packing details and whether battery capacity and power are specified per wrap or per pair.',
   specs:specs([['Model','JMZ-818'],['Product Type','Pair of cordless calf air-compression wraps'],['Compression Modes','3 modes'],['Intensity','5 levels'],['Heating','3 settings'],['Contact Pads','Detachable raised-contact pads'],['Closure','Adjustable hook-and-loop fastening'],['Charging','USB-C; dual charging cable'],['Control','Touch controls'],['Battery Capacity','3000mAh'],['Rated Input','DC 5 V / 2 A'],['Power Consumption','10 W'],['Weight','Approx. 924 g per set'],['Product Size','Approx. 630 × 340 × 50 mm'],['Country of Origin','China']]),relatedLinks,inquiryCopy,
 };
 

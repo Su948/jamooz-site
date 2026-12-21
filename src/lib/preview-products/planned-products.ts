@@ -39,14 +39,14 @@ export const jmz807p: ProductDetailConfig = {
   priceTiers: tiers(["23.90", "22.20", "20.50", "19.60"]),
   featuresLabel: "Core functions",
   featuresTitle: "Layered Neck Comfort with Adjustable Warmth",
-  featuresIntro: "The supplied product notes describe three massage programs, three warming settings and a compact cordless design for reclining use.",
+  featuresIntro: "The JMZ-807P offers three massage programs and three heat settings. Compare the programs at the same temperature to judge how the massage changes.",
   features: [
     { title: "Three massage modes", copy: "Relax, Acupressure and Vitality offer three selectable massage patterns." },
     { title: "Three warming levels", copy: "Choose a nominal setting of 38°C, 40°C or 45°C to suit personal comfort." },
     { title: "Layered contact panels", copy: "Symmetrical padded panels surround the neck while the middle section supports the back of the neck." },
     { title: "15-minute cycle", copy: "The pillow switches off automatically after approximately 15 minutes of operation." },
   ],
-  specsIntro: "The following values come from the supplied English selling points and product image set.",
+  specsIntro: "Check the position of the three side buttons on a sample. The dimensions and net weight below refer to the pillow itself.",
   specs: [
     { item: "Model", value: "JMZ-807P", status: "Confirmed" },
     { item: "Product Type", value: "Rechargeable neck massage pillow", status: "Confirmed" },
@@ -198,7 +198,7 @@ export const jmz901: ProductDetailConfig = {
   priceTiers: tiers(["19.00", "17.00", "15.30", "14.80"]),
   featuresLabel: "Core functions",
   featuresTitle: "Rotation, EMS and Scalp-Care Accessories",
-  featuresIntro: "The supplied product visuals identify the main functions and components shown here. Electrical and dimensional data beyond those visuals still need confirmation.",
+  featuresIntro: "The JMZ-901 combines two rotation speeds, two EMS levels and a refillable 5 mL tank. When testing a sample, check the controls and how the tank detaches for refilling.",
   features: [
     { title: "Two-speed rotation", copy: "Choose between two rotation speeds for the brush head." },
     { title: "Two EMS levels", copy: "The illustrated control panel provides two selectable EMS levels." },
@@ -212,7 +212,7 @@ export const jmz901: ProductDetailConfig = {
     caption:
       "30-second walkthrough of the JMZ-901 covering the two-button layout (Power/EMS and M-key speed), 2-level EMS bottom blue indicator ring, recessed USB-C port with removable silicone cap, central Red LEDs, and rear push-release 5 mL liquid cartridge.",
   },
-  specsIntro: "These details are taken from the supplied product visuals. Please confirm the final technical sheet before relying on unlisted values.",
+  specsIntro: "Before printing packaging or instructions, ask us to confirm the dimensions and rated input for your chosen configuration.",
   specs: [
     { item: "Model", value: "JMZ-901", status: "Confirmed" },
     { item: "Product Type", value: "Handheld scalp massager", status: "Confirmed" },

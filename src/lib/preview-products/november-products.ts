@@ -45,7 +45,7 @@ export const jmzCspl005: ProductDetailConfig = {
   featuresLabel: "Cordless comfort",
   featuresTitle: "Kneading, Heat and Support in One Pillow",
   featuresIntro:
-    "The published functions below are based on the supplied specification sheet. Runtime and charging duration remain unpublished until verified.",
+    "The JMZ-CSPL005 offers three massage intensities and two heat settings. Ask us to confirm battery runtime and charging time for your configuration.",
   features: [
     { title: "Deep Kneading", copy: "Ergonomic massage points target the neck, shoulders and upper back." },
     { title: "Three Intensities", copy: "Low, medium and high settings support different comfort preferences." },
@@ -56,7 +56,7 @@ export const jmzCspl005: ProductDetailConfig = {
     { title: "Textured Fabric", copy: "Breathable checker-knit fabric creates a soft, premium contact surface." },
     { title: "OEM / ODM Ready", copy: "Logo, color and retail packaging options can be discussed for qualified orders." },
   ],
-  specsIntro: "Confirmed values from the supplied product specification image and product copy.",
+  specsIntro: "The table lists rated power and standby power separately. Use the product dimensions to check fit and the box dimensions to plan shelf space.",
   specs: [
     { item: "Model", value: "JMZ-CSPL005", status: "Confirmed" },
     { item: "Functions", value: "Kneading massage / 2-level heating", status: "Confirmed" },
@@ -110,7 +110,7 @@ export const jmzF002: ProductDetailConfig = {
     { title: "Button Control", copy: "Dedicated controls make EMS, heat and vibration settings easy to identify." },
     { title: "Cordless Use", copy: "A built-in 1200mAh rechargeable battery supports portable use." },
   ],
-  specsIntro: "Confirmed values from the supplied product brief and prepared product copy.",
+  specsIntro: "The seven EMS modes determine the pulse pattern. The 15 intensity levels adjust its strength. Heat and vibration each have three settings.",
   specs: [
     { item: "Model", value: "JMZ-F002", status: "Confirmed" },
     { item: "Functions", value: "EMS / vibration / heating / mechanical stretch", status: "Confirmed" },
@@ -185,7 +185,7 @@ export const jmzV002: ProductDetailConfig = {
     { title: "IPX8 Main Pad", copy: "The main pad is rated IPX8; the remote and charging connection must remain dry." },
     { title: "Magnetic Charging", copy: "A 300mAh rechargeable battery uses the supplied magnetic charging cable." },
   ],
-  specsIntro: "Confirmed values from the supplied Korean specification sheet and product-page source materials.",
+  specsIntro: "The JMZ-V002 has four EMS modes and ten intensity levels. When testing a sample, compare the controls on the pad with those on the wireless remote.",
   specs: [
     { item: "Model", value: "JMZ-V002", status: "Confirmed" },
     { item: "Main Function", value: "Four-zone EMS stimulation", status: "Confirmed" },
