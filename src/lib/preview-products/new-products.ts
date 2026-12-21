@@ -35,14 +35,14 @@ export const jmz729s: ProductDetailConfig = {
   priceTiers: volumeQuantities.map((quantity, index) => ({ quantity, price: ["US$32.00 / pc", "US$30.50 / pc", "US$29.50 / pc", "US$28.30 / pc"][index] })),
   featuresLabel: "Core functions",
   featuresTitle: "Contoured Support with Integrated Massage",
-  featuresIntro: "The supplied JMZ-729S information confirms three massage programs, two warming levels and a rechargeable control system built into the pillow.",
+  featuresIntro: "The JMZ-729S has raised sides and a curved center for use while reclining. The side controls let you switch between three massage programs and two heat settings.",
   features: [
     { title: "Three massage programs", copy: "Combined, concentrated and circular massage modes provide three distinct operating patterns." },
     { title: "Two warming levels", copy: "A dedicated heating button gives direct access to two selectable warming settings." },
     { title: "Contoured neck support", copy: "Raised sides and a curved center support the head and neck during reclining use." },
     { title: "Removable zippered cover", copy: "The outer cover can be accessed through the side zipper for easier product care." },
   ],
-  specsIntro: "The following operating, electrical and dimensional information comes from the supplied product sheet and product selling points.",
+  specsIntro: "For a sample review, check the pillow height and the position of the side controls. For shelf planning, use the retail box dimensions listed separately below.",
   specs: [
     { item: "Model", value: "JMZ-729S", status: "Confirmed" },
     { item: "Product Type", value: "Contoured electric neck massage pillow", status: "Confirmed" },

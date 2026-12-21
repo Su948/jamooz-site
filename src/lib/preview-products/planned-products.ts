@@ -90,14 +90,14 @@ export const jmz706w: ProductDetailConfig = {
   priceTiers: tiers(["21.00", "19.50", "18.00", "17.80"]),
   featuresLabel: "Core functions",
   featuresTitle: "Focused Four-Point Kneading",
-  featuresIntro: "Two larger and two smaller massage contacts work across the neck and trapezius area, with selectable speed, program and warmth.",
+  featuresIntro: "The JMZ-706W kneads in either direction or alternates between them. Use the side controls to compare the three speeds and adjust the heat separately.",
   features: [
     { title: "Four-point contact", copy: "Two large and two smaller contacts create focused coverage across the neck and upper shoulders." },
     { title: "Bidirectional kneading", copy: "Forward, reverse and alternating rotation patterns vary the massage feel." },
     { title: "Four modes, three speeds", copy: "Select one of four massage programs and three speed settings." },
     { title: "Two-level warmth", copy: "Adjust the heat separately with the dedicated control button." },
   ],
-  specsIntro: "Operating and dimensional details come from the supplied English selling points and product visuals.",
+  specsIntro: "When reviewing a sample, check that the four side buttons are easy to reach with the pillow in position. Use the product dimensions below when planning the retail box.",
   specs: [
     { item: "Model", value: "JMZ-706W", status: "Confirmed" },
     { item: "Product Type", value: "Rechargeable neck and trapezius massage pillow", status: "Confirmed" },
@@ -146,14 +146,14 @@ export const jmz706h: ProductDetailConfig = {
   priceTiers: tiers(["26.00", "23.50", "22.00", "21.50"]),
   featuresLabel: "Core functions",
   featuresTitle: "Adjustable Kneading for Neck and Back",
-  featuresIntro: "The supplied JMZ-706H selling points describe four contact heads, flexible massage settings and an adjustable chair strap.",
+  featuresIntro: "The adjustable strap holds the JMZ-706H against a chair back. When testing a sample, check where the four massage heads meet the neck and shoulders.",
   features: [
     { title: "Four-point massage", copy: "Two larger and two smaller heads target the neck, shoulders and upper back." },
     { title: "Four modes", copy: "Four selectable massage patterns vary the rhythm of the kneading motion." },
     { title: "Three intensity levels", copy: "Adjust the massage pressure from gentler to stronger operation." },
     { title: "Two warming levels", copy: "Add a selectable warming setting during a massage session." },
   ],
-  specsIntro: "Confirmed features come from the supplied selling-point document and images. Unprovided technical values remain open for confirmation.",
+  specsIntro: "For a chair-mounted setup, send us the width of the backrest. Ask us to confirm the pillow dimensions and rated input before ordering.",
   specs: [
     { item: "Model", value: "JMZ-706H", status: "Confirmed" },
     { item: "Product Type", value: "Cordless neck and shoulder massage pillow", status: "Confirmed" },
