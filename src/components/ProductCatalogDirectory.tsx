@@ -78,13 +78,13 @@ export default function ProductCatalogDirectory({ groups }: { groups: readonly C
           <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-700">Full product catalog</p>
           <h1 className="mt-3 max-w-5xl text-[32px] font-semibold leading-[1.08] tracking-tight md:mt-4 md:text-[52px] lg:text-[58px]">
             Wholesale Massage Devices<br />
-            <span className="text-violet-700">OEM / ODM · MOQ from 50 pcs</span>
+            <span className="text-violet-700">OEM / ODM · Standard MOQ 50 pcs</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-zinc-600 md:mt-6 md:text-base md:leading-7">
             Compare{" "}
             <Link href="/products/neck-shoulder-massagers" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">neck and shoulder massagers</Link>,{" "}
             <Link href="/products/scalp-massagers" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">scalp massagers</Link> and{" "}
-            <Link href="/products/cupping-gua-sha" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">electric cupping devices</Link> by function and format. Samples, private-label branding and OEM/ODM support are available for global wellness brands and distributors.
+            <Link href="/products/cupping-gua-sha" className="font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600">electric cupping devices</Link> by function and format. Allow 7 days for samples after design approval and 15 days for a standard 50-unit order. Custom logos and printed retail boxes each require 500 units.
           </p>
         </div>
       </section>
