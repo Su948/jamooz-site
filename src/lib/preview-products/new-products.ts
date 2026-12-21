@@ -83,7 +83,7 @@ export const jmz908: ProductDetailConfig = {
   customPricing: true,
   featuresLabel: "Custom configuration",
   featuresTitle: "Four Comfort Technologies in One Eye Mask",
-  featuresIntro: "The supplied selling points confirm air compression, heating, EMS and vibration. Final pricing is prepared according to the selected configuration and customization scope.",
+  featuresIntro: "When comparing eye mask samples, try the three air compression modes with heat off. Then compare the two heat settings. The JMZ-908 also offers EMS and vibration.",
   features: [
     { title: "Three air-compression modes", copy: "Three selectable patterns provide different air-compression experiences around the eye area." },
     { title: "Two heating levels", copy: "Choose approximately 36°C or 42°C warming, or switch the heating function off." },
@@ -148,7 +148,7 @@ export const jmz802: ProductDetailConfig = {
     { title: "Three warming levels", copy: "Choose nominal warming settings of approximately 40°C, 45°C or 50°C." },
     { title: "15-minute cycle", copy: "The defined operating cycle supports short, consistent daily wellness sessions." },
   ],
-  specsIntro: "Electrical, operating, product and carton data below come from the supplied product sheet and selling-point document.",
+  specsIntro: "The five pressure levels control how firmly the air chambers compress the hand and wrist. Kneading has three separate speed settings and alternates direction.",
   specs: [
     { item: "Model", value: "JMZ-802", status: "Confirmed" },
     { item: "Product Type", value: "Air-pressure hand and wrist massager", status: "Confirmed" },
@@ -207,7 +207,7 @@ export const jmz903: ProductDetailConfig = {
     { title: "12-level EMS", copy: "EMS intensity can be adjusted from level 1 to 12 and switched off independently at level 0." },
     { title: "Digital 20-minute cycle", copy: "The display shows settings and remaining time before automatic shutoff at the end of the cycle." },
   ],
-  specsIntro: "The following technical details come from the supplied specification sheet, function manual and real-product references.",
+  specsIntro: "The JMZ-903 has separate controls for suction, heat and EMS. When comparing samples, change one setting at a time and record the setting for each function.",
   specs: [
     { item: "Model", value: "JMZ-903", status: "Confirmed" },
     { item: "Product Type", value: "Rechargeable suction, heat and EMS body massager", status: "Confirmed" },
@@ -275,7 +275,7 @@ export const jmz722: ProductDetailConfig = {
     { title: "Air compression", copy: "An inflating chamber wraps and presses the elbow in a repeating cycle, released through the AIR control." },
     { title: "Integrated display control", copy: "The display control panel on the main unit provides direct access to the operating settings." },
   ],
-  specsIntro: "Electrical and control details below come from the supplied product specification sheet. Values that are still unconfirmed are marked TBC rather than estimated.",
+  specsIntro: "Check that the elbow wrap fits comfortably and that the controls are easy to reach. Before designing the retail box, ask us to confirm the product dimensions, net weight and box size.",
   specs: [
     { item: "Model", value: "JMZ-722", status: "Confirmed" },
     { item: "Product Type", value: "Wearable 3-in-1 elbow care massager", status: "Confirmed" },
@@ -327,7 +327,7 @@ export const jmz801: ProductDetailConfig = {
     { title: "One-button control", copy: "Power and mode selection are handled from a single button on the pillow." },
     { title: "15-minute auto shut-off", copy: "Every session ends automatically after 15 minutes." },
   ],
-  specsIntro: "Sizes, weights and container data below come from the supplied product specification sheet. Values that are still unconfirmed are marked TBC rather than estimated.",
+  specsIntro: "Use the retail box dimensions to plan shelf space. For a freight quote, use the outer carton dimensions and gross weight, then confirm the packing plan for your order quantity.",
   specs: [
     { item: "Model", value: "JMZ-801", status: "Confirmed" },
     { item: "Product Type", value: "Foldable cloud neck support pillow", status: "Confirmed" },
@@ -385,7 +385,7 @@ export const jmzCspl002: ProductDetailConfig = {
     { title: "Forward and reverse rotation", copy: "The kneading direction can be reversed, so the nodes travel the other way around the neck." },
     { title: "Removable cover", copy: "The outer cover can be taken off for easier care and cleaning." },
   ],
-  specsIntro: "Electrical and operating details below come from the supplied product specification sheet. Values that are still unconfirmed are marked TBC rather than estimated.",
+  specsIntro: "Check both kneading speeds and the change of direction on a sample. If you plan to use your own packaging, ask us to confirm the retail box dimensions before preparing artwork.",
   specs: [
     { item: "Model", value: "JMZ-CSPL002", status: "Confirmed" },
     { item: "Product Type", value: "Neck pinch (kneading) massage pillow", status: "Confirmed" },
