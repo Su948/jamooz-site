@@ -24,8 +24,8 @@ const colors: Choice[] = [
 
 const finishes = ["Hochwertige matte Oberfläche", "Soft-Touch Silikon", "Metallic-Perlmutt", "Spiegelglanz"];
 const nodes = ["Weichsilikon", "Feste TPR-Massageköpfe", "Hybrid-Komfortmassageköpfe"];
-const branding = ["Lasergravur", "Seidensiebdruck", "Metallabzeichen"];
-const packaging = ["Hochwertige Geschenkbox", "Umweltfreundlicher Kraftkarton", "Verkaufsbox mit Sichtfenster"];
+const branding = ["Lasergravur", "Seidensiebdruck", "Metallplakette"];
+const packaging = ["Hochwertige Geschenkbox", "Kraftkarton", "Verkaufsbox mit Sichtfenster"];
 const steps = ["Gehäusefarbe und Oberfläche", "Funktion und Massageköpfe", "Marke und Logo", "Verpackungsoptionen", "Auswahl und Angebot"];
 
 function ProductPreview({ selectedColor }: { selectedColor: Choice }) {
@@ -71,34 +71,24 @@ export default function GermanCustomPage() {
     ["Branding-Methode", brand],
     ["Verpackungsart", pack],
   ], [color, finish, node, brand, pack]);
+  const request = ["Kopfhautmassagegerät", ...summary.map(([, value]) => value)].join(" / ");
+  const quoteHref = "/de/contact?modell=" + encodeURIComponent(request) + "#rfq-page-form";
 
   return (
     <div className="min-h-screen bg-background" data-component="oem-odm-configurator">
-      {/* Header */}
-      <header className="border-b border-border-warm bg-white sticky top-0 z-50">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-12">
-            <Link href="/de" className="serif-display text-[32px] font-semibold text-foreground tracking-tighter">Jamooz</Link>
-            <nav className="hidden lg:flex gap-8 text-xs font-bold uppercase tracking-widest text-muted">
-              <span className="text-navy">Konfigurator</span>
-              <span className="hover:text-navy cursor-pointer">Qualitätsstandards</span>
-              <span className="hover:text-navy cursor-pointer">Exportunterstützung</span>
-            </nav>
-          </div>
-          <div className="flex items-center gap-6">
-             <p className="mono-label text-[10px] text-muted hidden md:block">OEM-/ODM-Fertigung</p>
-             <Link href="/de/contact" className="btn-primary py-3 px-6 text-[10px]">Vertrieb kontaktieren</Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[1fr_580px]">
+      <style>{`
+        [data-component="oem-odm-configurator"] :is(main,aside,section,button,h1,h2) { min-width:0; overflow-wrap:anywhere }
+        [data-component="oem-odm-configurator"] button[aria-pressed=true] { outline:2px solid #6d28d9; outline-offset:2px }
+        @media(min-width:1200px){[data-component="oem-odm-configurator"] main {grid-template-columns:minmax(0,1fr) 580px}}
+        @media(max-width:600px){[data-component="oem-odm-configurator"] aside button {padding-inline:6px}}
+      `}</style>
+      <main className="mx-auto grid max-w-[1600px] grid-cols-1 xl:grid-cols-[minmax(0,1fr)_580px]">
         {/* Visualizer Side */}
-        <div className="bg-cream-soft p-6 md:p-12 lg:p-20 flex flex-col min-h-[calc(100vh-88px)]">
+        <div className="min-w-0 bg-cream-soft p-5 md:p-12 flex flex-col min-h-[calc(100vh-88px)]">
           <div className="max-w-3xl mb-12">
              <p className="mono-label text-xs font-bold text-navy uppercase tracking-widest">Interaktives Design</p>
-             <h1 className="serif-display mt-6 text-[48px] font-semibold leading-tight text-foreground md:text-[64px]">Individuelle Kopfhautpflege-Serie</h1>
-             <p className="mt-6 text-lg text-muted max-w-xl">Passen Sie das Kopfhautmassagegerät an das Erscheinungsbild Ihrer Marke und die Anforderungen Ihres Zielmarktes an.</p>
+             <h1 className="serif-display mt-6 text-[36px] font-semibold leading-tight text-foreground md:text-[64px]">Individuelle Kopfhautpflege-Serie</h1>
+             <p className="mt-6 text-lg text-muted max-w-xl">Wählen Sie Farbe, Oberfläche, Massageköpfe, Logo und Verpackung. Die Vorschau zeigt nur die Farbe. Wir prüfen Machbarkeit, Werkzeugbedarf und Preis für Ihre Auswahl.</p>
           </div>
           
           <div className="flex-grow flex items-center justify-center py-12">
@@ -108,7 +98,7 @@ export default function GermanCustomPage() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-12 border-t border-border-warm">
-            {["Ergonomische Form", "Präzise Massageköpfe", "Custom Branding", "360° Inspektion"].map((feature) => (
+            {["Ergonomische Form", "Präzise Massageköpfe", "Eigenes Logo", "Verpackungsoptionen"].map((feature) => (
               <div key={feature} className="text-center">
                 <span className="text-2xl mb-2 block">✧</span>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-navy">{feature}</p>
@@ -120,9 +110,9 @@ export default function GermanCustomPage() {
         </div>
 
         {/* Controls Side */}
-        <aside className="bg-white border-l border-border-warm flex flex-col h-[calc(100vh-88px)] overflow-hidden">
-          <div className="flex-grow overflow-y-auto p-8 md:p-12">
-            <div className="space-y-12 pb-24">
+        <aside className="bg-white border-l border-border-warm flex min-w-0 flex-col">
+          <div className="flex-grow p-5 md:p-8">
+            <div className="space-y-12 pb-6">
               {/* Step 1: Color */}
               <section>
                 <div className="flex items-center gap-4 mb-8">
@@ -133,13 +123,13 @@ export default function GermanCustomPage() {
                 <div className="space-y-8">
                   <div>
                     <label className="mono-label text-[10px] font-bold text-muted uppercase tracking-widest mb-4 block">Grundfarbe auswählen</label>
-                    <div className="grid grid-cols-4 gap-4">
+                    <div className="grid grid-cols-4 gap-2">
                       {colors.map((item) => (
-                        <button key={item.value} onClick={() => setColor(item)} className={`group relative flex flex-col items-center gap-3`}>
+                        <button key={item.value} aria-pressed={color.value === item.value} onClick={() => setColor(item)} className={`group relative flex flex-col items-center gap-3`}>
                           <div className={`h-14 w-14 rounded-full border-2 p-1 transition-all ${color.value === item.value ? 'border-navy scale-110 shadow-lg' : 'border-transparent'}`}>
                              <div className="h-full w-full rounded-full" style={{ background: `linear-gradient(135deg, ${item.colorA}, ${item.colorB})` }} />
                           </div>
-                          <span className={`text-[10px] font-bold tracking-wider uppercase transition-colors ${color.value === item.value ? 'text-navy' : 'text-muted group-hover:text-navy'}`}>{item.label.split(' ')[0]}</span>
+                          <span className={`text-[10px] font-bold tracking-wider uppercase transition-colors ${color.value === item.value ? 'text-navy' : 'text-muted group-hover:text-navy'}`}>{item.label}</span>
                         </button>
                       ))}
                     </div>
@@ -149,7 +139,7 @@ export default function GermanCustomPage() {
                     <label className="mono-label text-[10px] font-bold text-muted uppercase tracking-widest mb-4 block">Oberflächenbehandlung</label>
                     <div className="grid grid-cols-2 gap-3">
                       {finishes.map((item) => (
-                        <button key={item} onClick={() => setFinish(item)} className={`rounded-xl border-2 px-6 py-4 text-sm font-bold transition-all ${finish === item ? 'border-navy bg-navy text-white' : 'border-border-warm hover:border-navy'}`}>{item}</button>
+                        <button key={item} aria-pressed={finish === item} onClick={() => setFinish(item)} className={`rounded-xl border-2 px-6 py-4 text-sm font-bold transition-all ${finish === item ? 'border-navy bg-navy text-white' : 'border-border-warm hover:border-navy'}`}>{item}</button>
                       ))}
                     </div>
                   </div>
@@ -169,7 +159,7 @@ export default function GermanCustomPage() {
                   </div>
                   <div className="grid grid-cols-1 gap-3">
                     {step.list.map((item) => (
-                      <button key={item} onClick={() => step.setter(item)} className={`rounded-xl border-2 px-8 py-5 text-left text-sm font-bold flex items-center justify-between transition-all ${step.current === item ? 'border-accent bg-orange-50/30 text-accent' : 'border-border-warm hover:border-navy'}`}>
+                      <button key={item} aria-pressed={step.current === item} onClick={() => step.setter(item)} className={`rounded-xl border-2 px-8 py-5 text-left text-sm font-bold flex items-center justify-between transition-all ${step.current === item ? 'border-accent bg-orange-50/30 text-accent' : 'border-border-warm hover:border-navy'}`}>
                         {item}
                         {step.current === item && <span className="text-xl">✓</span>}
                       </button>
@@ -182,7 +172,7 @@ export default function GermanCustomPage() {
 
           {/* Bottom Summary Bar */}
           <div className="bg-cream-soft border-t border-border-warm p-8">
-            <div className="flex flex-col md:flex-row gap-8 items-center justify-between">
+            <div className="flex flex-col gap-5">
               <div className="flex-grow">
                  <p className="mono-label text-[10px] font-bold text-muted uppercase tracking-widest mb-3">Zielkonfiguration</p>
                  <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -191,12 +181,12 @@ export default function GermanCustomPage() {
                     ))}
                  </div>
               </div>
-              <div className="flex items-center gap-8 shrink-0">
-                 <div className="text-right">
-                    <p className="text-[10px] font-bold text-muted uppercase tracking-widest">Mindestmenge für Anpassungen</p>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                 <div className="text-left">
+                    <p className="text-[10px] font-bold text-muted uppercase tracking-widest">Eigenes Logo oder Wunschfarbe</p>
                     <p className="serif-display text-2xl font-bold text-navy">500 Stück</p>
                  </div>
-                 <Link href="/de/contact" className="btn-primary px-10 py-5 text-xs shadow-xl">Endgültiges Angebot anfordern</Link>
+                 <Link prefetch={false} href={quoteHref} className="btn-primary px-6 py-4 text-xs text-center shadow-xl">Angebot anfordern</Link>
               </div>
             </div>
           </div>
