@@ -79,6 +79,7 @@ export default function FactoryAuditChecklistPage() {
           <p className="mt-5 max-w-3xl leading-8 text-zinc-600">
             The report identifies the assessed JAMOOZ legal entity and assessment scope. The area figure combines the business and production sections operating within the same group structure.
           </p>
+          <Link className="mt-4 inline-flex font-semibold text-violet-800 underline underline-offset-4" href="/about#quality-evidence">See how JAMOOZ checks certificates and reports by model and market</Link>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {trustFacts.map(([value, label]) => (
               <article key={value} className="rounded-3xl border border-violet-100 bg-white p-7 shadow-sm">

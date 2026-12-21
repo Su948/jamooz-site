@@ -32,6 +32,10 @@ export const liveProductCategories: readonly LiveProductCategory[] = [
     category: "Neck & Shoulder",
     label: "Neck & Shoulder Massagers",
     href: "/products/neck-shoulder-massagers",
+    guides: [{
+      label: "Compare neck massage pillows by fit, controls and heating",
+      href: "/guides/neck-shoulder-massager-selection",
+    }],
   },
   {
     category: "Head & Scalp",
