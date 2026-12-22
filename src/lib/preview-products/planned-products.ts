@@ -183,7 +183,7 @@ export const jmz901: ProductDetailConfig = {
   description: "A handheld scalp massager shown with rotating brush contacts, two EMS levels, red LED light and a refillable 5 mL ampoule tank.",
   seoDescription: "Explore the JMZ-901 handheld scalp massager with two-speed rotation, two EMS levels, red LED light, a 5 mL refillable tank and USB-C charging.",
   badges: ["2-Speed Rotation", "2-Level EMS", "Red LED Light", "5 mL Tank"],
-  gallery: gallery("jmz-901", [
+  gallery: [...gallery("jmz-901", [
     "JMZ-901 white handheld rotating scalp massager",
     "Front structure of the JMZ-901 scalp massager",
     "Rear view of the JMZ-901 massager and ampoule fitting",
@@ -194,7 +194,7 @@ export const jmz901: ProductDetailConfig = {
     "JMZ-901 Type-C charging and battery information",
     "JMZ-901 rotation, EMS and red LED functions",
     "JMZ-901 scalp massager shown in use",
-  ]),
+  ]), { src: "/products/jmz-901/jamooz-packaging.png", alt: "JMZ-901 branding mockup with a JAMOOZ handle logo and red retail box" }],
   priceRange: "US$14.80–19.00 / pc",
   moq: "MOQ 50 pcs",
   samplePrice: "US$30.00",

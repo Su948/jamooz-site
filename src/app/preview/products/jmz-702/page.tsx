@@ -129,7 +129,7 @@ export default function Jmz702PreviewPage() {
         <div className={shell}>
           <p className={sectionLabel}>Data transparency</p>
           <h2 className={sectionTitle}>Product Specifications</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-[#607086]">The JMZ-702 uses vibration and heat, without air compression. For a freight estimate, ask us for the seat dimensions, net weight and packed carton details.</p>
+          <p className="mt-4 max-w-3xl leading-7 text-[#607086]">The JMZ-702 uses vibration and heat, without air compression. For a freight estimate, ask us for the seat dimensions and master carton details.</p>
           <div className="mt-10 overflow-x-auto rounded-3xl border border-[#d4dde8] bg-white">
             <table className="w-full table-fixed border-collapse text-left text-sm">
               <thead className="bg-[#172b48] text-white">

@@ -187,6 +187,7 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
           <p className={sectionLabel}>OEM / ODM options</p>
           <h2 className={sectionTitle}>Prepare {product.model} for Your Market</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#607086]">Logo, color and retail packaging can be customized for qualified orders. Standard customization minimums are shown below; product structure, tooling, lead time and commercial terms are confirmed with the quotation.</p>
+          {product.slug === "jmz-901" && <p className="mt-3 text-sm text-[#607086]">The red JAMOOZ box in the gallery illustrates a custom packaging design. Standard packaging may differ.</p>}
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(product.customizationOptions ?? [{title:"Custom Logo",copy:"MOQ 500 pcs"},{title:"Custom Color",copy:"MOQ 500 pcs per color"},{title:"Color Box",copy:"MOQ 500 pcs"},{title:"Corrugated Box",copy:"MOQ 300 pcs"}]).map(({title, copy}, index) => <article key={title} className="rounded-3xl border border-[#dfe5ee] bg-white p-6"><span className="text-xs font-black text-[#4f79a8]">0{index + 1}</span><h3 className="mt-8 text-lg font-black text-[#1f3048]">{title}</h3><p className="mt-3 text-sm leading-6 text-[#66758a]">{copy}</p></article>)}
           </div>
