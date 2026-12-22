@@ -1,3 +1,4 @@
+import { neckPost } from "@/lib/neck-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts, formatPostDate } from "@/lib/blog";
@@ -22,7 +23,7 @@ export default function BlogIndexPage() {
         </p>
 
         <div className="mt-10 grid gap-5">
-          {blogPosts.map((post) => (
+          {[neckPost, ...blogPosts].map((post) => (
             <article key={post.slug} className="rounded-3xl border border-[#d4dde8] bg-white p-7 sm:p-9">
               <p className="text-sm text-[#315b8d]">
                 {post.category} · <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>

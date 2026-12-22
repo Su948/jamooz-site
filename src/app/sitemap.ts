@@ -1,4 +1,5 @@
 import germanRoutes from '@/lib/german-routes.json';
+import { neckPost } from "@/lib/neck-guide";
 import type { MetadataRoute } from "next";
 import { companyFacts } from "@/lib/company";
 
@@ -99,8 +100,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${companyFacts.website}/blog/${neckPost.slug}`,
+      lastModified: neckPost.modifiedAt,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${companyFacts.website}/blog`,
-      lastModified: "2026-12-18",
+      lastModified: neckPost.modifiedAt,
       changeFrequency: "monthly",
       priority: 0.7,
     },
