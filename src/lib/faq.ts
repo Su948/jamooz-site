@@ -73,7 +73,7 @@ export const productFaqs: Record<string, readonly FaqEntry[]> = {
     {
       question: "Is JMZ-706H cordless, and how is it charged?",
       answer:
-        "Yes. The current product information specifies a rechargeable 3500mAh battery and USB-C / Type-C charging. Rated input, charging time and operating time should be confirmed for the ordered configuration before packaging is approved.",
+        "Yes. The 3500 mAh battery charges via USB-C with a 5 V DC / 2 A input. Confirm charging time and runtime for your configuration before printing the packaging.",
     },
     {
       question: "Can we request a sample before a bulk order?",

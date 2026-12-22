@@ -153,7 +153,7 @@ export const jmz706h: ProductDetailConfig = {
     { title: "Three intensity levels", copy: "Adjust the massage pressure from gentler to stronger operation." },
     { title: "Two warming levels", copy: "Add a selectable warming setting during a massage session." },
   ],
-  specsIntro: "For a chair-mounted setup, send us the width of the backrest. Ask us to confirm the pillow dimensions and rated input before ordering.",
+  specsIntro: "For a chair-mounted setup, send us the width of the backrest. Compare it with the pillow dimensions below to check the fit.",
   specs: [
     { item: "Model", value: "JMZ-706H", status: "Confirmed" },
     { item: "Product Type", value: "Cordless neck and shoulder massage pillow", status: "Confirmed" },
@@ -165,7 +165,10 @@ export const jmz706h: ProductDetailConfig = {
     { item: "Charging", value: "USB-C / Type-C", status: "Confirmed" },
     { item: "Controls", value: "Four buttons for power, mode, intensity and heat", status: "Confirmed" },
     { item: "Chair Strap", value: "Adjustable elastic strap", status: "Confirmed" },
-    { item: "Product Size / Rated Input", value: "To be confirmed", status: "TBC" },
+    { item: "Rated input", value: "5 V DC / 2 A", status: "Confirmed" },
+    { item: "Rated power", value: "10 W", status: "Confirmed" },
+    { item: "Product dimensions", value: "33 × 17 × 32 cm", status: "Confirmed" },
+    { item: "Approximate weight", value: "1.4 kg", status: "Confirmed" },
   ],
   inquiryCopy: "Tell us your target quantity, market and preferred branding or packaging. Our team will confirm the remaining technical and commercial details.",
 };
