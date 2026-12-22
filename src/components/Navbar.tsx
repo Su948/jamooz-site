@@ -1,4 +1,5 @@
 'use client';
+import LanguagePicker from "./LanguagePicker";
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -87,7 +88,7 @@ function PreviewNavbar() {
           <Link href={previewLink('#inquiry')} className="flex h-full items-center whitespace-nowrap transition hover:text-violet-700">CONTACT</Link>
         </nav>
         <Link href={previewLink('#inquiry')} className="hidden shrink-0 rounded-full bg-violet-700 px-5 py-3 text-[11px] font-black tracking-[0.08em] text-white hover:bg-violet-800 sm:inline-flex">REQUEST A QUOTE</Link>
-        <a href={germanHref} hrefLang="de" lang="de" className="shrink-0 text-xs font-bold text-violet-800">Deutsch</a><a href={italianHref} hrefLang="it" lang="it" className="shrink-0 text-xs font-bold text-violet-800">Italiano</a>
+        <LanguagePicker de={germanHref} it={italianHref} onOpen={closeMobileMenu} />
         <button type="button" onClick={() => setMobileOpen((open) => !open)} className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 text-xl xl:hidden" aria-expanded={mobileOpen} aria-label="Toggle navigation menu">{mobileOpen ? '×' : '☰'}</button>
       </div>
       {mobileOpen && <nav className="max-h-[calc(100vh-76px)] overflow-y-auto border-t border-zinc-100 bg-white px-5 py-4 shadow-lg xl:hidden" aria-label="Mobile navigation"><div className="mx-auto flex max-w-2xl flex-col text-sm font-bold">
