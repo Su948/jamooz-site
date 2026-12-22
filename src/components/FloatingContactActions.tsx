@@ -1,5 +1,6 @@
 "use client";
 
+import { productEmail } from "@/lib/product-email";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { companyFacts, contactLinks } from "@/lib/company";
@@ -7,6 +8,11 @@ import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 function productModel(path: string) {
   return path.match(/^\/products\/(jmz-[a-z0-9]+)\/?$/i)?.[1].toUpperCase();
+}
+
+export function FooterEmail() {
+  const pathname = usePathname() ?? "/";
+  return <a href={productEmail(pathname)} data-analytics-location="footer" className="hover:text-white">{companyFacts.contact.email}</a>;
 }
 
 export function FooterWhatsApp() {

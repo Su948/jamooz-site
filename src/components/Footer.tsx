@@ -1,6 +1,6 @@
-import { FooterWhatsApp } from './FloatingContactActions';
+import { FooterEmail, FooterWhatsApp } from './FloatingContactActions';
 import Link from 'next/link';
-import { companyFacts, contactLinks } from '@/lib/company';
+import { companyFacts } from '@/lib/company';
 import { operationalClaims } from '@/lib/operational-claims';
 import { liveCategoryFor } from '@/lib/product-categories';
 
@@ -55,7 +55,7 @@ export default function Footer() {
             <h3 className="mono-label text-xs font-bold text-white/50">Contact</h3>
             <ul className="mt-5 space-y-3 text-sm text-white/68">
               <li>{companyFacts.legalName}</li>
-              <li><a href={contactLinks.email} data-analytics-location="footer" className="hover:text-white">{companyFacts.contact.email}</a></li>
+              <li><FooterEmail /></li>
               <li><FooterWhatsApp /></li>
               <li className="leading-6">{companyFacts.location.fullAddress}</li>
               <li>{operationalClaims.responseShort}</li>
