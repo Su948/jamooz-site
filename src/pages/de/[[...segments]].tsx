@@ -1,3 +1,4 @@
+import { inquiryLinks, inquirySelection } from "@/lib/localized-inquiry";
 import { productEmail } from "@/lib/product-email";
 import { localizedGallery } from '@/lib/localized-gallery';
 import { localizedWhatsApp } from '@/lib/localized-whatsapp';
@@ -37,7 +38,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const url = '/de'+route.replace(/\/$/,'');
   const localize = (html: string) => localizedWhatsApp(html, 'de', route, domain + url);
   // The homepage cards already carry individual model-specific messages.
-  const markup = route === '/' ? content.markup : localizedGallery(localize(content.markup), route);
+  const markup = route === '/' ? content.markup : localizedGallery(inquiryLinks(localize(content.markup), 'de'), route);
   return {props:{...content, markup, title: localizedTitles[route as keyof typeof localizedTitles]?.de ?? content.title, url, english, header:read('header.html').replace('__EN__',english), footer: localize(read('footer.html')).replace('href="mailto:lee@jamooz.cn"', 'href="' + productEmail(url).replaceAll('&', '&amp;') + '"')}};
 };
 
@@ -56,7 +57,7 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     document.querySelectorAll<HTMLFormElement>('form').forEach(form=>{
       let startedAt=Date.now(), busy=false;
       const product=form.elements.namedItem('product') as HTMLTextAreaElement|null;
-      const selected=new URLSearchParams(location.search).get('modell');
+      const selected=inquirySelection(location.search, 'de');
       if(product && selected && !product.value) product.value=selected;
       const oem=form.elements.namedItem('oem') as HTMLSelectElement|null;
       if(oem) Array.from(oem.options).forEach((option,i)=>{option.value=oemOptions[i]??option.value;});
