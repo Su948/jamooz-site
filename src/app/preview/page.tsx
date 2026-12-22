@@ -128,7 +128,7 @@ const featuredProducts = [
     model: 'JMZ-702',
     category: 'Body Care',
     name: 'Heated Vibration Egg Massage Chair',
-    description: 'A compact egg-shaped massage seat combining three-level vibration and adjustable warming for home, office and everyday relaxation settings.',
+    description: 'A compact egg-shaped massage seat combining two vibration modes and adjustable warming for home, office and everyday relaxation settings.',
     image: '/products/jmz-702/JMZ-702-01-home-card.webp',
     href: '/products/jmz-702',
     price: 'US$27.50–33.00 / pc',

@@ -22,7 +22,7 @@ export const jmz702Specs: ReadonlyArray<{ item: string; value: string; status: J
   { item: "Model", value: "JMZ-702", status: "Confirmed" },
   { item: "Product Type", value: "Egg-shaped heated vibration massage chair", status: "Confirmed" },
   { item: "Working Functions", value: "Heating and vibration only; no airbag function", status: "Confirmed" },
-  { item: "Vibration Intensity", value: "3 levels", status: "Confirmed" },
+  { item: "Vibration modes", value: "2 modes: cycling and steady", status: "Confirmed" },
   { item: "Heating Levels", value: "Approx. 40°C / 45°C / 50°C", status: "Confirmed" },
   { item: "Automatic Timer", value: "15 minutes", status: "Confirmed" },
   { item: "Power Input", value: "DC 5 V / up to 2 A", status: "Confirmed" },

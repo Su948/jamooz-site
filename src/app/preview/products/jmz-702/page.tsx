@@ -12,7 +12,7 @@ import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "JMZ-702 Heated Vibration Egg Massage Chair | JAMOOZ Preview",
-  description: "Explore the JMZ-702 compact egg massage chair with adjustable heating, three-level vibration and OEM/ODM options.",
+  description: "Explore the JMZ-702 compact egg massage chair with adjustable heating, two vibration modes and OEM/ODM options.",
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ const statusStyles: Record<Jmz702SpecStatus, string> = {
 
 const featureCards = [
   { number: "01", title: "Heating + vibration", copy: "The current JMZ-702 configuration combines warming and vibration only. It does not include an airbag function." },
-  { number: "02", title: "3 vibration levels", copy: "Three selectable intensity levels support different everyday seated relaxation preferences." },
+  { number: "02", title: "2 vibration modes", copy: "Mode 1 cycles through 12 frequencies. Press the vibration button once for a steady vibration and again to stop vibration. Heating starts off and has three levels. The 15-minute timer keeps running when you change settings." },
   { number: "03", title: "3 heat settings", copy: "Choose from approximately 40°C, 45°C and 50°C warming levels." },
   { number: "04", title: "15-minute auto-off", copy: "The automatic cycle limit supports straightforward daily operation and product protection." },
 ] as const;
@@ -55,7 +55,7 @@ export default function Jmz702PreviewPage() {
             <ProductJsonLd
               model="JMZ-702"
               name="Heated Vibration Egg Massage Chair"
-              description="A compact, contoured massage seat with adjustable warming and three-level vibration for home, office and everyday relaxation settings."
+              description="A compact, contoured massage seat with adjustable warming and two vibration modes for home, office and everyday relaxation settings."
               images={jmz702Gallery.map((image) => image.src)}
               path={sourcePage}
               prices={jmz702Prices.map((tier) => tier.price)}
@@ -70,11 +70,11 @@ export default function Jmz702PreviewPage() {
               Heated Vibration Egg Massage Chair
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-[#607086] sm:text-lg sm:leading-8">
-              A compact, contoured massage seat with adjustable warming and three-level vibration for home, office and everyday relaxation settings.
+              A compact, contoured massage seat with adjustable warming and two vibration modes for home, office and everyday relaxation settings.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-2">
-              {["Heating", "3 Vibration Levels", "3 Heat Levels", "15-Min Auto-Off"].map((badge) => (
+              {["Heating", "2 Vibration Modes", "3 Heat Levels", "15-Min Auto-Off"].map((badge) => (
                 <span key={badge} className="rounded-full border border-[#ccd8e6] bg-white/85 px-3.5 py-2 text-xs font-bold text-[#24456f]">{badge}</span>
               ))}
             </div>
