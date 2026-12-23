@@ -31,6 +31,10 @@ export function productShare(path: string) {
   if (!image) return {};
   const images = [{ url: image, alt: "JAMOOZ " + path.split("/").pop()?.toUpperCase() }];
   return {
+    alternates: {
+      canonical: path,
+      languages: { en: path, de: "/de" + path, it: "/it" + path, "x-default": path },
+    },
     openGraph: { images, url: path, siteName: "JAMOOZ" },
     twitter: { card: "summary_large_image" as const, images },
   };

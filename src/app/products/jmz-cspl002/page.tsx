@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "Kneading Neck Massage Pillow Manufacturer | OEM | JAMOOZ",
   description: jmzCspl002.seoDescription,
   ...productShare("/products/jmz-cspl002"),
-  alternates: { canonical: "/products/jmz-cspl002" },
 };
 
 export default function JmzCspl002Page() {

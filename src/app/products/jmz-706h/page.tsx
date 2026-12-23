@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: `${jmz706h.model} ${jmz706h.name} | JAMOOZ`,
   description: jmz706h.seoDescription,
   ...productShare("/products/jmz-706h"),
-  alternates: { canonical: "/products/jmz-706h" },
 };
 
 export { default } from "../../preview/products/jmz-706h/page";

@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "4-Mode EMS Hip & Body Pad | Regional Pricing | JAMOOZ",
   description: jmzV002.seoDescription,
   ...productShare("/products/jmz-v002"),
-  alternates: { canonical: "/products/jmz-v002" },
 };
 
 export default function Page() {

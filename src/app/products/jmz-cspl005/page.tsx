@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "JMZ-CSPL005 Cordless Heated Kneading Massage Pillow | JAMOOZ",
   description: jmzCspl005.seoDescription,
   ...productShare("/products/jmz-cspl005"),
-  alternates: { canonical: "/products/jmz-cspl005" },
 };
 
 export default function Page() {

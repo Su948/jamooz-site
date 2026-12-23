@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   title: "Neck Support Pillow Manufacturer | OEM & ODM | JAMOOZ",
   description: jmz801.seoDescription,
   ...productShare("/products/jmz-801"),
-  alternates: { canonical: "/products/jmz-801" },
 };
 
 export default function Jmz801Page() {

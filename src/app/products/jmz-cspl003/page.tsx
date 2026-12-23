@@ -7,6 +7,5 @@ export const metadata: Metadata = {
   title:'JMZ-CSPL003 Mini Kneading Neck Massage Pillow | JAMOOZ',
   description:jmzCspl003.seoDescription,
   ...productShare("/products/jmz-cspl003"),
-  alternates:{canonical:'/products/jmz-cspl003'},
 };
 export default function Page(){return <ProductDetailTemplate product={jmzCspl003}/>;}
