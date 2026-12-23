@@ -1,4 +1,5 @@
-import { kitImage, kitPath, kitPageDetails } from "@/lib/jmz902-metadata";
+import { shareImage } from "@/lib/product-share";
+import { kitPath, kitPageDetails } from "@/lib/jmz902-metadata";
 import { inquiryLinks, inquirySelection } from "@/lib/localized-inquiry";
 import { productEmail } from "@/lib/product-email";
 import { localizedGallery } from '@/lib/localized-gallery';
@@ -85,15 +86,16 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     return ()=>controller.abort();
   },[url]);
   const isKit = english === kitPath;
+  const cover = shareImage(english);
   return <>
     <Head><title>{title + " | JAMOOZ"}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="alternate" hrefLang="it" href={domain+url.replace(/^\/de/,"/it")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && url!=='/de/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/>
       {isKit && <link rel="alternate" hrefLang="x-default" href={domain+kitPath}/>}
-      {isKit && <meta property="og:url" content={domain+url}/>}
-      {isKit && <meta property="og:image" content={kitImage}/>}
-      {isKit && <meta property="og:image:alt" content={title}/>}
-      {isKit && <meta name="twitter:card" content="summary_large_image"/>}
-      {isKit && <meta name="twitter:image" content={kitImage}/>}
-      {isKit && <meta name="twitter:image:alt" content={title}/>}
+      {cover && <meta property="og:url" content={domain+url}/>}
+      {cover && <meta property="og:image" content={cover}/>}
+      {cover && <meta property="og:image:alt" content={title}/>}
+      {cover && <meta name="twitter:card" content="summary_large_image"/>}
+      {cover && <meta name="twitter:image" content={cover}/>}
+      {cover && <meta name="twitter:image:alt" content={title}/>}
     </Head>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       '@context': 'https://schema.org',
