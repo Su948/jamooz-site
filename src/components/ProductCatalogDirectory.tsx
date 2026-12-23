@@ -111,7 +111,7 @@ export default function ProductCatalogDirectory({ groups }: { groups: readonly C
           {products.map((product) => (
             <article key={product.model} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-violet-100 bg-white shadow-lg shadow-violet-900/5 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-900/10 md:rounded-3xl md:shadow-xl">
               <Link href={product.href} aria-label={`View ${product.model} ${product.name}`} className="relative aspect-square overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 md:aspect-[4/3]">
-                <Image src={product.image} alt={`${product.model} ${product.name} actual product sample`} fill sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 50vw" className="object-contain transition duration-500 group-hover:scale-[1.025]" />
+                <Image src={product.image} alt={product.model === "JMZ-902" ? "JMZ-902 mirrored compact with three LED pods" : `${product.model} ${product.name} actual product sample`} fill sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 50vw" className="object-contain transition duration-500 group-hover:scale-[1.025]" />
               </Link>
               <div className="flex flex-1 flex-col p-3 md:p-6">
                 <p className="text-[9px] font-black uppercase tracking-[0.14em] text-violet-700 md:text-xs md:tracking-[0.18em]">{product.model}</p>

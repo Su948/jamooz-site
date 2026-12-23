@@ -13,6 +13,7 @@ const productLastModified: Record<string, string> = {
   "jmz-727": "2026-12-15",
   "jmz-818": "2026-12-15",
   "jmz-729s": "2026-10-24",
+  "jmz-902": "2026-12-23",
   "jmz-908": "2026-12-15",
   "jmz-802": "2026-11-11",
   "jmz-903": "2026-11-24",
@@ -123,7 +124,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    ...["jmz-702", "jmz-r006", "jmz-729s", "jmz-908", "jmz-802", "jmz-903", "jmz-807p", "jmz-706w", "jmz-706h", "jmz-901", "jmz-722", "jmz-801", "jmz-cspl002", "jmz-723", "jmz-cspl003", "jmz-727", "jmz-818", "jmz-cspl005", "jmz-f002", "jmz-v002"].map((slug) => ({
+    ...["jmz-702", "jmz-r006", "jmz-729s", "jmz-902", "jmz-908", "jmz-802", "jmz-903", "jmz-807p", "jmz-706w", "jmz-706h", "jmz-901", "jmz-722", "jmz-801", "jmz-cspl002", "jmz-723", "jmz-cspl003", "jmz-727", "jmz-818", "jmz-cspl005", "jmz-f002", "jmz-v002"].map((slug) => ({
       url: `${companyFacts.website}/products/${slug}`,
       lastModified: productLastModified[slug] ?? defaultProductLastModified,
       changeFrequency: "monthly" as const,

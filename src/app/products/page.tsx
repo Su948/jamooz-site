@@ -46,6 +46,17 @@ const products = [
     features: ["3 Massage Modes", "2 Heat Levels", "2000mAh", "Removable Cover"],
   },
   {
+    model: "JMZ-902",
+    category: "Skin Care",
+    name: "Heart-Shaped Red and Blue LED Spot Care Kit",
+    description: "Three independent LED pods in a mirrored compact. Samples include batteries. Buyers supply CR1620 cells for bulk orders.",
+    image: "/products/jmz-902/compact.webp",
+    href: "/products/jmz-902",
+    price: "Request Pricing",
+    moq: "MOQ: 50 sets",
+    features: ["3 LED pods", "Built-in mirror", "Private label"],
+  },
+  {
     model: "JMZ-908",
     category: "Eye Care",
     name: "EMS Air Compression Eye Massager with Heat",
