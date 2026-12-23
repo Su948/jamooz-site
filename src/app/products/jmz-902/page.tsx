@@ -1,9 +1,23 @@
+import { kitImage, kitPath } from "@/lib/jmz902-metadata";
 import type { Metadata } from "next";
 import content from "@/content/jmz-902.json";
 
 export const metadata: Metadata = {
   title: content.title,
   description: content.description,
+  openGraph: {
+    title: content.title,
+    description: content.description,
+    url: kitPath,
+    siteName: "JAMOOZ",
+    images: [{ url: kitImage, alt: content.title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: content.title,
+    description: content.description,
+    images: [{ url: kitImage, alt: content.title }],
+  },
   alternates: {
     canonical: "/products/jmz-902",
     languages: { en: "/products/jmz-902", de: "/de/products/jmz-902", it: "/it/products/jmz-902", "x-default": "/products/jmz-902" },
