@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import "./product-overview.css";
 import ProductLeadTime from "@/components/ProductLeadTime";
@@ -101,7 +101,13 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
             </div>
 
             {product.regionalPricing ? <RegionalPricingCard config={product.regionalPricing} moq={product.moq} samplePrice={product.samplePrice} leadTime={product.leadTime} /> : <div className="product-overview-price mt-8 rounded-2xl border border-white/85 bg-white/82 p-5 shadow-[0_20px_55px_rgba(38,67,105,0.09)] backdrop-blur sm:p-6">
-              {product.customPricing ? (
+              {product.slug === "jmz-902" ? (
+              <>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#718097]">Pricing on request</p>
+                <p className="mt-2 text-3xl font-black tracking-tight text-[#244f82]">50 sets minimum</p>
+                <p className="mt-2 text-sm leading-6 text-[#607086]">Samples include batteries. For bulk orders, buyers supply three CR1620 cells per set.</p>
+              </>
+            ) : product.customPricing ? (
                 <>
                   <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#718097]">Custom pricing</p>
                   <p className="mt-2 text-3xl font-black tracking-tight text-[#244f82]">Custom Quote</p>
@@ -148,13 +154,19 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
         </div>
       </section>}
 
-      <section className="py-20 sm:py-24">
+      {product.slug === "jmz-902" && <nav aria-label="Product details" className="border-b border-[#dfe5ee] bg-white">
+        <div className={shell + " grid grid-cols-2 gap-3 py-5 text-sm font-semibold text-[#244f82] sm:grid-cols-4"}>
+          {[["highlights","Key features"],["specifications","Specifications"],["customization","Private label"],["inquiry","Request samples"]].map(([id,text])=><a key={id} className="rounded-xl bg-[#f1f5fa] px-3 py-3 text-center hover:bg-[#e1ebf6]" href={"#"+id}>{text} ↓</a>)}
+        </div>
+      </nav>}
+
+      <section id="highlights" className="scroll-mt-24 py-20 sm:py-24">
         <div className={shell}>
           <p className={sectionLabel}>{product.featuresLabel}</p>
           <h2 className={sectionTitle}>{product.featuresTitle}</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#607086]">{product.featuresIntro}</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {product.features.map((feature, index) => <article key={feature.title} className="rounded-3xl border border-[#dfe5ee] bg-white p-6 shadow-[0_16px_40px_rgba(38,67,105,0.05)]"><span className="text-xs font-black text-[#4f79a8]">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-8 text-lg font-black text-[#1f3048]">{feature.title}</h3><p className="mt-3 text-sm leading-6 text-[#66758a]">{feature.copy}</p></article>)}
+            {product.features.map((feature, index) => <article key={feature.title} className="rounded-3xl border border-[#dfe5ee] bg-white p-6 shadow-[0_16px_40px_rgba(38,67,105,0.05)]">{product.slug === "jmz-902" && <Image className="mb-4 aspect-[4/3] w-full rounded-xl object-contain" width={480} height={360} src={product.gallery[[5,7,2,11][index]].src} alt={product.gallery[[5,7,2,11][index]].alt} />}<span className="text-xs font-black text-[#4f79a8]">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-8 text-lg font-black text-[#1f3048]">{feature.title}</h3><p className="mt-3 text-sm leading-6 text-[#66758a]">{feature.copy}</p></article>)}
           </div>
         </div>
       </section>
@@ -181,6 +193,7 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
           <p className={sectionLabel}>Data transparency</p>
           <h2 className={sectionTitle}>Product Specifications</h2>
           <p className="mt-4 max-w-3xl leading-7 text-[#607086]">{product.specsIntro}</p>
+          {product.slug === "jmz-902" && <a className="mt-6 block" href="/products/jmz-902/dimensions.webp" target="_blank" rel="noreferrer"><Image src="/products/jmz-902/dimensions.webp" alt="JMZ-902 pod and compact measurements in millimeters" width={1152} height={864} className="mx-auto w-full max-w-3xl rounded-3xl" /><span className="mt-2 block text-center text-sm font-semibold text-[#244f82]">Open full-size dimensions ↗</span></a>}
           <div className="mt-10 overflow-x-auto rounded-3xl border border-[#d4dde8] bg-white">
             <table className="w-full table-fixed border-collapse text-left text-sm">
               <thead className="bg-[#172b48] text-white"><tr><th className="w-[34%] px-3 py-4 font-bold lg:w-[32%] sm:px-5">Item</th><th className="w-[36%] px-3 py-4 font-bold lg:w-[46%] sm:px-5">Value</th><th className="w-[30%] px-2 py-4 font-bold lg:w-[22%] sm:px-5">Status</th></tr></thead>
@@ -194,7 +207,8 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
         <div className={shell}>
           <p className={sectionLabel}>OEM / ODM options</p>
           <h2 className={sectionTitle}>Prepare {product.model} for Your Market</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-[#607086]">Logo, color and retail packaging can be customized for qualified orders. Standard customization minimums are shown below; product structure, tooling, lead time and commercial terms are confirmed with the quotation.</p>
+          <p className="mt-4 max-w-3xl leading-7 text-[#607086]">{product.slug === "jmz-902" ? "Choose the finish, logo and packaging for your market. We confirm minimum quantities and lead times with your quote." : "Logo, color and retail packaging can be customized for qualified orders. Standard customization minimums are shown below; product structure, tooling, lead time and commercial terms are confirmed with the quotation."}</p>
+          {product.slug === "jmz-902" && <Image src="/products/jmz-902/colors.webp" alt="Four compact finishes for private label orders" width={1152} height={864} className="mx-auto mt-6 w-full max-w-3xl rounded-3xl" />}
           {product.slug === "jmz-901" && <p className="mt-3 text-sm text-[#607086]">The red JAMOOZ box in the gallery illustrates a custom packaging design. Standard packaging may differ.</p>}
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(product.customizationOptions ?? [{title:"Custom Logo",copy:"MOQ 500 pcs"},{title:"Custom Color",copy:"MOQ 500 pcs per color"},{title:"Color Box",copy:"MOQ 500 pcs"},{title:"Corrugated Box",copy:"MOQ 300 pcs"}]).map(({title, copy}, index) => <article key={title} className="rounded-3xl border border-[#dfe5ee] bg-white p-6"><span className="text-xs font-black text-[#4f79a8]">0{index + 1}</span><h3 className="mt-8 text-lg font-black text-[#1f3048]">{title}</h3><p className="mt-3 text-sm leading-6 text-[#66758a]">{copy}</p></article>)}

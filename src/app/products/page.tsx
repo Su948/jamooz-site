@@ -50,7 +50,7 @@ const products = [
     category: "Skin Care",
     name: "Heart-Shaped Red and Blue LED Spot Care Kit",
     description: "Three independent LED pods in a mirrored compact. Samples include batteries. Buyers supply CR1620 cells for bulk orders.",
-    image: "/products/jmz-902/compact.webp",
+    image: "/products/jmz-902/open.webp",
     href: "/products/jmz-902",
     price: "Request Pricing",
     moq: "MOQ: 50 sets",
