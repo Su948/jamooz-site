@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, appendFile } from "node:fs/promises";
+import { mkdir, readFile, open, unlink, appendFile } from "node:fs/promises";
 
 const SITE_URL = "https://www.jmz.global";
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -67,8 +67,23 @@ if (!send) {
 const dir = join(homedir(), ".jamooz-indexnow", release);
 await mkdir(dir, { recursive:true });
 const receipts = urlList.map(page => join(dir, encodeURIComponent(page) + ".jsonl"));
-for (const [i, file] of receipts.entries()) {
-  await writeFile(file, JSON.stringify({utc:new Date().toISOString(), page:urlList[i], release, status:"reserved"})+"\n", {flag:"wx"});
+const reserved = [];
+try {
+  for (const [i, file] of receipts.entries()) {
+    const handle = await open(file, "wx");
+    reserved.push(file);
+    try {
+      await handle.writeFile(JSON.stringify({
+        utc: new Date().toISOString(), page: urlList[i], release, status: "reserved",
+      }) + "\n");
+    } finally {
+      await handle.close();
+    }
+  }
+} catch (error) {
+  // Only undo files created by this process before any POST was attempted.
+  await Promise.all(reserved.map(file => unlink(file)));
+  throw error;
 }
 const response = await fetch(INDEXNOW_ENDPOINT, {
   method: "POST",
@@ -103,4 +118,3 @@ console.log(
     2,
   ),
 );
-
