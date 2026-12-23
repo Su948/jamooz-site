@@ -50,6 +50,12 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
   const relatedProducts = [
     ...(category ? [{ href: category.href, eyebrow: "Category", name: category.label, linkLabel: "View Category" }] : []),
     ...(product.relatedLinks ?? []),
+    ...(["jmz-901", "jmz-908"].includes(product.slug) ? [{
+      href: "/products/jmz-902",
+      eyebrow: "Portable skin care",
+      name: "JMZ-902 Red and Blue LED Spot Care Kit",
+      linkLabel: "View LED Kit",
+    }] : []),
   ];
 
   return (
