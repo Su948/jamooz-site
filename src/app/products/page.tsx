@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import JsonLd from "@/components/JsonLd";
 import ProductCatalogDirectory from "@/components/ProductCatalogDirectory";
 import { octoberProductCards } from "@/lib/october-products";
@@ -5,6 +6,7 @@ import { novemberProductCards } from "@/lib/preview-products/november-products";
 import { hubCategoryOrder, liveCategoryFor } from "@/lib/product-categories";
 
 export const metadata = {
+  alternates: coreAlternates("/products"),
   title: "Wholesale Massagers | OEM & ODM Product Catalog | JAMOOZ",
   description: "Compare neck, scalp and body massagers for wholesale orders. Standard orders start at 50 units. Check sample lead times and private-label minimums.",
 };

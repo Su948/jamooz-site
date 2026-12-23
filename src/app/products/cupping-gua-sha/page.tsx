@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "Electric Cupping & Body Massager OEM/ODM | JAMOOZ",
   description:
     "Explore JAMOOZ JMZ-903, an electric cupping-style body massager with adjustable suction, warming and EMS for wholesale and OEM/ODM projects.",
-  alternates: { canonical: "/products/cupping-gua-sha" },
+  alternates: coreAlternates("/products/cupping-gua-sha"),
   robots: { index: true, follow: true },
   openGraph: {
     title: "Electric Cupping & Body Massager OEM/ODM | JAMOOZ",

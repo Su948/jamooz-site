@@ -1,12 +1,11 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from 'next';
 import NeckCategoryPreview from '@/app/preview/products/neck-shoulder-massagers/page';
 
 export const metadata: Metadata = {
   title: 'Neck & Shoulder Massager Manufacturer | JAMOOZ',
   description: 'Compare JAMOOZ neck and shoulder massagers for wholesale, private label and OEM/ODM projects. MOQ from 50 pieces and samples available.',
-  alternates: {
-    canonical: '/products/neck-shoulder-massagers',
-  },
+  alternates: coreAlternates('/products/neck-shoulder-massagers'),
   openGraph: {
     title: 'Neck & Shoulder Massager Manufacturer | JAMOOZ',
     description: 'Compare wearable kneading and massage pillow designs for wholesale, private label and OEM/ODM projects.',

@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ const pagePath = "/guides/neck-shoulder-massager-selection";
 export const metadata: Metadata = {
   title: "Neck Massage Pillow Comparison for Wholesale & OEM | JAMOOZ",
   description: "Compare JAMOOZ neck massage pillows and wearable massagers for wholesale and OEM projects. Review kneading, heat, controls and model-specific sample options.",
-  alternates: { canonical: pagePath },
+  alternates: coreAlternates(pagePath),
   robots: { index: true, follow: true },
   openGraph: {
     title: "Neck Massage Pillow Comparison for Wholesale & OEM | JAMOOZ",

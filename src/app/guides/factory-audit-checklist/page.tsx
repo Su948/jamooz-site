@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Massage Device Factory Audit Checklist | JAMOOZ",
   description:
     "Use a six-step massage device factory audit checklist and review JAMOOZ's SGS supplier-assessment record before sourcing or OEM/ODM production.",
-  alternates: { canonical: pagePath },
+  alternates: coreAlternates(pagePath),
   robots: { index: true, follow: true },
   openGraph: {
     title: "Massage Device Factory Audit Checklist | JAMOOZ",

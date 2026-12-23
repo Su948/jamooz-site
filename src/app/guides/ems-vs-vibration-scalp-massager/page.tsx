@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -15,7 +16,7 @@ const pageSummary =
 export const metadata: Metadata = {
   title: pageTitle,
   description: "Compare EMS and vibration scalp massagers. Learn how electrodes and motor-driven heads work and what to check when testing samples for your brand.",
-  alternates: { canonical: pagePath },
+  alternates: coreAlternates(pagePath),
   robots: { index: true, follow: true },
 };
 

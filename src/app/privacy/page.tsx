@@ -1,8 +1,9 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PrivacyChoices from "@/components/PrivacyChoices";
 import { companyFacts } from "@/lib/company";
-export const metadata: Metadata = { title: "Privacy & Inquiry Information | JAMOOZ", description: "How JAMOOZ uses website inquiries and optional analytics, and how to contact us about your information.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy & Inquiry Information | JAMOOZ", description: "How JAMOOZ uses website inquiries and optional analytics, and how to contact us about your information.", alternates: coreAlternates("/privacy") };
 export default function PrivacyPage() {
   return <article className="mx-auto max-w-3xl px-5 py-16 text-[#302050] sm:px-8">
     <p className="text-sm text-zinc-500">Updated 24 October 2026</p>

@@ -89,7 +89,7 @@ export default function ItalianPage({title,description,markup,header,footer,url,
   const cover = shareImage(english);
   return <>
     <Head><title>{title + " | JAMOOZ"}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="it_IT"/><link rel="alternate" hrefLang="de" href={domain+url.replace(/^\/it/,"/de")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="it" href={domain+url}/>{url!=='/it/certifications' && url!=='/it/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/it-assets/site.css"/>
-      {cover && <link rel="alternate" hrefLang="x-default" href={domain+english}/>}
+      {english !== "/rfq" && english !== "/about#quality-evidence" && <link rel="alternate" hrefLang="x-default" href={domain+english}/>}
       {cover && <meta property="og:url" content={domain+url}/>}
       {cover && <meta property="og:image" content={cover}/>}
       {cover && <meta property="og:image:alt" content={title}/>}

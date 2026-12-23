@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,9 +10,7 @@ export const metadata: Metadata = {
   title: "OEM/ODM Massage Device Development Process | JAMOOZ",
   description:
     "See how JAMOOZ structures an OEM/ODM massage device project from requirements and industrial design through prototyping, testing, production, packaging and delivery.",
-  alternates: {
-    canonical: "/oem-odm",
-  },
+  alternates: coreAlternates("/oem-odm"),
 };
 
 const projectStages = [

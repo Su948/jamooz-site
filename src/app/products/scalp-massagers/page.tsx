@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -15,7 +16,7 @@ const pageSummary =
 export const metadata: Metadata = {
   title: "Custom Scalp Massager Manufacturer | OEM & ODM Scalp Care Devices | JAMOOZ",
   description: "Explore the JMZ-901 scalp massager with rotating heads, EMS and a refillable 5 mL tank. Compare volume prices from 50 units and private label options.",
-  alternates: { canonical: pagePath },
+  alternates: coreAlternates(pagePath),
   robots: { index: true, follow: true },
 };
 

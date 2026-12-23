@@ -89,7 +89,7 @@ export default function GermanPage({title,description,markup,header,footer,url,e
   const cover = shareImage(english);
   return <>
     <Head><title>{title + " | JAMOOZ"}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:locale" content="de_DE"/><link rel="alternate" hrefLang="it" href={domain+url.replace(/^\/de/,"/it")}/><link rel="canonical" href={domain+url}/><link rel="alternate" hrefLang="de" href={domain+url}/>{url!=='/de/certifications' && url!=='/de/contact' && <link rel="alternate" hrefLang="en" href={domain+english}/>}<link rel="stylesheet" href="/de-assets/site.css"/>
-      {cover && <link rel="alternate" hrefLang="x-default" href={domain+english}/>}
+      {english !== "/rfq" && english !== "/about#quality-evidence" && <link rel="alternate" hrefLang="x-default" href={domain+english}/>}
       {cover && <meta property="og:url" content={domain+url}/>}
       {cover && <meta property="og:image" content={cover}/>}
       {cover && <meta property="og:image:alt" content={title}/>}

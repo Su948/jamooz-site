@@ -1,3 +1,4 @@
+import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -15,7 +16,7 @@ const pageSummary =
 export const metadata: Metadata = {
   title: pageTitle,
   description: "Compare scalp massager suppliers on minimum orders, volume pricing, customization, samples, packaging and model-specific documents before placing an order.",
-  alternates: { canonical: pagePath },
+  alternates: coreAlternates(pagePath),
   robots: { index: true, follow: true },
 };
 
