@@ -52,6 +52,15 @@ export type ProductWalkthrough = {
   caption: string;
 };
 
+/** Optional link to a published case study for this model. */
+export type ProductCaseStudyLink = {
+  href: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+};
+
 export type ProductDetailConfig = {
   slug: string;
   model: string;
@@ -79,5 +88,6 @@ export type ProductDetailConfig = {
   specsIntro: string;
   specs: readonly ProductSpec[];
   relatedLinks?: readonly ProductRelatedLink[];
+  caseStudy?: ProductCaseStudyLink;
   inquiryCopy: string;
 };

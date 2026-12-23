@@ -297,6 +297,41 @@ export default function OemOdmPage() {
         </div>
       </section>
 
+      <section className="border-t border-violet-100 bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <Link
+            href="/cases/south-korea-jmz-706h-private-label-oem"
+            className="group grid gap-6 rounded-3xl border border-violet-100 bg-[#faf9ff] p-5 transition hover:border-violet-300 sm:p-7 lg:grid-cols-[220px_1fr_auto] lg:items-center"
+          >
+            <Image
+              src="/cases/south-korea-jmz-706h/case-kr-706h-40hq-loading.jpg"
+              alt="40HQ full-container OEM massager shipment loaded at JAMOOZ factory"
+              width={1152}
+              height={864}
+              unoptimized
+              className="aspect-[4/3] h-auto w-full rounded-2xl object-cover"
+              sizes="(min-width: 1024px) 220px, 100vw"
+            />
+            <div className="min-w-0">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-700">Customer case study</p>
+              <h2 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.03em] text-[#3d2758] sm:text-[28px]">
+                15,000+ units of JMZ-706H shipped to South Korea
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-600 sm:text-base">
+                Private Label OEM for a South Korean personal care brand — custom logo, retail color box and Korean
+                manual, followed by repeat orders across additional JAMOOZ models.
+              </p>
+            </div>
+            <span className="inline-flex min-h-11 items-center gap-2 text-sm font-black tracking-[0.06em] text-violet-800 transition group-hover:text-violet-950">
+              Read the case study
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-2">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <section id="project-brief" className="scroll-mt-28 bg-[#faf9ff] py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
           <div>

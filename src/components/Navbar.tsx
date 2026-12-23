@@ -37,6 +37,7 @@ function PreviewNavbar() {
     ['Hand & Wrist Massagers', productCategoryHref('Hand, Wrist & Elbow')],
   ] as const;
   const resources = [
+    ['Case Studies', '/cases'],
     ['Buyer Guide', '/guides/choose-scalp-massager-supplier'],
     ['Product Comparison', '/guides/ems-vs-vibration-scalp-massager'],
     ['Neck & Shoulder Selection', '/guides/neck-shoulder-massager-selection'],

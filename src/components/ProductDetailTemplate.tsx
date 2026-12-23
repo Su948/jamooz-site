@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import "./product-overview.css";
 import ProductLeadTime from "@/components/ProductLeadTime";
@@ -199,6 +201,42 @@ export default function ProductDetailTemplate({ product }: { product: ProductDet
           </div>
         </div>
       </section>
+
+      {product.caseStudy && (
+        <section className="border-t border-[#dfe5ee] bg-white py-14 sm:py-16">
+          <div className={shell}>
+            <Link
+              href={product.caseStudy.href}
+              className="group grid gap-6 rounded-3xl border border-[#dfe5ee] bg-[#f7faff] p-5 transition hover:border-[#b9cbe0] sm:p-7 md:grid-cols-[240px_1fr] md:items-center"
+            >
+              <div className="overflow-hidden rounded-2xl bg-[#e8eef5]">
+                <Image
+                  src={product.caseStudy.image}
+                  alt={product.caseStudy.imageAlt}
+                  width={1152}
+                  height={864}
+                  unoptimized
+                  className="aspect-[4/3] h-auto w-full object-cover"
+                  sizes="(min-width: 768px) 240px, 100vw"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className={sectionLabel}>Case study</p>
+                <h2 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.025em] text-[#17243a] sm:text-[28px]">
+                  {product.caseStudy.title}
+                </h2>
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-[#607086] sm:text-base">{product.caseStudy.summary}</p>
+                <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-black tracking-[0.06em] text-[#244f82] transition group-hover:text-[#193d69]">
+                  Read the case study
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-2">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </span>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
 
       <FaqBlock
         items={productFaqs[product.slug] ?? []}
