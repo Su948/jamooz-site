@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/red-light-ems-scalp-massager-applicator-b2b-sourcing-guide",
         statusCode: 301,
       },
+      {
+        // Case study URL anonymised from a named country to the East Asia market.
+        source: "/cases/south-korea-jmz-706h-private-label-oem",
+        destination: "/cases/east-asia-jmz-706h-private-label-oem",
+        statusCode: 301,
+      },
     ];
   },
 };

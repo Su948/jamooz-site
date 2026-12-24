@@ -172,11 +172,11 @@ export const jmz706h: ProductDetailConfig = {
   ],
   inquiryCopy: "Tell us your target quantity, market and preferred branding or packaging. Our team will confirm the remaining technical and commercial details.",
   caseStudy: {
-    href: "/cases/south-korea-jmz-706h-private-label-oem",
-    title: "15,000+ units of JMZ-706H shipped to South Korea",
+    href: "/cases/east-asia-jmz-706h-private-label-oem",
+    title: "15,000+ units of JMZ-706H delivered to East Asia",
     summary:
-      "How a South Korean personal care brand launched a private-label JMZ-706H with a custom logo, retail color box and Korean manual — then added more JAMOOZ models to its line.",
-    image: "/cases/south-korea-jmz-706h/case-kr-706h-palletized-cargo.jpg",
+      "How an East Asian personal care brand launched a private-label JMZ-706H with a custom logo, retail color box and localized manual — then added more JAMOOZ models to its line.",
+    image: "/cases/east-asia-jmz-706h/case-ea-706h-palletized-cargo.jpg",
     imageAlt: "Palletized and stretch-wrapped export cartons for overseas warehouse receiving",
   },
 };

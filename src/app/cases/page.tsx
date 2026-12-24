@@ -6,8 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import { companyFacts } from "@/lib/company";
 
 const pagePath = "/cases";
-const caseStudyPath = "/cases/south-korea-jmz-706h-private-label-oem";
-const caseStudyTitle = "JMZ-706H Private Label Case Study: 15,000+ Units Shipped to South Korea";
+const caseStudyPath = "/cases/east-asia-jmz-706h-private-label-oem";
+const caseStudyTitle = "JMZ-706H Private Label Case Study: 15,000+ Units Delivered";
 
 export const metadata: Metadata = {
   title: "Case Studies & Customisation Examples | JAMOOZ",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: companyFacts.brandName,
     images: [
       {
-        url: "/cases/south-korea-jmz-706h/case-kr-706h-40hq-loading.jpg",
+        url: "/cases/east-asia-jmz-706h/case-ea-706h-40hq-loading.jpg",
         width: 1152,
         height: 864,
         alt: "40HQ full-container OEM massager shipment loaded at JAMOOZ factory",
@@ -117,7 +117,7 @@ export default function CasesPage() {
               className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-[#e8eef5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244f82]"
             >
               <Image
-                src="/cases/south-korea-jmz-706h/case-kr-706h-40hq-loading.jpg"
+                src="/cases/east-asia-jmz-706h/case-ea-706h-40hq-loading.jpg"
                 alt="40HQ full-container OEM massager shipment loaded at JAMOOZ factory"
                 width={1152}
                 height={864}
@@ -129,7 +129,7 @@ export default function CasesPage() {
 
             <div className="min-w-0">
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#315b8d]">
-                South Korea <span aria-hidden className="px-1 text-[#9fb0c4]">·</span> Private Label OEM{" "}
+                East Asia <span aria-hidden className="px-1 text-[#9fb0c4]">·</span> Private Label OEM{" "}
                 <span aria-hidden className="px-1 text-[#9fb0c4]">·</span> 15,000+ Units
               </p>
               <h3 className="mt-4 text-2xl font-semibold leading-snug tracking-[-0.025em] text-[#17243a] sm:text-[30px]">
@@ -138,8 +138,8 @@ export default function CasesPage() {
                 </Link>
               </h3>
               <p className="mt-4 text-base leading-7 text-[#546379]">
-                A South Korean personal care brand launched a private-label cordless heated neck massager with a custom
-                logo, retail color box and Korean manual — then added more JAMOOZ massage models to its line.
+                An East Asian personal care brand launched a private-label cordless heated neck massager with a custom
+                logo, retail color box and localized manual — then added more JAMOOZ massage models to its line.
               </p>
               <Link
                 href={caseStudyPath}

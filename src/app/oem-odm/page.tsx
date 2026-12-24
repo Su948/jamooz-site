@@ -299,11 +299,11 @@ export default function OemOdmPage() {
       <section className="border-t border-violet-100 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <Link
-            href="/cases/south-korea-jmz-706h-private-label-oem"
+            href="/cases/east-asia-jmz-706h-private-label-oem"
             className="group grid gap-6 rounded-3xl border border-violet-100 bg-[#faf9ff] p-5 transition hover:border-violet-300 sm:p-7 lg:grid-cols-[220px_1fr_auto] lg:items-center"
           >
             <Image
-              src="/cases/south-korea-jmz-706h/case-kr-706h-40hq-loading.jpg"
+              src="/cases/east-asia-jmz-706h/case-ea-706h-40hq-loading.jpg"
               alt="40HQ full-container OEM massager shipment loaded at JAMOOZ factory"
               width={1152}
               height={864}
@@ -314,10 +314,10 @@ export default function OemOdmPage() {
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-700">Customer case study</p>
               <h2 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.03em] text-[#3d2758] sm:text-[28px]">
-                15,000+ units of JMZ-706H shipped to South Korea
+                15,000+ units of JMZ-706H delivered to East Asia
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-600 sm:text-base">
-                Private Label OEM for a South Korean personal care brand — custom logo, retail color box and Korean
+                Private Label OEM for an East Asian personal care brand — custom logo, retail color box and localized
                 manual, followed by repeat orders across additional JAMOOZ models.
               </p>
             </div>

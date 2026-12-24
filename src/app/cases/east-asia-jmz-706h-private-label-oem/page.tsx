@@ -6,29 +6,29 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { companyFacts } from "@/lib/company";
 
-const pagePath = "/cases/south-korea-jmz-706h-private-label-oem";
+const pagePath = "/cases/east-asia-jmz-706h-private-label-oem";
 const pageUrl = `${companyFacts.website}${pagePath}`;
 const publishedAt = "2026-12-23";
-const modifiedAt = "2026-12-23";
+const modifiedAt = "2026-12-24";
 
-const title = "JMZ-706H Private Label Case Study: 15,000+ Units Shipped to South Korea";
+const title = "JMZ-706H Private Label Case Study: 15,000+ Units Delivered";
 const description =
-  "A South Korean personal care brand worked with JAMOOZ to launch a private-label cordless heated neck massager (JMZ-706H), shipping 15,000+ units across repeat orders and expanding to multiple models.";
+  "An East Asian personal care brand worked with JAMOOZ to launch a private-label cordless heated neck massager (JMZ-706H), shipping 15,000+ units across repeat orders and expanding to multiple models.";
 
 const images = {
-  loading: "/cases/south-korea-jmz-706h/case-kr-706h-40hq-loading.jpg",
-  palletized: "/cases/south-korea-jmz-706h/case-kr-706h-palletized-cargo.jpg",
-  multiModel: "/cases/south-korea-jmz-706h/case-kr-multi-model-shipment.jpg",
+  loading: "/cases/east-asia-jmz-706h/case-ea-706h-40hq-loading.jpg",
+  palletized: "/cases/east-asia-jmz-706h/case-ea-706h-palletized-cargo.jpg",
+  multiModel: "/cases/east-asia-jmz-706h/case-ea-multi-model-shipment.jpg",
 } as const;
 
 export const metadata: Metadata = {
-  title: "JMZ-706H Private Label Case Study: 15,000+ Units Shipped to South Korea | JAMOOZ",
+  title: "JMZ-706H Private Label Case Study: 15,000+ Units Delivered | JAMOOZ",
   description,
   alternates: { canonical: pagePath },
   robots: { index: true, follow: true },
   openGraph: {
     type: "article",
-    title: "JMZ-706H Private Label Case Study: 15,000+ Units Shipped to South Korea | JAMOOZ",
+    title: "JMZ-706H Private Label Case Study: 15,000+ Units Delivered | JAMOOZ",
     description,
     url: pagePath,
     siteName: companyFacts.brandName,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JMZ-706H Private Label Case Study: 15,000+ Units Shipped to South Korea | JAMOOZ",
+    title: "JMZ-706H Private Label Case Study: 15,000+ Units Delivered | JAMOOZ",
     description,
     images: [images.loading],
   },
@@ -101,7 +101,7 @@ const pClass = "mt-4 text-base leading-8 text-[#4a5a70]";
 const thClass = "whitespace-nowrap px-5 py-3.5 text-left text-[11px] font-black uppercase tracking-[0.1em] text-[#315b8d]";
 const tdClass = "border-t border-[#e6ecf3] px-5 py-4 align-top text-sm leading-6 text-[#4a5a70]";
 
-export default function SouthKoreaJmz706hCasePage() {
+export default function EastAsiaJmz706hCasePage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -149,17 +149,17 @@ export default function SouthKoreaJmz706hCasePage() {
               ]}
             />
             <div className="mt-8 max-w-4xl">
-              <p className={sectionLabel}>Case Study · South Korea · Private Label OEM</p>
+              <p className={sectionLabel}>Case Study · East Asia · Private Label OEM</p>
               <h1 className="mt-4 text-[34px] font-semibold leading-[1.08] tracking-[-0.04em] text-[#17243a] sm:text-5xl lg:text-[56px]">
                 {title}
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-8 text-[#4a5a70] sm:text-lg">
-                A South Korean personal care brand worked with JAMOOZ to launch a private-label cordless heated neck
+                An East Asian personal care brand worked with JAMOOZ to launch a private-label cordless heated neck
                 massager (JMZ-706H). Across multiple repeat orders, total shipments for this model passed 15,000 units,
                 and the client has since added other JAMOOZ massage models to their line.
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
-                {["South Korea", "Private Label OEM", "15,000+ Units"].map((tag) => (
+                {["East Asia", "Private Label OEM", "15,000+ Units"].map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full border border-[#d4dde8] bg-white px-4 py-2 text-xs font-bold text-[#244f82]"
@@ -195,13 +195,13 @@ export default function SouthKoreaJmz706hCasePage() {
                     <th scope="row" className={`${tdClass} font-bold text-[#1f3048]`}>
                       Client
                     </th>
-                    <td className={tdClass}>South Korean personal care &amp; massage brand (name withheld by request)</td>
+                    <td className={tdClass}>East Asian personal care &amp; massage brand (name withheld by request)</td>
                   </tr>
                   <tr>
                     <th scope="row" className={`${tdClass} font-bold text-[#1f3048]`}>
                       Market
                     </th>
-                    <td className={tdClass}>South Korea</td>
+                    <td className={tdClass}>East Asia</td>
                   </tr>
                   <tr>
                     <th scope="row" className={`${tdClass} font-bold text-[#1f3048]`}>
@@ -250,9 +250,9 @@ export default function SouthKoreaJmz706hCasePage() {
               01 | Background &amp; Requirements
             </h2>
             <p className={pClass}>
-              South Korean retail buyers expect clean packaging, accurate local-language manuals, and stable product
+              Retail buyers in East Asia expect clean packaging, accurate local-language manuals, and stable product
               quality. For this brand, printing a logo on a massager was the easy part. Their real priorities were
-              getting the retail color box and Korean manual right on the first print run, keeping build quality
+              getting the retail color box and localized manual right on the first print run, keeping build quality
               consistent across repeat shipments, and working with a factory that could supply additional massage
               models later so they would not have to manage separate suppliers.
             </p>
@@ -281,9 +281,9 @@ export default function SouthKoreaJmz706hCasePage() {
                 display needs.
               </li>
               <li>
-                <strong className="text-[#1f3048]">Korean manual production:</strong> The client finalized and approved
-                the Korean manual layout. Our production team printed and packed the manuals strictly according to the
-                confirmed files.
+                <strong className="text-[#1f3048]">Localized manual production:</strong> The client finalized and
+                approved the local-language manual layout. Our production team printed and packed the manuals strictly
+                according to the confirmed files.
               </li>
               <li>
                 <strong className="text-[#1f3048]">Export packing and container loading:</strong> For overseas delivery,
@@ -357,7 +357,7 @@ export default function SouthKoreaJmz706hCasePage() {
                     <th scope="row" className={`${tdClass} font-bold text-[#1f3048]`}>
                       Private-label setup
                     </th>
-                    <td className={tdClass}>Custom logo, retail color box, and approved Korean manual</td>
+                    <td className={tdClass}>Custom logo, retail color box, and approved local-language manual</td>
                     <td className={tdClass}>Packaging and manuals delivered to client sign-off</td>
                   </tr>
                   <tr>
@@ -460,8 +460,8 @@ export default function SouthKoreaJmz706hCasePage() {
             </div>
 
             <p className="mt-8 text-sm italic leading-7 text-[#66758a]">
-              Note: Client names and proprietary artwork are withheld for confidentiality. Order scope and shipment
-              volumes reflect actual production records.
+              Note: Client names, specific country details, and proprietary artwork are withheld for confidentiality.
+              Order scope and shipment volumes reflect actual production records.
             </p>
           </section>
 

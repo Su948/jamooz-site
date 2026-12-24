@@ -126,13 +126,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${companyFacts.website}/cases`,
-      lastModified: "2026-12-23",
+      lastModified: "2026-12-24",
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: `${companyFacts.website}/cases/south-korea-jmz-706h-private-label-oem`,
-      lastModified: "2026-12-23",
+      url: `${companyFacts.website}/cases/east-asia-jmz-706h-private-label-oem`,
+      lastModified: "2026-12-24",
       changeFrequency: "monthly",
       priority: 0.7,
     },
