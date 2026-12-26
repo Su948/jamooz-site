@@ -1,4 +1,4 @@
-import { companyFacts } from "./company";
+import { companyFacts, rvcheirCompany } from "./company";
 
 export const organization = {
   "@type": ["Organization", "Manufacturer"],
@@ -39,17 +39,27 @@ export const organization = {
     areaServed: "Worldwide",
   },
   sameAs: [companyFacts.marketplaceProfile],
-  hasCertification: [
-    {
-      "@type": "Certification",
-      name: "ISO 13485 Quality Management System",
+  subjectOf: {
+    "@type": "WebPage",
+    url: `${companyFacts.website}/certifications`,
+    name: "JAMOOZ factory credentials and test reports",
+    about: {
+      "@type": "Organization",
+      name: rvcheirCompany.displayName,
+      description: "Manufacturing entity for JAMOOZ",
+      hasCertification: {
+        "@type": "Certification",
+        name: "ISO 13485:2016 Quality Management System",
+        certificationIdentification: "381260112R0S",
+      },
+      subjectOf: {
+        "@type": "Report",
+        name: "SGS On-Site Factory Assessment",
+        identifier: "495040263_P+T",
+        author: { "@type": "Organization", name: "SGS" },
+      },
     },
-    {
-      "@type": "Certification",
-      name: "SGS Supplier Assessment Report (Factory Audit)",
-      issuedBy: { "@type": "Organization", name: "SGS" },
-    },
-  ],
+  },
   knowsAbout: [
     "OEM and ODM massager manufacturing",
     "Personal care device development",

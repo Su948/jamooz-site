@@ -10,7 +10,7 @@
 
 ## Quality and compliance
 
-JAMOOZ operates an ISO 13485 certified quality management system and undergoes SGS factory audits. Product compliance support covers CE, FCC, RoHS and FDA requirements where applicable. Confirm documentation for the specific model and destination market with JAMOOZ.
+JAMOOZ’s manufacturing entity, Xiamen Rvcheir Electronic Technology Co., Ltd., holds ISO 13485:2016 certification for the scope stated on its certificate. The [factory credentials and test reports](https://www.jmz.global/certifications) include the SGS on-site factory assessment. Product compliance support covers CE, FCC, RoHS and FDA requirements where applicable. Confirm documentation for the specific model and destination market with JAMOOZ.
 
 ## B2B order terms
 
@@ -18,6 +18,7 @@ JAMOOZ operates an ISO 13485 certified quality management system and undergoes S
 - Custom corrugated boxes: minimum 300 units.
 - Custom housing color, device logo or retail color box: minimum 500 units.
 - Typical lead times: 7 days for samples and 15 days for small-batch delivery.
+- [Private-label MOQ guide](https://www.jmz.global/guides/private-label-massager-moq): Compare order quantities by customization level.
 - [Request a quote](https://www.jmz.global/rfq): Confirm quantities, customization and delivery dates.
 
 ## Core product lines
