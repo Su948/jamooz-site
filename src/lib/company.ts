@@ -1,3 +1,12 @@
+export const rvcheirCompany = {
+  displayName: "Xiamen Rvcheir Electronic Technology Co., Ltd.",
+  registration: "3043748811",
+  productCode: "ISA",
+  database: "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfrl/rl.cfm",
+  chineseName: "厦门瑞趣尔电子科技有限公司",
+  englishName: "XIAMEN RVCHEIR ELECTRONIC TECHNOLOGY CO., LTD.",
+} as const;
+
 export const companyFacts = {
   brandName: "JAMOOZ",
   displayName: "Jamooz",

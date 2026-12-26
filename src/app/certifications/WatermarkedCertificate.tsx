@@ -2,16 +2,21 @@
 
 import Image from 'next/image'
 import { useId } from 'react'
+import { thumbnails } from './thumbnails'
 
 export default function WatermarkedCertificate({src,title,large=false}:{
   src:string
   title:string
   large?:boolean
 }) {
+  const imageSrc = large ? src : (thumbnails[src] ?? src)
   const id = useId().replace(/[^a-zA-Z0-9_-]/g,'')
   return <span className="q-protected" onContextMenu={e=>e.preventDefault()} onDragStart={e=>e.preventDefault()}>
-    <Image src={src} alt={title} width={1273} height={1800} draggable={false}
-      unoptimized={large} sizes={large?undefined:'(max-width: 600px) 52vw, 230px'} />
+    <Image src={imageSrc} alt={title} width={1273} height={1800} draggable={false}
+      unoptimized loading="eager"
+      onError={({currentTarget})=>{
+        if (currentTarget.getAttribute('src') !== src) currentTarget.src=src
+      }} />
     <svg aria-hidden="true" viewBox="0 0 560 660" preserveAspectRatio="none">
       <defs>
         <pattern id={id} width="280" height="220" patternUnits="userSpaceOnUse">

@@ -71,3 +71,25 @@
 .quality .q-inquiry h2{margin:0 32px 20px 0}
 .q-inquiry .q-close{position:sticky!important;float:right;top:0!important;right:0!important}
 .quality .q-inquiry details{margin:0}
+
+#fda-registration{scroll-margin-top:110px}
+.q-fda{display:grid;grid-template-columns:1.9fr 1fr}
+.q-fda-record,.q-fda-check{padding:clamp(20px,2.2vw,34px)}
+.q-fda .q-fda-record>p,.q-fda dt{color:#675e79;font-size:14px}
+.q-fda .q-fda-record h3{font:bold clamp(17px,1.38vw,22px)/1.4 Arial,sans-serif;letter-spacing:-.015em;margin:5px 0 0}
+.q-fda dl{display:flex;flex-wrap:wrap;gap:18px 8%;margin-top:22px;padding-top:18px;border-top:var(--line)}
+.q-fda dd{margin-top:4px;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.q-fda-check{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;background:#f6f4fd}
+.q-fda .q-action{gap:10px;text-decoration:none}
+.q-fda .q-action span{font-size:18px}
+.q-fda .q-fda-check p,.q-fda .q-fda-note{color:#584f69;font-size:15px;line-height:1.55}
+.q-fda .q-fda-note{grid-column:1/-1;border-top:var(--line);padding:16px clamp(20px,2.2vw,34px)}
+@media(max-width:920px){.q-fda{grid-template-columns:1fr}.q-fda dl{gap:16px 32px}}
+@media(max-width:580px){.q-fda dl>div:first-child{width:100%}.q-fda .q-action{font-size:14px}}
+.q-fda .q-reg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.q-reg span{user-select:all}
+.q-reg button{display:inline-flex;gap:6px;align-items:center;color:var(--ink);background:#f3efff;border:1px solid #ded4fc;padding:7px 11px;border-radius:8px;font:600 14px/1.3 Arial,sans-serif;cursor:pointer}
+.q-reg button:hover{background:var(--tint)}
+.q-fda .q-fda-record .q-rule{margin-top:16px;line-height:1.55}
+.q-rule a,.q-table a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.quality .q-scope{margin:-8px 0 22px;color:#584f69}

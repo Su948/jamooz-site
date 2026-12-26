@@ -1,9 +1,10 @@
 'use client'
 
+import { rvcheirCompany } from '@/lib/company'
 import WatermarkedCertificate from './WatermarkedCertificate'
 import InquiryForm from '@/components/InquiryForm'
 import Image from 'next/image'
-import {useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {directory,markets,matrix,tests,tour} from './register'
 
 const metrics=[
@@ -13,12 +14,25 @@ const metrics=[
  ['100% Pre-Shipment','Functional & Aging Tests','M5 2h10l4 4v16H5ZM8 13l3 3 5-6']
 ]
 const audits=[
- ['iso-13485-preview.webp','ISO 13485:2016 Certification','Xiamen Rvcheir Electronic Technology Co., Ltd. · 381260112R0S. Scope covers production and sales of the listed massagers for export.','View Verified Certificate'],
- ['sgs.webp','SGS On-Site Factory Assessment · 495040263_P+T','Xiamen Ruiqer Electronic Technology Co., Ltd. · Production Trading Assessment · 24 July 2026.','View Factory Assessment']
+ ['iso-13485-preview.webp','ISO 13485:2016 Certification',rvcheirCompany.displayName + ' · 381260112R0S. Scope covers production and sales of the listed massagers for export.','View Verified Certificate'],
+ ['sgs.webp','SGS On-Site Factory Assessment · 495040263_P+T',rvcheirCompany.displayName + ' · Production Trading Assessment · 24 July 2026. The original SGS report uses the spelling “Ruiqer”.','View Factory Assessment']
 ]
 type Preview={src:string,title:string,document:boolean}
 
 export default function Credentials({files}:{files:string[]}){
+ const [copyState,setCopyState]=useState('Copy')
+ const timer=useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+ useEffect(()=>()=>clearTimeout(timer.current),[])
+ async function copyNumber(){
+   try {
+     await navigator.clipboard.writeText(rvcheirCompany.registration)
+     setCopyState('Copied')
+   } catch {
+     setCopyState('Select number to copy')
+   }
+   clearTimeout(timer.current)
+   timer.current=setTimeout(()=>setCopyState('Copy'),2200)
+ }
  const [filter,setFilter]=useState('All')
  const [preview,setPreview]=useState<Preview>()
  const inquiry=useRef<HTMLDialogElement>(null)
@@ -56,21 +70,46 @@ export default function Credentials({files}:{files:string[]}){
      {name==='sgs.webp'&&files.includes('/certificates/sgs-trade.webp')&&<button className="q-link" onClick={()=>open('/certificates/sgs-trade.webp','SGS Trade Assessment · JAMOOZ · 493389441_T')}>JAMOOZ trade assessment · 493389441_T →</button>}</div>
     </article>
    })}</div>
+   <section id="fda-registration" aria-labelledby="fda-title">
+    <h2 id="fda-title">U.S. FDA Establishment Registration &amp; Device Listing</h2>
+    <div className="q-card q-fda">
+     <div className="q-fda-record">
+      <p>JAMOOZ manufacturing entity</p>
+      <h3>{rvcheirCompany.displayName} is the registered manufacturing entity of JAMOOZ.</h3>
+      <dl>
+       <div><dt>Establishment registration number</dt><dd className="q-reg"><span>{rvcheirCompany.registration}</span>
+        <button type="button" onClick={copyNumber} aria-live="polite" title="Copy registration number">
+         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+         {copyState}
+        </button></dd></div>
+       <div><dt>Device class</dt><dd>Class I</dd></div>
+       <div><dt>Product code</dt><dd>{rvcheirCompany.productCode}</dd></div>
+      </dl>
+      <p className="q-rule"><a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=ISA" target="_blank" rel="noopener noreferrer">21 CFR 890.5660</a> · 510(k) exempt for qualifying ISA devices, subject to exemption limits.</p>
+     </div>
+     <div className="q-fda-check">
+      <a className="q-action" href={rvcheirCompany.database} target="_blank" rel="noopener noreferrer">Search the FDA database <span aria-hidden="true">↗</span></a>
+      <p>Enter {rvcheirCompany.registration} in the “Registration or FEI Number” field to check the manufacturer and listed devices.</p>
+     </div>
+     <p className="q-fda-note">FDA establishment registration and device listing do not constitute FDA approval, clearance, authorization or endorsement.</p>
+    </div>
+   </section>
    <section id="certificate-wall">
     <h2>Market Access &amp; Product Certification Directory</h2>
-    <div className="q-tabs" role="group" aria-label="Filter by market">{markets.map(m=><button key={m} aria-pressed={filter===m} onClick={()=>setFilter(m)}>{m}</button>)}</div>
+     <p className="q-scope">Open a document to check its model and scope. Each report applies only to the products it identifies.</p>
+   <div className="q-tabs" role="group" aria-label="Filter by market">{markets.map(m=><button key={m} aria-pressed={filter===m} onClick={()=>setFilter(m)}>{m}</button>)}</div>
     <div className="q-four">{directory.filter(d=>files.includes(d.imagePath)&&(filter==='All'||filter===d.marketCategory)).map(d=>
      <article className="q-card q-doc" key={d.id}>
-      <div>{photo(d.imagePath,d.title)}</div><h3>{d.title}</h3><small>{d.standards}</small>
+      <div>{photo(d.imagePath,d.title)}</div><h3>{d.title.split(' · ')[0]}{d.title.includes(' · ') && <> · <span className="whitespace-nowrap">{d.title.split(' · ')[1]}</span></>}</h3><small>{d.standards}</small>
       <button className="q-action" onClick={()=>open(d.imagePath,d.title)}>View Single Page →</button>
      </article>)}{filter!==markets[0]&&!directory.some(d=>d.marketCategory===filter&&files.includes(d.imagePath))&&<p>No public preview for this market yet.</p>}</div>
    </section>
    <h2>Product Line Compliance Matrix</h2>
    <div className="q-table" tabIndex={0}><table>
-    <thead><tr>{['Product Category','Representative Models','Primary Standards','Battery & Material Safety','OEM Compliance Support'].map(t=><th key={t}>{t}</th>)}</tr></thead>
-    <tbody>{matrix.map(row=><tr key={row[0]}>{row.map(v=><td key={v}>{v}</td>)}</tr>)}</tbody>
+    <thead><tr>{['Product Category','Representative Models','U.S. device listing scope','Primary Standards','Battery & Material Safety','OEM Compliance Support'].map(t=><th key={t}>{t}</th>)}</tr></thead>
+    <tbody>{matrix.map(row=><tr key={row[0]}>{row.map((v,i)=><td key={i}>{i===1 ? v.split(', ').map(model=><span className="block whitespace-nowrap" key={model}>{model}</span>) : i===2 && v ? <><a href="#fda-registration">FDA Class I (ISA)</a><br/>{v}</> : v || 'No listing shown'}</td>)}</tr>)}</tbody>
    </table></div>
-   <small>Use this matrix to plan verification. Applicable standards and available records depend on the exact model, configuration and destination.</small>
+   <small>Representative models are examples of each product category. FDA listing scope must be verified separately for each model. Applicable standards and available records depend on the exact model, configuration and destination.</small>
    <h2>In-House Testing Lab &amp; Quality Control</h2>
    <div className="q-four q-tests">{tests.map(([name,title])=><div key={name} className="q-card">{photo('/certificates/'+name,title,false)}<h3>{title}</h3></div>)}</div>
    <section aria-labelledby="factory-tour">
