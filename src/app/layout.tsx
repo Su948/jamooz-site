@@ -1,3 +1,4 @@
+import { organization } from "@/lib/organization";
 import type { Metadata } from "next";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
@@ -31,56 +32,7 @@ export default function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@graph": [
-              {
-                "@type": "Organization",
-                "@id": `${companyFacts.website}/#organization`,
-                name: companyFacts.brandName,
-                alternateName: [companyFacts.displayName, "佳木子"],
-                legalName: companyFacts.legalName,
-                url: companyFacts.website,
-                logo: {
-                  "@type": "ImageObject",
-                  url: `${companyFacts.website}/favicon.ico`,
-                  width: 256,
-                  height: 256,
-                },
-                image: `${companyFacts.website}/opengraph-image.png`,
-                description:
-                  "JAMOOZ develops and supplies massage and personal wellness devices for international B2B brands, including OEM, ODM, private-label and packaging support.",
-                foundingDate: companyFacts.foundingDate,
-                foundingLocation: {
-                  "@type": "Place",
-                  name: companyFacts.location.label,
-                },
-                email: companyFacts.contact.email,
-                telephone: companyFacts.contact.whatsappDisplay,
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: companyFacts.location.streetAddress,
-                  addressLocality: companyFacts.location.city,
-                  addressRegion: companyFacts.location.region,
-                  addressCountry: companyFacts.location.countryCode,
-                },
-                contactPoint: {
-                  "@type": "ContactPoint",
-                  contactType: "sales",
-                  email: companyFacts.contact.email,
-                  telephone: companyFacts.contact.whatsappDisplay,
-                  availableLanguage: ["English", "Chinese"],
-                  areaServed: "Worldwide",
-                },
-                sameAs: [companyFacts.marketplaceProfile],
-                hasCertification: {
-                  "@type": "Certification",
-                  name: "SGS Supplier Assessment Report (Trade Assessment)",
-                },
-                knowsAbout: [
-                  "Massage devices",
-                  "Personal wellness electronics",
-                  "OEM and ODM product development",
-                  "Private-label manufacturing",
-                ],
-              },
+              organization,
               {
                 "@type": "WebSite",
                 "@id": `${companyFacts.website}/#website`,

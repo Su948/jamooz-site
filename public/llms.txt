@@ -1,0 +1,34 @@
+# JAMOOZ
+
+> JAMOOZ is an OEM/ODM manufacturer of massagers and personal care devices in Xiamen, China. Its team has more than 20 years of manufacturing experience.
+
+## Company and manufacturing
+
+- [JAMOOZ](https://www.jmz.global/): Manufacturing for international brands, importers and distributors.
+- [Company overview](https://www.jmz.global/about): Factory and team background.
+- [OEM and ODM services](https://www.jmz.global/oem-odm): Product development, sampling, private labeling and packaging.
+
+## Quality and compliance
+
+JAMOOZ operates an ISO 13485 certified quality management system and undergoes SGS factory audits. Product compliance support covers CE, FCC, RoHS and FDA requirements where applicable. Confirm documentation for the specific model and destination market with JAMOOZ.
+
+## B2B order terms
+
+- Standard orders: minimum 50 units.
+- Custom corrugated boxes: minimum 300 units.
+- Custom housing color, device logo or retail color box: minimum 500 units.
+- Typical lead times: 7 days for samples and 15 days for small-batch delivery.
+- [Request a quote](https://www.jmz.global/rfq): Confirm quantities, customization and delivery dates.
+
+## Core product lines
+
+- [Scalp massagers](https://www.jmz.global/products/scalp-massagers): [JMZ-901 rotating EMS scalp massager with LED light](https://www.jmz.global/products/jmz-901).
+- [Neck and shoulder massagers](https://www.jmz.global/products/neck-shoulder-massagers): [JMZ-706H heated neck massage pillow](https://www.jmz.global/products/jmz-706h), [JMZ-729S contoured massage pillow](https://www.jmz.global/products/jmz-729s), [JMZ-R006 kneading massager](https://www.jmz.global/products/jmz-r006), [JMZ-801 neck support pillow](https://www.jmz.global/products/jmz-801).
+- Eye and hand massagers: [JMZ-908 heated eye massager](https://www.jmz.global/products/jmz-908), [JMZ-802 hand and wrist massager](https://www.jmz.global/products/jmz-802).
+- Facial and gua sha beauty devices: [JMZ-912 inquiry](https://www.jmz.global/rfq?product=JMZ-912), [JMZ-916 inquiry](https://www.jmz.global/rfq?product=JMZ-916), [JMZ-903 suction, heat and EMS gua sha massager](https://www.jmz.global/products/jmz-903).
+- Massage chairs: [JMZ-702 heated vibration egg massage chair](https://www.jmz.global/products/jmz-702), [JMZ-Z189 inquiry](https://www.jmz.global/rfq?product=JMZ-Z189).
+
+## Further resources
+
+- [Product catalog](https://www.jmz.global/products)
+- [XML sitemap](https://www.jmz.global/sitemap.xml)

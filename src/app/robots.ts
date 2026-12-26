@@ -5,15 +5,16 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot"],
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "GPTBot",
+          "Google-Extended",
+          "PerplexityBot",
+        ],
         allow: "/",
         disallow: "/api/",
-      },
-      {
-        // GPTBot is for model training, not ChatGPT search. Keep that
-        // authorization separate from search crawling and opt out by default.
-        userAgent: "GPTBot",
-        disallow: "/",
       },
       {
         userAgent: "*",
