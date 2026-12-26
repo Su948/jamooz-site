@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Custom Scalp Massager | Branding & Packaging | JAMOOZ",
   description:
-    "Explore JAMOOZ OEM/ODM options for massage devices, including product configuration, branding, finishes, packaging, and quotation support.",
+    "Preview scalp massager colors, then choose a finish, massage head, custom logo method and packaging. Request a quote for your private label project.",
   alternates: coreAlternates("/custom"),
 };
 
