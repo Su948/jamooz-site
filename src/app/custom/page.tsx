@@ -104,6 +104,9 @@ export default function CustomPage() {
           </div>
 
           <FaqBlock items={customFaqs} variant="warm" title="Customisation FAQ" />
+          <Link href="/guides/private-label-massager-moq" className="mt-4 inline-block text-sm font-semibold leading-6 text-violet-800 underline underline-offset-4 hover:text-violet-950">
+            Calculate your private-label order MOQ <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         {/* Controls Side */}

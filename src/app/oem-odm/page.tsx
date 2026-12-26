@@ -291,6 +291,9 @@ export default function OemOdmPage() {
             ))}
             <div className="border-t border-white/[0.12] px-6 py-5 text-sm leading-6 text-white/62 sm:px-8">
               Feasibility and cost for customised first orders are confirmed with the quotation. Standard product orders start from 50 pieces; unit prices vary by model and order quantity.
+              <Link href="/guides/private-label-massager-moq" className="mt-3 block font-semibold text-white underline underline-offset-4 hover:text-violet-200">
+                Check what you can customize at 50, 300 or 500 units <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
