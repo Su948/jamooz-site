@@ -4,11 +4,12 @@ import { operationalClaims } from "@/lib/operational-claims";
 import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 type RFQPageProps = {
-  searchParams: Promise<{ product?: string | string[] }>;
+  searchParams: Promise<{ product?: string | string[]; quantity?: string | string[] }>;
 };
 
 export default async function RFQPage({ searchParams }: RFQPageProps) {
-  const productParam = (await searchParams).product;
+  const { product: productParam, quantity } = await searchParams;
+  const initialQuantity = typeof quantity === "string" && /^[1-9]\d*$/.test(quantity) && Number.isSafeInteger(Number(quantity)) ? quantity : "";
   const initialProduct = (Array.isArray(productParam) ? productParam[0] : productParam)?.trim().slice(0, 180) || "";
   const sourcePage = initialProduct ? `/rfq?product=${encodeURIComponent(initialProduct)}` : "/rfq";
   const whatsappUrl = contactLinks.whatsapp(buildWhatsAppInquiryMessage({ product: initialProduct, sourcePage }));
@@ -31,7 +32,7 @@ export default async function RFQPage({ searchParams }: RFQPageProps) {
           <p className="mono-label text-xs font-bold uppercase tracking-widest text-navy">Secure online inquiry</p>
           <h2 className="serif-display mt-6 text-4xl font-semibold text-foreground">Tell us about your project</h2>
           <p className="mb-10 mt-5 text-muted">Required fields are marked with an asterisk. Your details are sent directly to the JAMOOZ sales team.</p>
-          <InquiryForm id="rfq-page-form" sourcePage={sourcePage} initialProduct={initialProduct} includeTargetMarket />
+          <InquiryForm id="rfq-page-form" sourcePage={sourcePage} initialProduct={initialProduct} initialQuantity={initialQuantity} detailsOpen={Boolean(initialQuantity)} includeTargetMarket />
         </div>
       </div>
     </div>

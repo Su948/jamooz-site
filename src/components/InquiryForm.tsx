@@ -17,6 +17,7 @@ type InquiryFormProps = {
   sourcePage: string;
   theme?: "dark" | "light";
   initialProduct?: string;
+  initialQuantity?: string;
   submitLabel?: string;
   detailsOpen?: boolean;
   includeTargetMarket?: boolean;
@@ -32,6 +33,7 @@ export default function InquiryForm({
   sourcePage,
   theme = "light",
   initialProduct = "",
+  initialQuantity = "",
   submitLabel = "SEND INQUIRY →",
   detailsOpen = false,
   includeTargetMarket = false,
@@ -112,7 +114,7 @@ export default function InquiryForm({
         <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-5">
           <label className={`${labelClass} min-w-0`}>
             Estimated Quantity
-            <input name="quantity" type="text" autoComplete="off" maxLength={80} inputMode="numeric" data-clarity-mask="true" className={inputClass} />
+            <input name="quantity" defaultValue={initialQuantity} type="text" autoComplete="off" maxLength={80} inputMode="numeric" data-clarity-mask="true" className={inputClass} />
           </label>
           <label className={`${labelClass} min-w-0`}>
             OEM / ODM Requirement

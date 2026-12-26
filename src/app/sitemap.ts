@@ -33,6 +33,7 @@ const defaultProductLastModified = "2026-10-24";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const indexablePages: MetadataRoute.Sitemap = [
+    { url: `${companyFacts.website}/guides/private-label-massager-moq`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${companyFacts.website}/privacy`, lastModified: "2026-10-24", changeFrequency: "yearly", priority: 0.2 },
     {
       url: companyFacts.website,
