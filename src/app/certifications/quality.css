@@ -93,3 +93,58 @@
 .q-fda .q-fda-record .q-rule{margin-top:16px;line-height:1.55}
 .q-rule a,.q-table a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .quality .q-scope{margin:-8px 0 22px;color:#584f69}
+
+.quality .q-narrow,.q-mobile-matrix{display:none}
+@media (width < 768px){
+ .quality .q-wide,.quality .q-table{display:none}
+ .quality .q-narrow{display:inline}
+ .quality p.q-narrow{display:block}
+ .quality h2{font-size:21px;margin:30px 0 16px;scroll-margin-top:98px}
+ .quality .q-audits{gap:12px}
+ .quality .q-audits article{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px}
+ .quality .q-audits article>.q-paper{width:72px}
+ .quality .q-audits h3{font-size:16px;line-height:1.25}
+ .quality .q-audits p{font-size:13px;line-height:1.45;margin:5px 0;color:#584f69;overflow-wrap:anywhere}
+ .quality .q-audits .q-action,.quality .q-audits .q-link,.quality .q-doc .q-action{min-height:34px;padding:5px 0;width:fit-content;font-size:13px;font-weight:600;background:none;color:var(--ink);text-decoration:none;text-align:left}
+ .quality .q-audits .q-link{font-size:12px;color:#584f69}
+ .quality .q-scope{font-size:14px;margin:0 0 12px}
+ .q-tabs{flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:3px 1px;margin-bottom:12px;border:none}
+ .q-tabs::-webkit-scrollbar{display:none}
+ .q-tabs button{flex:none;border:var(--line);border-radius:999px;font-size:13px;padding:9px 13px;background:white}
+ .q-tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+ #certificate-wall .q-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #certificate-wall .q-four>p{grid-column:1/-1}
+ .quality .q-doc{padding:11px 11px 6px;box-shadow:0 2px 6px #2e106508}
+ .quality .q-doc>div{height:128px;display:grid;place-items:center;padding:10px;margin:-11px -11px 11px}
+ .quality .q-doc .q-paper{width:80px}
+ .quality .q-doc h3{font-size:14px;line-height:1.35}
+ .quality .q-doc small{font-size:12px;line-height:1.4;margin:5px 0 7px;overflow-wrap:anywhere}
+ .quality .q-doc .q-action{margin-top:auto;padding-top:8px;font-size:12px;border-top:var(--line);width:100%;justify-content:flex-start;min-height:38px}
+ .q-mobile-matrix{display:grid;gap:12px;margin-bottom:14px}
+ .q-mobile-matrix h3{background:#f5f3ff;padding:13px 14px;font-size:16px}
+ .q-mobile-matrix dl{padding:0 14px}
+ .q-mobile-matrix dl>div{display:grid;grid-template-columns:36% 1fr;gap:10px;padding:10px 0;font-size:13px;line-height:1.45}
+ .q-mobile-matrix dl>div+div{border-top:var(--line)}
+ .q-mobile-matrix dt{color:#584f69;font-weight:600}
+ .q-mobile-matrix dd{min-width:0;overflow-wrap:anywhere}
+ .q-mobile-matrix dd span{display:inline-block;white-space:nowrap;margin-right:8px;font-weight:600}
+ .q-mobile-matrix a{font-weight:bold;color:var(--ink)}
+ body:has(.quality)>footer{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+ body:has(.quality) [aria-label="Quick contact actions"]{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px}
+ body:has(.quality) [data-analytics-location="floating_contact"]{min-height:40px;height:40px}
+ body:has(.quality) [aria-label="Chat with JAMOOZ on WhatsApp"]{width:40px}
+ body:has(.quality) [aria-label="Chat with JAMOOZ on WhatsApp"] svg{width:20px;height:20px}
+ body:has(.quality) [data-analytics-location="floating_contact"][aria-label="Request a free quote"]{padding:8px 14px;font-size:12px;line-height:16px;gap:5px}
+}
+@media (width < 768px){
+ .quality .q-doc .q-action{border-radius:0}
+ body:has(.quality) [aria-label="Quick contact actions"]{
+  inset:auto 0 0;
+  padding:7px 14px calc(7px + env(safe-area-inset-bottom));
+  background:white;border-top:1px solid #e5e2ef;
+  box-shadow:0 -3px 12px #211b3208;pointer-events:auto;
+ }
+ body:has(.quality) [data-analytics-location="floating_contact"]{box-shadow:none}
+ html:has(.quality){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .quality .q-tabs{margin-right:-4.5vw;padding-right:4.5vw}
+}

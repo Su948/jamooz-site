@@ -7,6 +7,14 @@ import Image from 'next/image'
 import {useEffect,useRef,useState} from 'react'
 import {directory,markets,matrix,tests,tour} from './register'
 
+const shortTitles:Record<string,string>={
+ '802-ce':'CE EMC','802-fcc':'FCC DoC','801-rohs':'RoHS','803-pse':'PSE',
+ '807-ce':'CE EMC','801-fcc':'FCC DoC','803-emc':'EMC Report','001-reach':'REACH SVHC'
+}
+const mobileLabels=['Models','U.S. FDA Scope','Primary Standards','Battery & Safety','OEM Support']
+function listingScope(value:string){
+ return value ? <><a href="#fda-registration">FDA Class I (ISA)</a><br/>{value}</> : 'No listing shown'
+}
 const metrics=[
  ['ISO 13485:2016','Medical Device Quality System','M2 12h20M12 2a10 10 0 1 0 .01 0M12 2c-6 5-6 15 0 20 6-5 6-15 0-20'],
  ['SGS Verified','On-Site Audited Manufacturer','M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6'],
@@ -42,13 +50,13 @@ export default function Credentials({files}:{files:string[]}){
    if(modal.current) modal.current.scrollTop=0
    modal.current?.showModal()
  }
- function photo(src:string,title:string,isDoc=true){
+ function photo(src:string,title:string,isDoc=true,early=false){
    if(!files.includes(src)) return <div className="q-missing">{isDoc?<strong>Preview unavailable</strong>:
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
      <path d={src.endsWith('battery.webp')?'M2 6h18v12H2ZM22 10v4M12 8l-4 5h5l-3 4':src.endsWith('ipx7.webp')?'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM9 15l2 2 4-5':'M4 9a8 8 0 0 1 15-1l2 2m0-6v6h-6M20 15a8 8 0 0 1-15 1l-2-2m0 6v-6h6'}/>
     </svg>}</div>
    return <button className={isDoc?'q-paper':'q-photo'} aria-label={'Enlarge '+title} onClick={()=>open(src,title,isDoc)}>
-    {isDoc?<WatermarkedCertificate src={src} title={title}/>:<Image src={src} alt={title} fill loading="lazy" sizes="(max-width:640px) 91vw, (max-width:1100px) 45vw, (max-width:1600px) 30vw, 480px"/>}
+    {isDoc?<WatermarkedCertificate src={src} title={title}/>:<Image src={src} alt={title} fill loading={early?'eager':'lazy'} unoptimized={early} fetchPriority={early?'low':'auto'} sizes={early?undefined:'(max-width:640px) 91vw, (max-width:1100px) 45vw, (max-width:1600px) 30vw, 480px'}/>}
    </button>
  }
  return <div className="quality">
@@ -61,13 +69,15 @@ export default function Credentials({files}:{files:string[]}){
    <div className="q-four q-stats">{metrics.map(([title,detail,path])=><div className="q-card" key={title}>
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d={path}/></svg>
     <div><h3>{title}</h3><small>{detail}</small></div></div>)}</div>
-   <h2>Corporate Quality Systems &amp; Factory Audits</h2>
+   <h2 id="corporate-audits">Corporate Quality Systems &amp; Factory Audits</h2>
    <div className="q-audits">{audits.map(([name,title,copy,label])=>{
     const src='/certificates/'+name
     return <article key={name} className="q-card">{photo(src,title)}
-     <div><h3>{title}</h3><p>{copy}</p>
-     {files.includes(src)&&<button className="q-action" onClick={()=>open(src,title)}>{label}</button>}
-     {name==='sgs.webp'&&files.includes('/certificates/sgs-trade.webp')&&<button className="q-link" onClick={()=>open('/certificates/sgs-trade.webp','SGS Trade Assessment · JAMOOZ · 493389441_T')}>JAMOOZ trade assessment · 493389441_T →</button>}</div>
+     <div><h3><span className="q-wide">{title}</span><span className="q-narrow">{name==='sgs.webp'?'SGS Factory Assessment':'ISO 13485:2016'}</span></h3>
+     <p className="q-wide">{copy}</p>
+     <p className="q-narrow">{name==='sgs.webp'?'Rvcheir · Production & trade audit · 495040263_P+T':'Rvcheir · Quality management system · 381260112R0S'}</p>
+     {files.includes(src)&&<button className="q-action" onClick={()=>open(src,title)}><span className="q-wide">{label}</span><span className="q-narrow">{name==='sgs.webp'?'View audit':'View certificate'} →</span></button>}
+     {name==='sgs.webp'&&files.includes('/certificates/sgs-trade.webp')&&<button className="q-link" onClick={()=>open('/certificates/sgs-trade.webp','SGS Trade Assessment · JAMOOZ · 493389441_T')}><span className="q-wide">JAMOOZ trade assessment · 493389441_T →</span><span className="q-narrow">JAMOOZ trade report →</span></button>}</div>
     </article>
    })}</div>
    <section id="fda-registration" aria-labelledby="fda-title">
@@ -97,24 +107,33 @@ export default function Credentials({files}:{files:string[]}){
    <section id="certificate-wall">
     <h2>Market Access &amp; Product Certification Directory</h2>
      <p className="q-scope">Open a document to check its model and scope. Each report applies only to the products it identifies.</p>
-   <div className="q-tabs" role="group" aria-label="Filter by market">{markets.map(m=><button key={m} aria-pressed={filter===m} onClick={()=>setFilter(m)}>{m}</button>)}</div>
+   <div className="q-tabs" role="group" aria-label="Filter by market">{markets.map(m=><button key={m} aria-pressed={filter===m} onClick={e=>{setFilter(m);const bar=e.currentTarget.parentElement;if(bar && bar.scrollWidth>bar.clientWidth)bar.scrollLeft+=e.currentTarget.getBoundingClientRect().left-bar.getBoundingClientRect().left-12}}>{m}</button>)}</div>
     <div className="q-four">{directory.filter(d=>files.includes(d.imagePath)&&(filter==='All'||filter===d.marketCategory)).map(d=>
-     <article className="q-card q-doc" key={d.id}>
-      <div>{photo(d.imagePath,d.title)}</div><h3>{d.title.split(' · ')[0]}{d.title.includes(' · ') && <> · <span className="whitespace-nowrap">{d.title.split(' · ')[1]}</span></>}</h3><small>{d.standards}</small>
-      <button className="q-action" onClick={()=>open(d.imagePath,d.title)}>View Single Page →</button>
+     <article className="q-card q-doc flex flex-col h-full" key={d.id}>
+      <div>{photo(d.imagePath,d.title)}</div><h3><span className="q-wide">{d.title.split(' · ')[0]}</span><span className="q-narrow">{shortTitles[d.id] ?? d.title.split(' · ')[0]}</span>{d.title.includes(' · ') && <> · <span className="whitespace-nowrap">{d.title.split(' · ')[1]}</span></>}</h3><small>{d.standards}</small>
+      <button className="q-action" onClick={()=>open(d.imagePath,d.title)}><span className="q-wide">View Single Page →</span><span className="q-narrow">View document →</span></button>
      </article>)}{filter!==markets[0]&&!directory.some(d=>d.marketCategory===filter&&files.includes(d.imagePath))&&<p>No public preview for this market yet.</p>}</div>
    </section>
-   <h2>Product Line Compliance Matrix</h2>
+   <h2 id="product-matrix">Product Line Compliance Matrix</h2>
    <div className="q-table" tabIndex={0}><table>
     <thead><tr>{['Product Category','Representative Models','U.S. device listing scope','Primary Standards','Battery & Material Safety','OEM Compliance Support'].map(t=><th key={t}>{t}</th>)}</tr></thead>
-    <tbody>{matrix.map(row=><tr key={row[0]}>{row.map((v,i)=><td key={i}>{i===1 ? v.split(', ').map(model=><span className="block whitespace-nowrap" key={model}>{model}</span>) : i===2 && v ? <><a href="#fda-registration">FDA Class I (ISA)</a><br/>{v}</> : v || 'No listing shown'}</td>)}</tr>)}</tbody>
+    <tbody>{matrix.map(row=><tr key={row[0]}>{row.map((v,i)=><td key={i}>{i===1 ? v.split(', ').map(model=><span className="block whitespace-nowrap" key={model}>{model}</span>) : i===2 ? listingScope(v) : v}</td>)}</tr>)}</tbody>
    </table></div>
+   <div className="q-mobile-matrix">
+    {matrix.map(([category,...values])=><article key={category} className="q-card">
+     <h3>{category}</h3>
+     <dl>{values.map((v,i)=><div key={mobileLabels[i]}>
+      <dt>{mobileLabels[i]}</dt>
+      <dd>{i===0 ? v.split(', ').map(model=><span key={model}>{model}</span>) : i===1 ? listingScope(v) : v}</dd>
+     </div>)}</dl>
+    </article>)}
+   </div>
    <small>Representative models are examples of each product category. FDA listing scope must be verified separately for each model. Applicable standards and available records depend on the exact model, configuration and destination.</small>
    <h2>In-House Testing Lab &amp; Quality Control</h2>
    <div className="q-four q-tests">{tests.map(([name,title])=><div key={name} className="q-card">{photo('/certificates/'+name,title,false)}<h3>{title}</h3></div>)}</div>
    <section aria-labelledby="factory-tour">
     <h2 id="factory-tour">Inside Our Factory &amp; Showroom</h2>
-    <div className="q-four q-tour">{tour.map(([name,title])=><figure key={name}>{photo('/certificates/'+name+'.webp',title,false)}<figcaption>{title}</figcaption></figure>)}</div>
+    <div className="q-four q-tour">{tour.map(([name,title])=><figure key={name}>{photo('/certificates/'+name+'.webp',title,false,true)}<figcaption>{title}</figcaption></figure>)}</div>
    </section>
   </div>
   <dialog className="q-view" aria-label={preview?.title} ref={modal} onClick={e=>{if(e.target===e.currentTarget)modal.current?.close()}}>
