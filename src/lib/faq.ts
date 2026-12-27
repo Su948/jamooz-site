@@ -204,12 +204,12 @@ export const guideFaqs: Record<string, readonly FaqEntry[]> = {
   "choose-scalp-massager-supplier": [
     {
       question: "What is the MOQ for a scalp massager?",
-      answer: "50 pcs for JMZ-901.",
+      answer: "The standard JMZ-901 minimum order is 50 pcs. Customization minimums vary by option.",
     },
     {
-      question: "What is the minimum order for each customisation?",
+      question: "What is the minimum order for each customization?",
       answer:
-        "Standard minimums are 500 pcs for a logo, 500 pcs per colour, 500 pcs for a colour box and 300 pcs for a corrugated box.",
+        "Standard minimums are 500 pcs for a logo, 500 pcs per color, 500 pcs for a color box and 300 pcs for a corrugated box.",
     },
     {
       question: "How much does a sample cost?",
@@ -217,9 +217,9 @@ export const guideFaqs: Record<string, readonly FaqEntry[]> = {
         "The JMZ-901 sample price is US$30.00; shipping is quoted separately and all figures are confirmed in the quotation.",
     },
     {
-      question: "What is your lead time and payment term?",
+      question: "What are your lead times and payment terms?",
       answer:
-        "The standard schedule is 7 days for samples after design approval, 15 days for 50 pcs, 20 days for 500 pcs and 35 days for 3,000 pcs. Special configurations, tooling, peak periods and other exceptions are discussed separately. Payment terms are confirmed with the order terms.",
+        "The standard schedule is 7 days for samples after design approval, 15 days for 50 pcs, 20 days for 500 pcs and 35 days for 3,000 pcs. Special configurations, tooling, peak periods and other exceptions are discussed separately. We confirm payment terms for each order. The standard arrangement is a deposit with the balance due before shipment.",
     },
     {
       question: "What documents can you provide?",
@@ -227,14 +227,14 @@ export const guideFaqs: Record<string, readonly FaqEntry[]> = {
         "Product specification sheets and manuals, plus documentation according to the model and destination market. Please contact us to confirm the applicable files before ordering.",
     },
     {
-      question: "Do you accept ODM (product-level) customisation?",
+      question: "Do you accept ODM (product-level) customization?",
       answer:
-        "Structural and functional customisation is evaluated per project — please send your requirement and we will confirm feasibility, tooling and minimum quantity.",
+        "Yes. We review the proposed design and tooling requirements before quoting the project and confirming the minimum quantity.",
     },
     {
       question: "Can I get the packaging specification before ordering?",
       answer:
-        "Outer-carton volume and weight are measured per order (Carton Spec) and used for sea/air freight quotations, so the exact box specification is confirmed with the order.",
+        "Request the specifications for your chosen box type with your quote. We confirm the color box dimensions, units per carton, gross and net weights, and shipping marks for each order.",
     },
   ],
 };

@@ -1,0 +1,9 @@
+﻿Model,Sample ID,Hardware revision,Manual version,Market,Review date,Reviewer,Check,Suggested method,Expected result,Agreed specification / limit,Settings and conditions,Observation,Evidence link,Status (Pass / Fail / Pending / N/A),Open issue or N/A reason,Owner,Retest date,Sign-off
+,,,,,,,Model and revision,"Match the model code, hardware revision and manual version to the supplier’s specification.",All identifiers match the agreed version.,,,,,Pending,,,,
+,,,,,,,Controls and levels,"Follow the manual and record what changes at each setting. Check speed, intensity and modes separately where available.",Each control produces the response listed in the manual.,,,,,Pending,,,,
+,,,,,,,Contact surfaces,"Inspect the housing, brush pads and any electrodes under good light. Photograph gaps, burrs or loose parts.",Contact surfaces are intact and parts fit as specified.,,,,,Pending,,,,
+,,,,,,,Charging and indicators,"For rechargeable models, use the charging method in the manual. Record the connector and indicator sequence.",The connector and charging indicators match the specification.,,,,,Pending,,,,
+,,,,,,,Box contents,Compare the sample contents with the proposed production packing list. Flag any sample-only extras.,The supplier confirms the items and quantities included in each production box.,,,,,Pending,,,,
+,,,,,,,Color and finish,Compare the finish with the agreed reference under the same lighting. Record the reference ID.,The finish matches the reference within the agreed tolerance.,,,,,Pending,,,,
+,,,,,,,Factory inspection,"Request the inspection method, limits and a record for this model.",Record identifies the agreed revision and covers the requested checks.,,,,,Pending,,,,
+,,,,,,,Production reference,Confirm which sample and documents will govern production.,Both parties confirm the same reference and resolve all open issues.,,,,,Pending,,,,

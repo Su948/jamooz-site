@@ -4,14 +4,15 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqBlock from "@/components/FaqBlock";
 import InquiryForm from "@/components/InquiryForm";
-import { contactLinks } from "@/lib/company";
+import JsonLd from "@/components/JsonLd";
+import { companyFacts, contactLinks } from "@/lib/company";
 import { guideFaqs } from "@/lib/faq";
 import { buildWhatsAppInquiryMessage } from "@/lib/whatsapp";
 
 const pagePath = "/guides/choose-scalp-massager-supplier";
 const pageTitle = "How to Choose a Scalp Massager Supplier | OEM Checklist for B2B Buyers | JAMOOZ";
 const pageSummary =
-  "Choose a scalp massager supplier by confirming five things in writing: the MOQ and volume price tiers, the customisation scope and its minimum order per item, the sample process, the packaging specification, and the documentation provided for your destination market. Each answer should be traceable to a specification sheet or a quotation.";
+  "Choose a scalp massager supplier by confirming five things in writing: the MOQ and volume price tiers, the customization scope and its minimum order per item, the sample process, the packaging specification, and the documentation provided for your destination market. Each answer should be traceable to a specification sheet or a quotation.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -21,25 +22,25 @@ export const metadata: Metadata = {
 };
 
 const shell = "mx-auto w-full max-w-[1240px] px-5 sm:px-8";
-const sectionLabel = "text-[11px] font-black uppercase tracking-[0.22em] text-[#315b8d]";
+const sectionLabel = "text-[11px] font-black uppercase tracking-[0.22em] text-[#5f29a8]";
 const sectionTitle =
-  "mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#17243a] sm:text-4xl lg:text-[44px]";
-const subTitle = "mt-12 text-2xl font-semibold tracking-[-0.03em] text-[#17243a]";
-const sectionLead = "mt-5 max-w-3xl leading-7 text-[#607086]";
-const tableCard = "mt-8 overflow-x-auto rounded-3xl border border-[#d4dde8] bg-white";
-const tableCls = "w-full min-w-[560px] border-collapse text-left text-sm sm:min-w-full";
+  "mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#2d174d] sm:text-4xl lg:text-[44px]";
+const subTitle = "mt-12 text-2xl font-semibold tracking-[-0.03em] text-[#2d174d]";
+const sectionLead = "mt-5 max-w-3xl leading-7 text-[#635673]";
+const tableCard = "mt-8 max-w-full overflow-x-auto overscroll-x-contain rounded-3xl focus-visible:outline-[#5f29a8] border border-[#e3d9f1] bg-white";
+const tableCls = "w-full border-collapse text-left text-sm";
 const thCls =
-  "border-b border-[#d4dde8] bg-[#f4f8fc] px-4 py-4 text-xs font-black uppercase tracking-[0.08em] text-[#1f3048] sm:px-5";
-const tdCls = "border-t border-[#e3e9f0] px-4 py-4 align-top leading-7 text-[#546379] sm:px-5";
-const tdKey = "border-t border-[#e3e9f0] px-4 py-4 align-top font-bold leading-7 text-[#1f3048] sm:px-5";
+  "border-b border-[#e3d9f1] bg-[#f7f3ff] px-4 py-4 text-xs font-black uppercase tracking-[0.08em] text-[#2d2047] sm:px-5";
+const tdCls = "border-t border-[#eae2f3] px-4 py-4 align-top leading-7 text-[#554a65] sm:px-5";
+const tdKey = "border-t border-[#eae2f3] px-4 py-4 align-top font-bold leading-7 text-[#2d2047] sm:px-5";
 const noteCls =
-  "mt-5 max-w-3xl rounded-2xl border border-[#dfe5ee] bg-[#f4f8fc] p-5 text-sm leading-7 text-[#546379]";
+  "mt-5 max-w-3xl rounded-2xl border border-[#e8def5] bg-[#f7f3ff] p-5 text-sm leading-7 text-[#554a65]";
 const primaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#244f82] px-6 py-3.5 text-sm font-black tracking-[0.08em] text-white shadow-lg shadow-[#244f82]/20 transition hover:-translate-y-0.5 hover:bg-[#193d69]";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#5f29a8] px-6 py-3.5 text-sm font-black tracking-[0.08em] text-white shadow-lg shadow-[#5f29a8]/20 transition hover:-translate-y-0.5 hover:bg-[#481b85]";
 const secondaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#244f82] bg-white px-6 py-3.5 text-sm font-black tracking-[0.08em] text-[#244f82] transition hover:-translate-y-0.5 hover:bg-[#f4f8fc]";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#5f29a8] bg-white px-6 py-3.5 text-sm font-black tracking-[0.08em] text-[#5f29a8] transition hover:-translate-y-0.5 hover:bg-[#f7f3ff]";
 const relatedLink =
-  "text-sm font-bold text-[#244f82] underline decoration-[#9fb6d0] underline-offset-4 transition hover:text-[#193d69]";
+  "text-sm font-bold text-[#5f29a8] underline decoration-[#c8aae9] underline-offset-4 transition hover:text-[#481b85]";
 
 function ArrowIcon() {
   return (
@@ -48,6 +49,39 @@ function ArrowIcon() {
     </svg>
   );
 }
+
+const sampleChecks = [
+  [
+    "Model and revision",
+    "Match the model code, hardware revision and manual version to the supplier’s specification.",
+    "All identifiers match the agreed version."
+  ],
+  [
+    "Controls and levels",
+    "Follow the manual and record what changes at each setting. Check speed, intensity and modes separately where available.",
+    "Each control produces the response listed in the manual."
+  ],
+  [
+    "Contact surfaces",
+    "Inspect the housing, brush pads and any electrodes under good light. Photograph gaps, burrs or loose parts.",
+    "Contact surfaces are intact and parts fit as specified."
+  ],
+  [
+    "Charging and indicators",
+    "For rechargeable models, use the charging method in the manual. Record the connector and indicator sequence.",
+    "The connector and charging indicators match the specification."
+  ],
+  [
+    "Box contents",
+    "Compare the sample contents with the proposed production packing list. Flag any sample-only extras.",
+    "The supplier confirms the items and quantities included in each production box."
+  ],
+  [
+    "Color and finish",
+    "Compare the finish with the agreed reference under the same lighting. Record the reference ID.",
+    "The finish matches the reference within the agreed tolerance."
+  ]
+];
 
 const breadcrumbs = [
   { name: "Home", href: "/" },
@@ -63,18 +97,49 @@ const whatsappUrl = contactLinks.whatsapp(
 
 const faqs = guideFaqs["choose-scalp-massager-supplier"] ?? [];
 
+const guideUrl = companyFacts.website + pagePath;
+const publisher = {
+  "@type": "Organization",
+  "@id": companyFacts.website + "/#organization",
+  name: companyFacts.brandName,
+};
+
 export default function ChooseSupplierGuidePage() {
   return (
-    <main className="bg-[#fbfcfe] text-[#334055]">
-      <section className="border-b border-[#dfe5ee] bg-[linear-gradient(135deg,#fbfdff_0%,#eef3f8_55%,#e6edf5_100%)] py-10 sm:py-14 lg:py-20">
+    <article className="max-md:[body:has(&)_footer]:pb-12 min-w-0 bg-[#fbfaff] text-[#40364e] [--accent:#5f29a8] [--accent-hover:#481b85] [--navy:#2d174d]">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": guideUrl + "#article",
+        mainEntityOfPage: guideUrl,
+        headline: "How to Choose a Scalp Massager Supplier",
+        description: pageSummary,
+        author: publisher,
+        publisher,
+        inLanguage: "en-US",
+      }} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": guideUrl + "#faq",
+        inLanguage: "en-US",
+        mainEntity: faqs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      }} />
+      <section className="border-b border-[#e8def5] bg-[linear-gradient(135deg,#fffeff_0%,#f1ebff_55%,#e5d6ff_100%)] py-10 sm:py-14 lg:py-20">
         <div className={shell}>
-          <Breadcrumbs items={breadcrumbs} />
+          <div className="[&_nav_a]:text-[#5f29a8] [&_nav_a:hover]:underline [&_nav_span]:text-[#514464]">
+            <Breadcrumbs items={breadcrumbs} />
+          </div>
           <div className="mt-8 max-w-4xl">
             <p className={sectionLabel}>Sourcing guide</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-[#17243a] sm:text-5xl lg:text-[56px]">
+            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-[#2d174d] sm:text-5xl lg:text-[56px]">
               How to Choose a Scalp Massager Supplier
             </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-[#4b5a70]">{pageSummary}</p>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-[#514464]">{pageSummary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#inquiry" className={primaryButton}>
                 REQUEST A QUOTE
@@ -88,7 +153,7 @@ export default function ChooseSupplierGuidePage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 px-2 py-3.5 text-sm font-black tracking-[0.08em] text-[#244f82] underline decoration-[#9fb6d0] underline-offset-4 transition hover:text-[#193d69]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 px-2 py-3.5 text-sm font-black tracking-[0.08em] text-[#5f29a8] underline decoration-[#c8aae9] underline-offset-4 transition hover:text-[#481b85]"
               >
                 WHATSAPP US
               </a>
@@ -104,14 +169,15 @@ export default function ChooseSupplierGuidePage() {
             Eight items, all answerable in writing. The right-hand column shows JAMOOZ&apos;s current published
             position for its scalp massager.
           </p>
-          <div className={tableCard}>
-            <table className={tableCls}>
+          <p className="mt-4 text-sm text-[#5f29a8] md:hidden">Swipe left on each table to see all columns.</p>
+          <div role="region" aria-label="Quote checklist" tabIndex={0} className={tableCard}>
+            <table className={tableCls + " min-w-[720px]"}>
               <thead>
                 <tr>
-                  <th className={thCls}>#</th>
-                  <th className={thCls}>What to confirm</th>
-                  <th className={thCls}>Why it matters</th>
-                  <th className={thCls}>JAMOOZ today (verifiable)</th>
+                  <th scope="col" className={thCls}>#</th>
+                  <th scope="col" className={thCls}>What to confirm</th>
+                  <th scope="col" className={thCls}>Why it matters</th>
+                  <th scope="col" className={thCls}>JAMOOZ terms</th>
                 </tr>
               </thead>
               <tbody>
@@ -137,9 +203,9 @@ export default function ChooseSupplierGuidePage() {
                 </tr>
                 <tr>
                   <td className={tdKey}>4</td>
-                  <td className={tdKey}>Customisation scope and the minimum for each item</td>
+                  <td className={tdKey}>Customization scope and the minimum for each item</td>
                   <td className={tdCls}>Sets the packaging and branding budget</td>
-                  <td className={tdCls}>Logo 500 pcs, colour 500 pcs per colour, colour box 500 pcs and corrugated box 300 pcs</td>
+                  <td className={tdCls}>Logo 500 pcs, color 500 pcs per color, color box 500 pcs and corrugated box 300 pcs</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>5</td>
@@ -151,7 +217,7 @@ export default function ChooseSupplierGuidePage() {
                   <td className={tdKey}>6</td>
                   <td className={tdKey}>Packaging specification</td>
                   <td className={tdCls}>Sets freight and storage cost</td>
-                  <td className={tdCls}><strong>To be confirmed</strong> — colour box size, units per carton, gross and net weight, carton marks</td>
+                  <td className={tdCls}>Confirmed per order by box type (color box size, units/carton, G.W./N.W., and shipping marks)</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>7</td>
@@ -162,7 +228,7 @@ export default function ChooseSupplierGuidePage() {
                 <tr>
                   <td className={tdKey}>8</td>
                   <td className={tdKey}>Certificates and documentation</td>
-                  <td className={tdCls}>Determines whether you can clear customs and list</td>
+                  <td className={tdCls}>Helps buyers check customs and retail listing requirements</td>
                   <td className={tdCls}>See the documentation section below</td>
                 </tr>
               </tbody>
@@ -175,17 +241,17 @@ export default function ChooseSupplierGuidePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#dfe5ee] bg-white py-16 sm:py-20">
+      <section className="border-t border-[#e8def5] bg-white py-16 sm:py-20">
         <div className={shell}>
-          <h2 className={sectionTitle}>OEM Customisation Checklist</h2>
-          <div className={tableCard}>
-            <table className={tableCls}>
+          <h2 className={sectionTitle}>OEM Customization Checklist</h2>
+          <div role="region" aria-label="OEM customization options" tabIndex={0} className={tableCard}>
+            <table className={tableCls + " min-w-[760px]"}>
               <thead>
                 <tr>
-                  <th className={thCls}>Level</th>
-                  <th className={thCls}>What can be customised</th>
-                  <th className={thCls}>Standard minimum</th>
-                  <th className={thCls}>What the supplier has to confirm</th>
+                  <th scope="col" className={thCls}>Level</th>
+                  <th scope="col" className={thCls}>What can be customized</th>
+                  <th scope="col" className={thCls}>Standard minimum</th>
+                  <th scope="col" className={thCls}>What the supplier has to confirm</th>
                 </tr>
               </thead>
               <tbody>
@@ -197,13 +263,13 @@ export default function ChooseSupplierGuidePage() {
                 </tr>
                 <tr>
                   <td className={tdKey}>Packaging and marking (standard OEM)</td>
-                  <td className={tdCls}>Custom colour (body or housing)</td>
-                  <td className={tdCls}>500 pcs per colour</td>
-                  <td className={tdCls}>How the colour reference is confirmed; whether a minimum mix applies</td>
+                  <td className={tdCls}>Custom color (body or housing)</td>
+                  <td className={tdCls}>500 pcs per color</td>
+                  <td className={tdCls}>How the color reference is confirmed; whether a minimum mix applies</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>Packaging and marking (standard OEM)</td>
-                  <td className={tdCls}>Colour box</td>
+                  <td className={tdCls}>Color box</td>
                   <td className={tdCls}>500 pcs</td>
                   <td className={tdCls}>Box type, material, print process, dimensions</td>
                 </tr>
@@ -214,9 +280,9 @@ export default function ChooseSupplierGuidePage() {
                   <td className={tdCls}>Carton size and marks, which tie back to the packaging specification above</td>
                 </tr>
                 <tr>
-                  <td className={tdKey}>Product-level customisation (ODM)</td>
-                  <td className={tdCls}>Structure, levels, tank, colour combinations</td>
-                  <td className={tdCls}>To be confirmed</td>
+                  <td className={tdKey}>Product-level customization (ODM)</td>
+                  <td className={tdCls}>Structure, levels, tank, color combinations</td>
+                  <td className={tdCls}>Quoted per project after structural &amp; tooling review</td>
                   <td className={tdCls}>Whether it is accepted, the development cycle, tooling and sampling cost, minimum quantity — assessed project by project</td>
                 </tr>
               </tbody>
@@ -224,9 +290,9 @@ export default function ChooseSupplierGuidePage() {
           </div>
           <p className={noteCls}>
             <strong>Three things worth asking at the same time</strong>, to avoid rework later:
-            <br />1. The approval order — is the colour box approved before the body colour, or the other way round?
+            <br />1. The approval order — is the color box approved before the body color, or the other way around?
             <br />2. How many rounds of artwork revision are included, and how extra rounds are charged.
-            <br />3. The tolerance agreed for colour and finish between production batches.
+            <br />3. The tolerance agreed for color and finish between production batches.
             <br />
             These are sourcing suggestions, not internal factory data; the rules themselves are set by the quotation
             and the contract.
@@ -234,83 +300,46 @@ export default function ChooseSupplierGuidePage() {
         </div>
       </section>
 
-      <section id="sample-testing" className="scroll-mt-24 py-16 sm:py-20">
+      <section className="py-16 sm:py-20">
         <div className={shell}>
-          <h2 className={sectionTitle}>What to Test in a Scalp Massager Sample?</h2>
+          <h2 id="sample-testing" className={sectionTitle + " scroll-mt-28"}>What should a brand check before approving an electric scalp massager sample?</h2>
           <p className={sectionLead}>
-            Checking a sample is the cheapest place to catch a mismatch. The list below is limited to what a buyer can
-            verify on the bench.
+            Match the sample to the exact model and revision you plan to order. Check the controls, contact surfaces,
+            charging, box contents and finish against the written specification. Before production, agree with the
+            supplier on a reference sample and resolve any differences in writing.
           </p>
-
-          <h3 className={subTitle}>What you can check yourself once the sample arrives</h3>
-          <div className={tableCard}>
-            <table className={tableCls}>
-              <thead>
-                <tr>
-                  <th className={thCls}>#</th>
-                  <th className={thCls}>Check</th>
-                  <th className={thCls}>How to check it</th>
-                  <th className={thCls}>Pass condition</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className={tdKey}>1</td>
-                  <td className={tdKey}>Model and specification match</td>
-                  <td className={tdCls}>Work through the supplier specification sheet item by item (functions, levels, battery marking, charging connector)</td>
-                  <td className={tdCls}>Matches the specification sheet</td>
-                </tr>
-                <tr>
-                  <td className={tdKey}>2</td>
-                  <td className={tdKey}>Buttons and levels</td>
-                  <td className={tdCls}>Operate every button and confirm each level switches without sticking</td>
-                  <td className={tdCls}>Matches the manual</td>
-                </tr>
-                <tr>
-                  <td className={tdKey}>3</td>
-                  <td className={tdKey}>Appearance and finish</td>
-                  <td className={tdCls}>Inspect the housing, contact head, brush pads or electrodes for completeness, distortion or burrs</td>
-                  <td className={tdCls}>No visible defect</td>
-                </tr>
-                <tr>
-                  <td className={tdKey}>4</td>
-                  <td className={tdKey}>Charging and status indication</td>
-                  <td className={tdCls}>Connect USB-C as described and confirm it charges and the indicator behaves</td>
-                  <td className={tdCls}>Matches the manual</td>
-                </tr>
-                <tr>
-                  <td className={tdKey}>5</td>
-                  <td className={tdKey}>Packaging and accessory completeness</td>
-                  <td className={tdCls}>Count the contents against the accessory list and check the box type and marking</td>
-                  <td className={tdCls}>The accessory list is still to be confirmed — until it is provided, check against the list the supplier supplies</td>
-                </tr>
-                <tr>
-                  <td className={tdKey}>6</td>
-                  <td className={tdKey}>Match with the photography</td>
-                  <td className={tdCls}>Compare appearance and colour with the product page or brochure images</td>
-                  <td className={tdCls}>Matches the supplied images</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3 className={subTitle}>Factory-side inspection</h3>
-          <p className={noteCls}>
-            <strong>To be confirmed.</strong> This section lists no internal inspection items, equipment, test durations
-            or pass rates, because none of that has a traceable source today — writing it in would be inventing it. What
-            can be stated is that JAMOOZ provides accompanying documents according to the order and model (see the
-            documentation section). If a formal inspection process and its metrics are provided later, this module will
-            be filled in from that source.
+          <a href="/downloads/scalp-massager-sample-checklist.csv" download className={`${secondaryButton} mt-6 text-center`}>
+            Download sample checklist (CSV)
+          </a>
+          <h3 className={subTitle}>Six checks when the sample arrives</h3>
+          <ol className="mt-6 grid gap-4 md:grid-cols-2">
+            {sampleChecks.map(([title, method, expected], index) => (
+              <li key={title} className="rounded-2xl border border-[#e3d9f1] bg-white p-5 sm:p-6">
+                <h4 className="flex items-center gap-3 text-lg font-semibold text-[#2d174d]">
+                  <span className={sectionLabel}>0{index + 1}</span>{title}
+                </h4>
+                <p className="mt-3 text-sm leading-6 text-[#554a65]">{method}</p>
+                <p className="mt-3 border-t border-[#eae2f3] pt-3 text-sm leading-6 text-[#5f29a8]">
+                  <strong>Pass if </strong>{expected.charAt(0).toLowerCase() + expected.slice(1)}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <h3 className={subTitle}>What should you request from the factory?</h3>
+          <p className={sectionLead}>
+            Ask for the inspection method, acceptance limits and a dated record for the same model and revision.
+            For a battery runtime claim, request the mode, speed, test duration and measured result. If the report
+            covers a different version, keep that check pending until the supplier confirms what applies.
           </p>
-
-          <h3 className={subTitle}>Three common pitfalls when checking a sample</h3>
+          <h3 className={subTitle}>When is the sample ready for sign-off?</h3>
+          <p className={sectionLead}>
+            Record each result as pass, fail, pending or not applicable. Explain any exclusions. For a failed check,
+            attach a photo or video, assign a person to follow up and agree on a retest date.
+            Once all applicable checks pass, both parties should keep the sample ID, dated specification and final packing list.
+          </p>
           <p className={noteCls}>
-            1. <strong>Judging the sample without reading the specification sheet.</strong> A sample may feel right while
-            its levels differ from the sheet, and mass production follows the sheet.
-            <br />2. <strong>Not confirming the accessory list.</strong> What is in the sample box is not automatically the
-            production configuration.
-            <br />3. <strong>Not agreeing batch-to-batch consistency.</strong> Colour and finish differences between the
-            first and later batches should be agreed in the contract beforehand.
+            <strong>Example.</strong> The sample includes a spare brush head, but the packing list shows only one head.
+            Keep box contents pending until the supplier confirms the quantity per retail box and updates the list if needed.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -322,23 +351,23 @@ export default function ChooseSupplierGuidePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#dfe5ee] bg-white py-16 sm:py-20">
+      <section className="border-t border-[#e8def5] bg-white py-16 sm:py-20">
         <div className={shell}>
           <h2 className={sectionTitle}>Business Terms and Packaging: What to Pin Down</h2>
-          <div className={tableCard}>
-            <table className={tableCls}>
+          <div role="region" aria-label="Business terms and packaging" tabIndex={0} className={tableCard}>
+            <table className={tableCls + " min-w-[640px]"}>
               <thead>
                 <tr>
-                  <th className={thCls}>Item</th>
-                  <th className={thCls}>JAMOOZ today</th>
-                  <th className={thCls}>What to write into the quotation</th>
+                  <th scope="col" className={thCls}>Item</th>
+                  <th scope="col" className={thCls}>JAMOOZ</th>
+                  <th scope="col" className={thCls}>What to write into the quotation</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td className={tdKey}>MOQ</td>
                   <td className={tdCls}>50 pcs (JMZ-901)</td>
-                  <td className={tdCls}>MOQ per model; whether colours and models can be mixed</td>
+                  <td className={tdCls}>MOQ per model; whether colors and models can be mixed</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>Price tiers</td>
@@ -352,13 +381,13 @@ export default function ChooseSupplierGuidePage() {
                 </tr>
                 <tr>
                   <td className={tdKey}>Payment terms</td>
-                  <td className={tdCls}>To be confirmed with the order terms</td>
+                  <td className={tdCls}>Confirmed per order terms (standard deposit + balance before shipment)</td>
                   <td className={tdCls}>Deposit share and the point at which the balance falls due</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>Packaging specification</td>
-                  <td className={tdCls}>To be confirmed, measured per order</td>
-                  <td className={tdCls}>Colour box size, units per carton, gross and net weight, carton marks</td>
+                  <td className={tdCls}>Confirmed per order by box type (color box size, units/carton, G.W./N.W., and shipping marks)</td>
+                  <td className={tdCls}>Color box size, units per carton, gross and net weight, carton marks</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>Carton and freight calculation</td>
@@ -369,10 +398,7 @@ export default function ChooseSupplierGuidePage() {
             </table>
           </div>
           <p className={noteCls}>
-            On packaging and freight: the position is that outer-carton volume and weight are calculated from the
-            standard measured carton specification per order, rather than published as a fixed carton size in advance.
-            No carton figures are given on this page for that reason — the exact specification is confirmed with the
-            order.
+            For a freight estimate, send the order quantity, box type and destination. Ask for the measured carton dimensions and gross weight so you can compare shipping quotes.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#inquiry" className={primaryButton}>
@@ -393,14 +419,14 @@ export default function ChooseSupplierGuidePage() {
           <p className={sectionLead}>
             You can ask any supplier for the documents below. The last column states where JAMOOZ stands today.
           </p>
-          <div className={tableCard}>
-            <table className={tableCls}>
+          <div role="region" aria-label="Documentation and compliance" tabIndex={0} className={tableCard}>
+            <table className={tableCls + " min-w-[720px]"}>
               <thead>
                 <tr>
-                  <th className={thCls}>#</th>
-                  <th className={thCls}>Document</th>
-                  <th className={thCls}>What it is used for</th>
-                  <th className={thCls}>JAMOOZ today</th>
+                  <th scope="col" className={thCls}>#</th>
+                  <th scope="col" className={thCls}>Document</th>
+                  <th scope="col" className={thCls}>What it is used for</th>
+                  <th scope="col" className={thCls}>JAMOOZ</th>
                 </tr>
               </thead>
               <tbody>
@@ -430,7 +456,7 @@ export default function ChooseSupplierGuidePage() {
                 </tr>
                 <tr>
                   <td className={tdKey}>5</td>
-                  <td className={tdKey}>Artwork and colour approval sheets</td>
+                  <td className={tdKey}>Artwork and color approval sheets</td>
                   <td className={tdCls}>Keeping the brand consistent</td>
                   <td className={tdCls}>Provided per project</td>
                 </tr>
@@ -438,23 +464,22 @@ export default function ChooseSupplierGuidePage() {
             </table>
           </div>
           <p className={noteCls}>
-            Documentation is provided according to the model and destination market — please contact us to confirm the
-            applicable certificates and test reports before ordering. No certificate number, issuing body or
-            certification mark is published on this page.
+            JAMOOZ’s manufacturing partner, Xiamen Rvcheir Electronic Technology Co., Ltd., operates an ISO 13485-certified quality management system. We support CE, FCC and RoHS documentation based on the model and destination market. See{" "}
+            <a href="/compliance" className={relatedLink}>Quality Assurance &amp; Global Compliance</a>.
           </p>
         </div>
       </section>
 
-      <section className="border-t border-[#dfe5ee] bg-white py-16 sm:py-20">
+      <section className="border-t border-[#e8def5] bg-white py-16 sm:py-20">
         <div className={shell}>
           <h2 className={sectionTitle}>How Do You Compare Two Suppliers Fairly?</h2>
-          <div className={tableCard}>
-            <table className={tableCls}>
+          <div role="region" aria-label="Supplier comparison" tabIndex={0} className={tableCard}>
+            <table className={tableCls + " min-w-[640px]"}>
               <thead>
                 <tr>
-                  <th className={thCls}>Dimension</th>
-                  <th className={thCls}>Why it separates suppliers</th>
-                  <th className={thCls}>What to put in the comparison sheet</th>
+                  <th scope="col" className={thCls}>Dimension</th>
+                  <th scope="col" className={thCls}>Why it separates suppliers</th>
+                  <th scope="col" className={thCls}>What to put in the comparison sheet</th>
                 </tr>
               </thead>
               <tbody>
@@ -464,18 +489,18 @@ export default function ChooseSupplierGuidePage() {
                   <td className={tdCls}>Whether the sheet covers size, power, water resistance, net weight and so on</td>
                 </tr>
                 <tr>
-                  <td className={tdKey}>Customisation thresholds and process</td>
+                  <td className={tdKey}>Customization thresholds and process</td>
                   <td className={tdCls}>Sets the branding spend and how controllable the schedule is</td>
                   <td className={tdCls}>Each threshold, the artwork flow, the number of revisions</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>How open items are handled</td>
-                  <td className={tdCls}>A honesty indicator — left blank pending confirmation, or filled with a made-up figure</td>
+                  <td className={tdCls}>A clear follow-up date helps buyers distinguish estimates from agreed terms</td>
                   <td className={tdCls}>Whether there is a stated date for filling each gap</td>
                 </tr>
                 <tr>
                   <td className={tdKey}>Certificates and documentation</td>
-                  <td className={tdCls}>Determines whether you can clear customs and list</td>
+                  <td className={tdCls}>Helps buyers check customs and retail listing requirements</td>
                   <td className={tdCls}>The document types they can supply (numbers and bodies confirmed by the supplier)</td>
                 </tr>
                 <tr>
@@ -504,7 +529,7 @@ export default function ChooseSupplierGuidePage() {
           <h2 className={sectionTitle}>How Do I Request a Quote or a Sample?</h2>
           <p className={sectionLead}>
             Tell us your target market, estimated quantity, whether the project is OEM or ODM, and whether you need a
-            sample. We will confirm the model, customisation scope, packaging and the commercial terms that are still
+            sample. We will confirm the model, customization scope, packaging and the commercial terms that are still
             open in one reply.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -520,7 +545,7 @@ export default function ChooseSupplierGuidePage() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 px-2 py-3.5 text-sm font-black tracking-[0.08em] text-[#244f82] underline decoration-[#9fb6d0] underline-offset-4 transition hover:text-[#193d69]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 px-2 py-3.5 text-sm font-black tracking-[0.08em] text-[#5f29a8] underline decoration-[#c8aae9] underline-offset-4 transition hover:text-[#481b85]"
             >
               WHATSAPP US
             </a>
@@ -528,7 +553,7 @@ export default function ChooseSupplierGuidePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#dfe5ee] bg-[#f4f8fc] py-14">
+      <section className="border-t border-[#e8def5] bg-[#f7f3ff] py-14">
         <div className={shell}>
           <p className={sectionLabel}>Related reading</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -549,7 +574,7 @@ export default function ChooseSupplierGuidePage() {
             </li>
             <li>
               <Link href="/custom" className={relatedLink}>
-                OEM &amp; ODM customisation services
+                OEM &amp; ODM customization services
               </Link>
             </li>
             <li>
@@ -561,21 +586,23 @@ export default function ChooseSupplierGuidePage() {
         </div>
       </section>
 
-      <FaqBlock items={faqs} title="Scalp Massager Supplier: Frequently Asked Questions" />
+      <div id="faq" className="[&_section]:border-[#e8def5] [&_h2]:text-[#2d174d] [&_p]:text-[#5f29a8] [&_details]:border-[#e8def5] [&_details_p]:text-[#554a65] [&_summary]:text-[#2d2047] [&_summary]:outline-[#5f29a8] [&_summary_span]:text-[#5f29a8]">
+        <FaqBlock items={faqs} title="Scalp Massager Supplier: Frequently Asked Questions" />
+      </div>
 
-      <section id="inquiry" className="scroll-mt-24 bg-[#172b48] py-20 text-white sm:py-24">
+      <section id="inquiry" className="scroll-mt-24 bg-[#2b1852] py-20 text-white sm:py-24">
         <div className={`${shell} grid gap-12 lg:grid-cols-[.82fr_1.18fr]`}>
           <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#a9c4e4]">Factory inquiry</p>
+            <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#e5d6ff]">Factory inquiry</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
               Comparing suppliers for your scalp range?
             </h2>
             <p className="mt-5 max-w-lg leading-7 text-white/70">
-              Send your target market and estimated quantity, and we will confirm the specification, customisation
+              Send your target market and estimated quantity, and we will confirm the specification, customization
               scope, packaging and the commercial terms in one reply.
             </p>
             <div className="mt-8 rounded-3xl border border-white/15 bg-white/[0.06] p-6">
-              <p className="text-xs font-black uppercase tracking-[0.14em] text-[#a9c4e4]">Guide</p>
+              <p className="text-xs font-black uppercase tracking-[0.14em] text-[#e5d6ff]">Guide</p>
               <p className="mt-3 text-2xl font-black">Supplier selection guide (scalp massagers)</p>
               <p className="mt-2 text-sm leading-6 text-white/65">
                 Current model: JMZ-901 rotating EMS scalp massager with LED light
@@ -595,6 +622,6 @@ export default function ChooseSupplierGuidePage() {
           </div>
         </div>
       </section>
-    </main>
+    </article>
   );
 }
