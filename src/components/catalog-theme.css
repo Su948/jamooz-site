@@ -1,0 +1,7 @@
+/* Apply the catalog palette to the shared quote controls only on these pages. */
+body:has([data-jmz-catalog]) {
+  --accent: var(--color-violet-700);
+  --accent-hover: var(--color-violet-800);
+  --color-accent: var(--color-violet-700);
+  --color-accent-hover: var(--color-violet-800);
+}
