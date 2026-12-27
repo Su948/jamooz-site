@@ -62,6 +62,35 @@ export default function Planner(){
       </table>
       
     </section>
+    <section aria-labelledby="model-moq">
+      <h2 id="model-moq" className={heading}>Compare order minimums by model</h2>
+      <table aria-labelledby="model-moq" className="mt-5 w-full table-fixed overflow-hidden rounded-2xl bg-white text-center text-sm ring-1 ring-violet-100">
+        <thead className="bg-violet-50 text-violet-950">
+          <tr>
+            <th scope="col" className="w-[40%] px-2 py-4 text-left sm:px-4">Order type</th>
+            {([["802", "Hand & wrist"], ["901", "EMS scalp"]] as const).map(([id, type]) => (
+              <th key={id} scope="col" className="py-4">
+                <a className={link + focus} href={"/products/jmz-" + id}>JMZ-{id}</a>
+                <span className="mt-1 block text-xs font-medium text-zinc-700">{type}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {[[50, "Standard order"] as const, ...options].map(([min, label]) => {
+            const amount = label === "Custom housing color" ? min + " per color" : min + " units";
+            return <tr key={label} className="border-t border-violet-100">
+              <th scope="row" className="px-2 py-3 text-left font-semibold sm:px-4">{label}</th>
+              <td className="px-1">{amount}</td>
+              <td className="px-1">{amount}</td>
+            </tr>;
+          })}
+        </tbody>
+      </table>
+      <p className="mt-4 rounded-2xl bg-violet-50 p-5 leading-relaxed text-violet-950">
+        <strong>Example order: 500 JMZ-802 hand massagers.</strong> Choose one custom housing color, add your logo to each device and use both a printed retail color box and a custom corrugated box. The same 500 units meet all four minimums.
+      </p>
+    </section>
     <section className="border-t border-violet-200 pt-9">
       <h2 className={heading}>JAMOOZ customization FAQ</h2>
       <div id="faq" className="mt-6 space-y-6">
