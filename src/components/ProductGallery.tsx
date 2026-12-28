@@ -1,5 +1,6 @@
 "use client";
 
+import ScalpDemo from "./ScalpDemo";
 import Image from "next/image";
 import { useState } from "react";
 import type { ProductImage } from "@/lib/product-detail";
@@ -51,6 +52,8 @@ export default function ProductGallery({ model, images, showSourceLabel = true }
           <span className="sr-only" aria-live="polite">Image {activeIndex + 1} of {images.length}</span>
         </>}
       </div>
+
+      {model === "JMZ-901" && <ScalpDemo />}
 
       <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-8">
         {images.map((image, index) => (

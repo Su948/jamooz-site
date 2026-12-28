@@ -1,0 +1,25 @@
+
+#view3{display:flex;align-items:center;justify-content:center;gap:11px;width:min(266px,94%);height:54px;background:linear-gradient(110deg,#5722ad,#7200df 68%,#8027e8);color:white;border:1px solid #ffffff6b;border-radius:40px;margin:14px auto;font:700 17px system-ui;cursor:pointer;box-shadow:0 0 0 4px #7421db12,0 6px 15px #5517ab33;transition:transform .18s,box-shadow .18s}
+#view3:after{content:"▶";font:700 13px system-ui;letter-spacing:.02em;background:#ffffff26;border:1px solid #ffffff55;padding:3px 6px 3px 8px;border-radius:15px}
+#view3 svg{width:25px;height:25px}
+#view3:hover{transform:translateY(-2px);box-shadow:0 0 0 4px #7421db20,0 8px 18px #5517ab44}
+#view3:focus-visible{outline:3px solid #481b85;outline-offset:4px}
+#view3:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){#view3{transition:none;transform:none}}
+@media(max-width:600px){#view3{width:min(240px,92%);height:49px;font-size:16px}}
+#show3{margin:auto;width:min(1120px,95vw);height:min(795px,94dvh);max-height:none;max-width:none;background:white;border:none;border-radius:22px;padding:0;overflow:hidden;color:#2d174d}
+#show3::backdrop{background:#081a33aa;backdrop-filter:blur(5px)}
+#show3 header{display:flex;align-items:center;gap:15px;padding:0 18px;height:60px;border-bottom:1px solid #dce5ef;font:700 17px system-ui}
+#show3 small{font:500 14px system-ui;color:#526a86}#show3 button{margin-left:auto;font:26px system-ui;border-radius:50%;background:#f3edff;width:40px;height:40px;cursor:pointer}
+#show3 iframe{width:100%;height:calc(100% - 60px);border:none}
+body:has(#show3[open]){overflow:hidden}
+@media(max-width:760px){#show3{width:100vw;height:100dvh;border-radius:0}}
+#demoLinks{display:flex;justify-content:center;align-items:stretch;margin:0 auto 10px;max-width:460px}
+#demoLinks button{display:flex;align-items:center;justify-content:center;gap:6px;color:#50248d;font:600 13px/1.25 system-ui;padding:7px 12px;cursor:pointer;border-radius:10px}
+#demoLinks button:hover,#demoLinks button:focus-visible{background:#ede4ff}
+#demoLinks svg{width:19px;height:19px;flex:none}
+#demoLinks i{width:26px;height:16px;background:radial-gradient(circle at 7px 8px,#bd2334 6px,transparent 7px),radial-gradient(circle at 13px 8px,#af9ad9 6px,transparent 7px),radial-gradient(circle at 19px 8px,#21462d 6px,transparent 7px)}
+#view3{margin-bottom:7px}
+@media(max-width:520px){#demoLinks button{flex-direction:column;flex:1;padding:6px 0;font-size:12px;gap:4px}#demoLinks i{height:19px;background-position:center 2px;background-repeat:no-repeat}}
+
+#show3 header{position:static;background:white;box-shadow:none}
