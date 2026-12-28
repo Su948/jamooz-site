@@ -1,3 +1,4 @@
+import { organization } from "@/lib/organization";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -47,7 +48,7 @@ const articleJsonLd = {
   publisher: {
     "@type": "Organization",
     name: companyFacts.legalName,
-    logo: { "@type": "ImageObject", url: `${companyFacts.website}/favicon.ico` },
+    logo: organization.logo,
   },
   image: [`${companyFacts.website}${post.video.poster}`],
   url: pageUrl,

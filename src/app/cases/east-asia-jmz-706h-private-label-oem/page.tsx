@@ -1,3 +1,4 @@
+import { organization } from "@/lib/organization";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -117,7 +118,7 @@ export default function EastAsiaJmz706hCasePage() {
     publisher: {
       "@type": "Organization",
       name: companyFacts.legalName,
-      logo: { "@type": "ImageObject", url: `${companyFacts.website}/favicon.ico` },
+      logo: organization.logo,
     },
     articleSection: "Case Studies",
     inLanguage: "en",

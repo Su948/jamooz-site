@@ -8,6 +8,8 @@ export default function Document(props: DocumentProps) {
   return (
     <Html lang={lang}>
       <Head>
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+        <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" sizes="180x180" />
         <JsonLd data={{ "@context": "https://schema.org", ...organization }} />
       </Head>
       <body>

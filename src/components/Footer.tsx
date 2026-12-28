@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="serif-display text-5xl font-semibold tracking-[-0.08em] text-white">Jamooz</Link>
+            <Link href="/" className="block max-w-44" aria-label="JAMOOZ home"><img src="/brand/jamooz-white.png" alt="JAMOOZ" width="696" height="156" style={{ display: "block", width: "min(176px, 100%)", height: "auto" }} /></Link>
             <p className="mt-5 max-w-sm leading-7 text-white/62">Wellness and massage device manufacturing for global brands, OEM/ODM partners, and specialty retail channels.</p>
             <div className="mt-7 max-w-sm">
               <h3 className="mono-label text-xs font-bold text-white/50">Compliance Support</h3>

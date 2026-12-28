@@ -12,6 +12,7 @@ import FloatingContactActions from "@/components/FloatingContactActions";
 import { companyFacts } from "@/lib/company";
 
 export const metadata: Metadata = {
+  icons: { apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   metadataBase: new URL(companyFacts.website),
   title: "Jamooz | Professional Recovery & Wellness Technology",
   description: "Jamooz develops massage and scalp care devices for global B2B wellness brands, with OEM/ODM customization and scalable manufacturing.",

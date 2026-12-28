@@ -113,7 +113,7 @@ export default function ItalianPage({title,description,markup,header,footer,url,
       isPartOf: { '@id': domain + '/#website' },
     }).replace(/</g, '\\u003c') }} />
     <GoogleTagManager/><MicrosoftClarity/>
-    <StaticMarkup html={header}/>{url==='/it/custom' ? <ItalianCustomPage/> : <StaticMarkup html={markup}/>}
+    <div style={{display:"contents"}} dangerouslySetInnerHTML={{__html:header}}/>{url==='/it/custom' ? <ItalianCustomPage/> : <StaticMarkup html={markup}/>}
     {host && createPortal(<ItalianConfigurator/>,host)}
     {regionalHost && jmzV002.regionalPricing && createPortal(<ItalianRegionalPricingCard config={{...jmzV002.regionalPricing,specialMarketLabel:'Giappone, Corea del Sud, Cina continentale, Hong Kong, Macao e Taiwan',defaultMarketLabel:'Tutti gli altri mercati'}} moq="Ordine minimo: 50 pezzi"/>,regionalHost)}
     <StaticMarkup html={footer}/>

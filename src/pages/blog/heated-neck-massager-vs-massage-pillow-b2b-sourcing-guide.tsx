@@ -30,7 +30,7 @@ export default function NeckGuide(){
  <script key="article" type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(article)}}/>
  <script key="faq" type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq)}}/>
  </Head>
- <header><nav><a href="/">Jamooz</a><a href="/blog">Blog</a><a href="/oem-odm">OEM/ODM</a></nav></header>
+ <header><nav><a href="/" aria-label="JAMOOZ home"><img src="/brand/jamooz.png" alt="JAMOOZ" width="696" height="156" style={{ display: "block", width: "clamp(100px, 32vw, 150px)", height: "auto" }} /></a><a href="/blog">Blog</a><a href="/oem-odm">OEM/ODM</a></nav></header>
  <main><article><small>{post.category} · {post.tag}</small>
  <h1>{post.title}</h1><div className="byline">{post.author} · <time dateTime={post.publishedAt}>22 Dec 2026</time></div>
  <p>A buyer watching a ten-second demo can easily miss what keeps the massage heads in place. Is the person pulling on two straps? Is a high chair back holding the pillow up? Ask the supplier to widen the camera angle.</p>

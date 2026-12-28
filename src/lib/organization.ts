@@ -9,9 +9,9 @@ export const organization = {
   url: companyFacts.website,
   logo: {
     "@type": "ImageObject",
-    url: `${companyFacts.website}/favicon.ico`,
-    width: 256,
-    height: 256,
+    url: `${companyFacts.website}/brand/jamooz.png`,
+    width: 696,
+    height: 156,
   },
   image: `${companyFacts.website}/opengraph-image.png`,
   description:

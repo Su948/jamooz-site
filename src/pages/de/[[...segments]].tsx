@@ -113,7 +113,7 @@ export default function GermanPage({title,description,markup,header,footer,url,e
       isPartOf: { '@id': domain + '/#website' },
     }).replace(/</g, '\\u003c') }} />
     <GoogleTagManager/><MicrosoftClarity/>
-    <StaticMarkup html={header}/><nav aria-label="Sprachen" className="mx-auto max-w-7xl px-5 py-2 text-right text-sm"><a href={url.replace(/^\/de/,"/it")} hrefLang="it">Italiano</a></nav>{url==='/de/custom' ? <GermanCustomPage/> : <StaticMarkup html={markup}/>}
+    <div style={{display:"contents"}} dangerouslySetInnerHTML={{__html:header}}/><nav aria-label="Sprachen" className="mx-auto max-w-7xl px-5 py-2 text-right text-sm"><a href={url.replace(/^\/de/,"/it")} hrefLang="it">Italiano</a></nav>{url==='/de/custom' ? <GermanCustomPage/> : <StaticMarkup html={markup}/>}
     {host && createPortal(<GermanConfigurator/>,host)}
     {regionalHost && jmzV002.regionalPricing && createPortal(<GermanRegionalPricingCard config={{...jmzV002.regionalPricing,specialMarketLabel:'Japan, Südkorea, Festlandchina, Hongkong, Macao und Taiwan',defaultMarketLabel:'Alle anderen Märkte'}} moq="Mindestbestellmenge 50 Stück"/>,regionalHost)}
     <StaticMarkup html={footer}/>
