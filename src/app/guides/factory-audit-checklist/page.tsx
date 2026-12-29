@@ -8,7 +8,7 @@ const pagePath = "/guides/factory-audit-checklist";
 export const metadata: Metadata = {
   title: "Massage Device Factory Audit Checklist | JAMOOZ",
   description:
-    "Use a six-step massage device factory audit checklist and review JAMOOZ's SGS supplier-assessment record before sourcing or OEM/ODM production.",
+    "Compare massage device manufacturers with a six-step factory audit checklist and a free supplier scorecard for scalp and waist massagers.",
   alternates: coreAlternates(pagePath),
   robots: { index: true, follow: true },
   openGraph: {
@@ -60,7 +60,7 @@ export default function FactoryAuditChecklistPage() {
               Massage Device Factory Audit Checklist
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-white/75">
-              An independent supplier assessment and a practical verification process for massage-device sourcing teams.
+              Check who makes your device, which reports cover your model and how the factory will match the approved sample.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {["SGS-assessed company", "Massage-device OEM/ODM support", "Assessment report available"].map((item) => (
@@ -70,6 +70,7 @@ export default function FactoryAuditChecklistPage() {
             <Link href="/rfq" className="mt-9 inline-flex min-h-12 items-center justify-center rounded-xl bg-violet-600 px-7 py-3.5 text-sm font-black text-white transition hover:bg-violet-500">
               REQUEST DOCUMENTS &amp; DISCUSS YOUR PROJECT
             </Link>
+            <a href="#supplier-scorecard" className="mt-4 block w-fit text-sm font-semibold text-violet-100 underline underline-offset-4">Compare suppliers with the free scorecard ↓</a>
           </div>
         </div>
       </section>
@@ -128,6 +129,32 @@ export default function FactoryAuditChecklistPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="supplier-scorecard" className="scroll-mt-32 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Massage device supplier scorecard</h2>
+          <p className="mt-5 max-w-3xl leading-7 text-zinc-700">
+            Give both factories the same brief, order quantity and target market. Record the model and revision for each sample.
+            Score each check 0 for missing evidence, 1 for partial evidence or 2 for evidence you verified. Mark unrelated checks N/A.
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <article className="rounded-2xl border border-violet-100 bg-violet-50 p-6">
+              <h3 className="text-lg font-bold">Scalp massagers</h3>
+              <p className="my-3 leading-7 text-zinc-700">Compare the contact tips with the approved sample. Check the tip material, spacing and attachment. Run through each mode and record how the indicators change.</p>
+              <Link className="font-semibold text-violet-800 underline underline-offset-4" href="/guides/choose-scalp-massager-supplier">Review the scalp massager sample checklist</Link>
+            </article>
+            <article className="rounded-2xl border border-violet-100 bg-violet-50 p-6">
+              <h3 className="text-lg font-bold">Waist massagers</h3>
+              <p className="my-3 leading-7 text-zinc-700">Measure the usable fastening range separately from the belt length. For heated belts, request a test record showing the setting, measurement points and shutoff time.</p>
+              <Link className="font-semibold text-violet-800 underline underline-offset-4" href="/products/jmz-727">View the JMZ-727 heated waist belt</Link>
+            </article>
+          </div>
+          <p className="mt-6 max-w-3xl leading-7 text-zinc-700">
+            Compare scores only across the same checks. If a report lists another model, keep document approval on hold until the supplier explains the relationship in writing and you verify coverage.
+          </p>
+          <a href="/downloads/massage-device-supplier-scorecard.csv" download className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-violet-700 px-6 py-3 text-sm font-bold text-white hover:bg-violet-800">Download supplier scorecard (CSV)</a>
         </div>
       </section>
 

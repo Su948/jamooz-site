@@ -1,3 +1,4 @@
+import BriefLink from "./BriefLink";
 import { coreAlternates } from "@/lib/core-alternates";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -7,9 +8,9 @@ import InquiryForm from "@/components/InquiryForm";
 import ManufacturingEvidence from "@/components/ManufacturingEvidence";
 
 export const metadata: Metadata = {
-  title: "OEM/ODM Massage Device Development Process | JAMOOZ",
+  title: "OEM & ODM Massage Device Manufacturing | JAMOOZ",
   description:
-    "See how JAMOOZ structures an OEM/ODM massage device project from requirements and industrial design through prototyping, testing, production, packaging and delivery.",
+    "Compare private label, OEM and ODM options for massage devices. See what to send for a quote and how JAMOOZ reviews prototypes, tooling and pilot production.",
   alternates: coreAlternates("/oem-odm"),
 };
 
@@ -158,10 +159,10 @@ export default function OemOdmPage() {
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-700">OEM/ODM massage device development</p>
               <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#3d2758] sm:text-6xl">
-                Build your massage product with JAMOOZ
+                Which manufacturing option fits your massage device?
               </h1>
               <p className="mt-7 max-w-3xl text-lg leading-8 text-zinc-600">
-                From brief and engineering to validation, controlled production and delivery, JAMOOZ helps turn your concept into a production-ready device. Scope, timing and cost are confirmed for each project.
+                Start with what you already have. JAMOOZ can review an existing model for your brand, assess your production drawings or develop a prototype from a product brief.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link href="#project-brief" className="inline-flex min-h-12 items-center justify-center rounded-full bg-violet-700 px-7 py-3.5 text-sm font-black tracking-[0.06em] text-white transition hover:-translate-y-0.5 hover:bg-violet-800">
@@ -186,6 +187,27 @@ export default function OemOdmPage() {
               </ul>
             </aside>
           </div>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {[
+              ["Private label", "I want my brand on an existing model", "Send the model number, quantity and artwork. For example, a 50-unit standard order falls below the 500-unit minimum for a custom logo or printed retail box.", "/guides/private-label-massager-moq", "Check minimums by packaging type"],
+              ["OEM", "I have a design ready for production", "Share the drawing revision, materials and acceptance criteria. Ask for a tooling estimate and agree on the sample that will serve as the reference for production.", "#project-brief", "Request an OEM review"],
+              ["ODM", "I need help developing the device", "Describe the user, the functions you need and your target unit cost. For a heated waist belt, include the fit range and heat settings you want to test on the prototype.", "#project-brief", "Discuss an ODM prototype"],
+            ].map(([label, title, description, href, action]) => (
+              <article key={label} className="flex flex-col rounded-3xl border border-violet-100 bg-white p-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-violet-700">{label}</p>
+                <h2 className="mt-3 text-xl font-semibold leading-tight">{title}</h2>
+                <p className="mb-5 mt-3 leading-7 text-zinc-600">{description}</p>
+                {label === "OEM" || label === "ODM" ? (
+                  <BriefLink type={label} initial={rfqContext} className="mt-auto font-semibold text-violet-800 underline underline-offset-4">{action}</BriefLink>
+                ) : (
+                  <Link href={href} className="mt-auto font-semibold text-violet-800 underline underline-offset-4">{action}</Link>
+                )}
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 leading-7 text-zinc-600">
+            Comparing manufacturers? <Link href="/guides/factory-audit-checklist#supplier-scorecard" className="font-semibold text-violet-800 underline underline-offset-4">Download the supplier scorecard</Link> to compare quotes and sample checks against the same brief.
+          </p>
         </div>
       </section>
 
@@ -275,7 +297,7 @@ export default function OemOdmPage() {
         <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-200">Confirmed standard options</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Customisation without invented promises</h2>
+            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Branding minimums and lead times</h2>
             <p className="mt-6 max-w-xl text-base leading-8 text-white/70">Standard branding and packaging minimums are listed below. The standard schedule is 7 days for samples after design approval, 15 days for 50 pcs, 20 days for 500 pcs and 35 days for 3,000 pcs; special project conditions are reviewed separately.</p>
             <Link href="/custom" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-white/35 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#3d2758]">
               Open the customisation configurator
