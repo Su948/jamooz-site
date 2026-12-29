@@ -49,6 +49,7 @@ export default function Jmz702PreviewPage() {
 
   return (
     <main className="overflow-x-hidden bg-[#fbfcfe] text-[#334055]">
+      <link rel="stylesheet" href="/product-theme.css" precedence="product" />
       <section className="product-overview-compact border-b border-[#dfe5ee] bg-[linear-gradient(135deg,#fbfdff_0%,#eef3f8_55%,#e6edf5_100%)] py-10 sm:py-14 lg:py-20">
         <div className={`${shell} grid items-center gap-10 lg:grid-cols-[55fr_45fr] lg:gap-14`}>
           <div className="min-w-0 lg:col-span-2">

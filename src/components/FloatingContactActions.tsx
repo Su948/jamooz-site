@@ -1,6 +1,7 @@
 "use client";
 
 import { productEmail } from "@/lib/product-email";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { companyFacts, contactLinks } from "@/lib/company";
@@ -29,6 +30,22 @@ export function FooterWhatsApp() {
 export default function FloatingContactActions() {
   const pathname = usePathname() ?? '/';
 
+  const actions = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = actions.current;
+    const purchase = document.querySelector(".product-mobile-actions") ?? document.querySelector('.product-overview-compact a[href="#inquiry"]');
+    if (!bar || !purchase) return;
+    const sync = () => bar.toggleAttribute("data-past-purchase", purchase.getBoundingClientRect().bottom < 0);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      bar.removeAttribute("data-past-purchase");
+    };
+  }, [pathname]);
+
   if (pathname.startsWith("/preview") || pathname === "/analytics-test") {
     return null;
   }
@@ -43,7 +60,7 @@ export default function FloatingContactActions() {
   return (
     <div
       className="pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex items-end justify-between gap-3 sm:inset-x-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
-      aria-label="Quick contact actions"
+      ref={actions} aria-label="Quick contact actions"
     >
       <a
         href={whatsappUrl}
