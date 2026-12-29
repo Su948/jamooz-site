@@ -66,7 +66,7 @@ const products = [
     image: "/products/jmz-908/01-hero.webp",
     href: "/products/jmz-908",
     price: "Custom Quote",
-    moq: "OEM / ODM",
+    moq: "MOQ 50 pcs",
     features: ["3 Air Modes", "2 Heat Levels", "EMS", "Vibration"],
   },
   {
@@ -139,12 +139,12 @@ const products = [
     model: "JMZ-722",
     category: "Hand, Wrist & Elbow",
     name: "3-in-1 Elbow Massager",
-    description: "A wearable elbow wrap combining EMS stimulation, warming and air compression, controlled from the display panel on the main unit.",
+    description: "A wearable elbow wrap combining EMS stimulation, warming and air compression, with a button on the main unit and a separate remote control.",
     image: "/products/jmz-722/01-hero.webp",
     href: "/products/jmz-722",
     price: "US$18.00–21.00 / pc",
     moq: "MOQ 50 pcs",
-    features: ["EMS", "Air Compression", "Warming", "Integrated Display"],
+    features: ["EMS", "Air Compression", "Warming", "Remote Included"],
   },
   {
     model: "JMZ-801",

@@ -243,7 +243,7 @@ export const jmz722: ProductDetailConfig = {
   name: "3-in-1 Elbow Massager",
   eyebrow: "OEM / ODM BODY CARE DEVICE",
   description: "A wearable elbow wrap combining EMS stimulation, warming and air compression, with a separate remote control included.",
-  seoDescription: "Custom elbow massagers with EMS, warming, air compression and an included remote control. OEM/ODM support for brands and distributors. MOQ on request.",
+  seoDescription: "Custom elbow massagers with EMS, warming, air compression and an included remote control. OEM/ODM support for brands and distributors. Standard MOQ 50 pcs.",
   badges: ["EMS", "Warming", "Air Compression"],
   gallery: gallery("jmz-722", [
     "JMZ-722 3-in-1 cordless elbow massager wrap with separate remote control",
