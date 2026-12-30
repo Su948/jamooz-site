@@ -8,7 +8,11 @@ export default function Document(props: DocumentProps) {
   const page = props.__NEXT_DATA__.page;
   const lang = page.startsWith("/it") ? "it" : page.startsWith("/de") ? "de" : "en";
   // Inline at static generation only. Keep CSS out of the page props and client bundles.
-  const css = lang === "en" ? null : readFileSync(
+  const english = props.__NEXT_DATA__.props.pageProps?.english;
+  const theme = lang !== "en" && english?.startsWith("/products/jmz-")
+    ? readFileSync(path.join(process.cwd(), "public", "product-theme.css"), "utf8")
+    : "";
+  const css = lang === "en" ? null : theme + "\n" + readFileSync(
     path.join(process.cwd(), "public", lang + "-assets", "site.css"), "utf8"
   );
   return (
