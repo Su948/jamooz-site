@@ -237,12 +237,15 @@ export default function EmsVsVibrationGuidePage() {
               </tbody>
             </table>
           </div>
-          <p className={noteCls}>
-            <strong>No cost figures are given here.</strong> Unit costs, cost differences and percentages change with
-            model, quantity and configuration, and no comparable source exists today — please request a quotation for
-            the model you are evaluating. The published price for JMZ-901 is US$14.80–19.00 per piece, in four volume
-            tiers: 50–499 at $19.00, 500–2,999 at $17.00, 3,000–4,999 at $15.30, and 5,000+ at $14.80.
-          </p>
+          <div id="jmz-901-pricing" className={noteCls}>
+            <h3 className="text-lg font-bold text-[#17243a]">JMZ-901 wholesale prices per unit</h3>
+            <ul className="my-3 grid gap-1 sm:grid-cols-2">
+              <li>50–499 units · US$19.00</li>
+              <li>500–2,999 units · US$17.00</li>
+              <li>3,000–4,999 units · US$15.30</li>
+              <li>5,000+ units · US$14.80</li>
+            </ul>
+          </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#inquiry" className={primaryButton}>
               REQUEST A QUOTE
