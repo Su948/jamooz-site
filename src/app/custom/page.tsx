@@ -21,8 +21,8 @@ const colors: Choice[] = [
 
 const finishes = ['Premium Matte', 'Soft-touch Silicone', 'Metallic Pearl', 'Glossy Mirror'];
 const nodes = ['Soft Silicone', 'Firm TPR Nodes', 'Hybrid Comfort Nodes'];
-const branding = ['Laser Engraving', 'Silk-screen Print', 'Metal Badge'];
-const packaging = ['Luxury Gift Box', 'Kraft Box', 'Retail Window Box'];
+const branding = ["No logo", 'Laser Engraving', 'Silk-screen Print', 'Metal Badge'];
+const packaging = ["Standard packaging", 'Luxury Gift Box', 'Kraft Box', 'Retail Window Box'];
 const steps = ['Body Color & Finish', 'Function & Nodes', 'Branding & Logo', 'Packaging Options', 'Review & Quote'];
 
 function ProductPreview({ selectedColor }: { selectedColor: Choice }) {
@@ -55,20 +55,20 @@ function ProductPreview({ selectedColor }: { selectedColor: Choice }) {
 }
 
 export default function CustomPage() {
-  const [color, setColor] = useState(colors[0]);
-  const [finish, setFinish] = useState(finishes[0]);
-  const [node, setNode] = useState(nodes[0]);
-  const [brand, setBrand] = useState(branding[0]);
-  const [pack, setPack] = useState(packaging[0]);
+  const [color, setColor] = useState<(typeof colors)[number] | null>(null);
+  const [finish, setFinish] = useState("");
+  const [node, setNode] = useState("");
+  const [brand, setBrand] = useState("");
+  const [pack, setPack] = useState("");
 
   const summary = useMemo(() => [
-    ['Base Color', color.value],
+    ['Base Color', color?.value ?? ""],
     ['Surface Finish', finish],
     ['Massage Nodes', node],
     ['Branding Method', brand],
     ['Packaging Type', pack],
   ], [color, finish, node, brand, pack]);
-  const request = ["Scalp massager", ...summary.map(([, value]) => value)].join(" / ");
+  const request = ["Scalp massager", ...summary.map(([, value]) => value).filter(Boolean)].join(" / ");
   const quoteHref = "/rfq?product=" + encodeURIComponent(request);
 
   return (
@@ -90,7 +90,7 @@ export default function CustomPage() {
           
           <div className="flex-grow flex items-center justify-center py-12">
              <div className="w-full max-w-xl">
-               <ProductPreview selectedColor={color} />
+               <ProductPreview selectedColor={color ?? colors[0]} />
              </div>
           </div>
 
@@ -113,7 +113,7 @@ export default function CustomPage() {
         <aside className="bg-white border-l border-border-warm flex min-w-0 flex-col">
           <div className="flex-grow p-5 md:p-8">
             <div className="space-y-12 pb-6">
-              {/* Step 1: Color */}
+              <p className="text-sm leading-6 text-muted">Only selected options go into your quote request. Select an option again to clear it.</p>
               <section>
                 <div className="flex items-center gap-4 mb-8">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white text-sm font-bold">1</span>
@@ -125,11 +125,11 @@ export default function CustomPage() {
                     <label className="mono-label text-[10px] font-bold text-muted uppercase tracking-widest mb-4 block">Select Base Color</label>
                     <div className="grid grid-cols-4 gap-2">
                       {colors.map((item) => (
-                        <button key={item.value} aria-pressed={color.value === item.value} onClick={() => setColor(item)} className={`group relative flex flex-col items-center gap-3`}>
-                          <div className={`h-14 w-14 rounded-full border-2 p-1 transition-all ${color.value === item.value ? 'border-navy scale-110 shadow-lg' : 'border-transparent'}`}>
+                        <button key={item.value} aria-pressed={color?.value === item.value} onClick={() => setColor(color === item ? null : item)} className={`group relative flex flex-col items-center gap-3`}>
+                          <div className={`h-14 w-14 rounded-full border-2 p-1 transition-all ${color?.value === item.value ? 'border-navy scale-110 shadow-lg' : 'border-transparent'}`}>
                              <div className="h-full w-full rounded-full" style={{ background: `linear-gradient(135deg, ${item.colorA}, ${item.colorB})` }} />
                           </div>
-                          <span className={`text-[10px] font-bold tracking-wider uppercase transition-colors ${color.value === item.value ? 'text-navy' : 'text-muted group-hover:text-navy'}`}>{item.label}</span>
+                          <span className={`text-[10px] font-bold tracking-wider uppercase transition-colors ${color?.value === item.value ? 'text-navy' : 'text-muted group-hover:text-navy'}`}>{item.label}</span>
                         </button>
                       ))}
                     </div>
@@ -139,7 +139,7 @@ export default function CustomPage() {
                     <label className="mono-label text-[10px] font-bold text-muted uppercase tracking-widest mb-4 block">Surface Treatment</label>
                     <div className="grid grid-cols-2 gap-3">
                       {finishes.map((item) => (
-                        <button key={item} aria-pressed={finish === item} onClick={() => setFinish(item)} className={`rounded-xl border-2 px-6 py-4 text-sm font-bold transition-all ${finish === item ? 'border-navy bg-navy text-white' : 'border-border-warm hover:border-navy'}`}>{item}</button>
+                        <button key={item} aria-pressed={finish === item} onClick={() => setFinish(finish === item ? "" : item)} className={`rounded-xl border-2 px-6 py-4 text-sm font-bold transition-all ${finish === item ? 'border-navy bg-navy text-white' : 'border-border-warm hover:border-navy'}`}>{item}</button>
                       ))}
                     </div>
                   </div>
@@ -159,7 +159,7 @@ export default function CustomPage() {
                   </div>
                   <div className="grid grid-cols-1 gap-3">
                     {step.list.map((item) => (
-                      <button key={item} aria-pressed={step.current === item} onClick={() => step.setter(item)} className={`rounded-xl border-2 px-8 py-5 text-left text-sm font-bold flex items-center justify-between transition-all ${step.current === item ? 'border-accent bg-orange-50/30 text-accent' : 'border-border-warm hover:border-navy'}`}>
+                      <button key={item} aria-pressed={step.current === item} onClick={() => step.setter(step.current === item ? "" : item)} className={`rounded-xl border-2 px-8 py-5 text-left text-sm font-bold flex items-center justify-between transition-all ${step.current === item ? 'border-accent bg-orange-50/30 text-accent' : 'border-border-warm hover:border-navy'}`}>
                         {item}
                         {step.current === item && <span className="text-xl">✓</span>}
                       </button>
@@ -177,7 +177,7 @@ export default function CustomPage() {
                  <p className="mono-label text-[10px] font-bold text-muted uppercase tracking-widest mb-3">Target Configuration</p>
                  <div className="flex flex-wrap gap-x-6 gap-y-2">
                     {summary.map(([label, value]) => (
-                      <div key={label} className="text-[11px]"><span className="text-muted">{label}:</span> <span className="font-bold text-navy uppercase">{value}</span></div>
+                      <div key={label} className="text-[11px]"><span className="text-muted">{label}:</span> <span className="font-bold text-navy uppercase">{value || "To confirm"}</span></div>
                     ))}
                  </div>
               </div>
