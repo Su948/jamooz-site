@@ -1,3 +1,4 @@
+import { usbPost } from "@/lib/usb-guide";
 import germanRoutes from '@/lib/german-routes.json';
 import { neckPost } from "@/lib/neck-guide";
 import type { MetadataRoute } from "next";
@@ -108,8 +109,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${companyFacts.website}/blog/${usbPost.slug}`,
+      lastModified: usbPost.publishedAt,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${companyFacts.website}/blog`,
-      lastModified: neckPost.modifiedAt,
+      lastModified: usbPost.publishedAt,
       changeFrequency: "monthly",
       priority: 0.7,
     },
