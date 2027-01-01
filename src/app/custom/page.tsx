@@ -69,7 +69,7 @@ export default function CustomPage() {
     ['Packaging Type', pack],
   ], [color, finish, node, brand, pack]);
   const request = ["Scalp massager", ...summary.map(([, value]) => value).filter(Boolean)].join(" / ");
-  const quoteHref = "/rfq?product=" + encodeURIComponent(request);
+  const quoteHref = "/rfq?product=" + encodeURIComponent(request) + "#rfq-page-form";
 
   return (
     <div className="min-h-screen bg-background" data-component="oem-odm-configurator">

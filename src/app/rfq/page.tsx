@@ -28,7 +28,7 @@ export default async function RFQPage({ searchParams }: RFQPageProps) {
           </div>
         </div>
 
-        <div className="premium-card bg-white p-8 shadow-2xl shadow-black/5 md:p-12 lg:p-16">
+        <div className="premium-card bg-white [&_form]:scroll-mt-32 p-8 shadow-2xl shadow-black/5 md:p-12 lg:p-16">
           <p className="mono-label text-xs font-bold uppercase tracking-widest text-navy">Secure online inquiry</p>
           <h2 className="serif-display mt-6 text-4xl font-semibold text-foreground">Tell us about your project</h2>
           <p className="mb-10 mt-5 text-muted">Required fields are marked with an asterisk. Your details are sent directly to the JAMOOZ sales team.</p>
