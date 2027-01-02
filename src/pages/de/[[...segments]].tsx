@@ -1,3 +1,5 @@
+import { options } from "@/lib/options-de";
+import { applyDraftLinks, configurationDraft } from "@/lib/configuration-draft";
 import { shareImage } from "@/lib/product-share";
 import { kitPath, kitPageDetails } from "@/lib/jmz902-metadata";
 import { inquiryLinks, inquirySelection } from "@/lib/localized-inquiry";
@@ -56,6 +58,10 @@ export default function GermanPage({title,description,markup,header,footer,url,e
     setHost(document.querySelector('de-configurator'));
     setRegionalHost(document.querySelector('de-regional-price'));
     const controller = new AbortController();
+    if (url === "/de/contact") {
+      const selected = inquirySelection(location.search, "de");
+      applyDraftLinks(configurationDraft(selected, "de", options), controller.signal);
+    }
     document.querySelectorAll<HTMLFormElement>('form').forEach(form=>{
       let startedAt=Date.now(), busy=false;
       const product=form.elements.namedItem('product') as HTMLTextAreaElement|null;

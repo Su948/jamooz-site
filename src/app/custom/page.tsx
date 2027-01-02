@@ -1,29 +1,13 @@
 'use client';
 
+import { options, type Choice } from "@/lib/options-en";
 import { useConfiguratorReady } from "@/lib/useConfiguratorReady";
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FaqBlock from '@/components/FaqBlock';
 import { customFaqs } from '@/lib/faq';
 
-type Choice = {
-  label: string;
-  value: string;
-  colorA?: string;
-  colorB?: string;
-};
-
-const colors: Choice[] = [
-  { label: 'Warm Cream', value: 'Warm Cream', colorA: '#f6f1e8', colorB: '#e6ded2' },
-  { label: 'Deep Navy', value: 'Deep Navy', colorA: '#10284a', colorB: '#07172b' },
-  { label: 'Matte Black', value: 'Matte Black', colorA: '#191a1b', colorB: '#050607' },
-  { label: 'Soft Silver', value: 'Soft Silver', colorA: '#f0efec', colorB: '#c8c8c4' },
-];
-
-const finishes = ['Premium Matte', 'Soft-touch Silicone', 'Metallic Pearl', 'Glossy Mirror'];
-const nodes = ['Soft Silicone', 'Firm TPR Nodes', 'Hybrid Comfort Nodes'];
-const branding = ["No logo", 'Laser Engraving', 'Silk-screen Print', 'Metal Badge'];
-const packaging = ["Standard packaging", 'Luxury Gift Box', 'Kraft Box', 'Retail Window Box'];
+const { colors, finishes, nodes, branding, packaging } = options;
 const steps = ['Body Color & Finish', 'Function & Nodes', 'Branding & Logo', 'Packaging Options', 'Review & Quote'];
 
 function ProductPreview({ selectedColor }: { selectedColor: Choice }) {
@@ -70,7 +54,7 @@ export default function CustomPage() {
     ['Branding Method', brand],
     ['Packaging Type', pack],
   ], [color, finish, node, brand, pack]);
-  const request = ["Scalp massager", ...summary.map(([, value]) => value).filter(Boolean)].join(" / ");
+  const request = [options.product, ...summary.map(([, value]) => value).filter(Boolean)].join(" / ");
   const quoteHref = "/rfq?product=" + encodeURIComponent(request) + "#rfq-page-form";
 
   return (

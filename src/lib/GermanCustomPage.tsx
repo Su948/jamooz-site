@@ -1,5 +1,6 @@
 'use client';
 
+import { options, type Choice } from "@/lib/options-de";
 import { useConfiguratorReady } from "@/lib/useConfiguratorReady";
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -9,24 +10,7 @@ const customFaqs = [
 {question:'Ist eine kleinere Erstbestellung möglich?',answer:'Bei Standardbestellungen beginnt die Mindestmenge bei 50 Stück. Ob eine kleinere individuelle Serie oder Mischcharge möglich ist und welche Kosten entstehen, bestätigen wir für die gewählte Konfiguration im Angebot.'}
 ];
 
-type Choice = {
-  label: string;
-  value: string;
-  colorA?: string;
-  colorB?: string;
-};
-
-const colors: Choice[] = [
-  { label: "Cremeweiß", value: "Cremeweiß", colorA: '#f6f1e8', colorB: '#e6ded2' },
-  { label: "Dunkles Marineblau", value: "Dunkles Marineblau", colorA: '#10284a', colorB: '#07172b' },
-  { label: "Mattschwarz", value: "Mattschwarz", colorA: '#191a1b', colorB: '#050607' },
-  { label: "Silber", value: "Silber", colorA: '#f0efec', colorB: '#c8c8c4' },
-];
-
-const finishes = ["Hochwertige matte Oberfläche", "Soft-Touch Silikon", "Metallic-Perlmutt", "Spiegelglanz"];
-const nodes = ["Weichsilikon", "Feste TPR-Massageköpfe", "Hybrid-Komfortmassageköpfe"];
-const branding = ["Ohne Logo", "Lasergravur", "Seidensiebdruck", "Metallplakette"];
-const packaging = ["Standardverpackung", "Hochwertige Geschenkbox", "Kraftkarton", "Verkaufsbox mit Sichtfenster"];
+const { colors, finishes, nodes, branding, packaging } = options;
 const steps = ["Gehäusefarbe und Oberfläche", "Funktion und Massageköpfe", "Marke und Logo", "Verpackungsoptionen", "Auswahl und Angebot"];
 
 function ProductPreview({ selectedColor }: { selectedColor: Choice }) {
@@ -73,7 +57,7 @@ export default function GermanCustomPage() {
     ["Branding-Methode", brand],
     ["Verpackungsart", pack],
   ], [color, finish, node, brand, pack]);
-  const request = ["Kopfhautmassagegerät", ...summary.map(([, value]) => value).filter(Boolean)].join(" / ");
+  const request = [options.product, ...summary.map(([, value]) => value).filter(Boolean)].join(" / ");
   const quoteHref = "/de/contact?modell=" + encodeURIComponent(request) + "#rfq-page-form";
 
   return (

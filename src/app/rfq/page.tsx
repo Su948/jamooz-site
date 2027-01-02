@@ -1,3 +1,5 @@
+import { options } from "@/lib/options-en";
+import { configurationDraft } from "@/lib/configuration-draft";
 import InquiryForm from "@/components/InquiryForm";
 import { companyFacts, contactLinks } from "@/lib/company";
 import { operationalClaims } from "@/lib/operational-claims";
@@ -12,7 +14,8 @@ export default async function RFQPage({ searchParams }: RFQPageProps) {
   const initialQuantity = typeof quantity === "string" && /^[1-9]\d*$/.test(quantity) && Number.isSafeInteger(Number(quantity)) ? quantity : "";
   const initialProduct = (Array.isArray(productParam) ? productParam[0] : productParam)?.trim().slice(0, 180) || "";
   const sourcePage = initialProduct ? `/rfq?product=${encodeURIComponent(initialProduct)}` : "/rfq";
-  const whatsappUrl = contactLinks.whatsapp(buildWhatsAppInquiryMessage({ product: initialProduct, sourcePage }));
+  const draft = configurationDraft(initialProduct, "en", options);
+  const whatsappUrl = draft?.whatsapp ?? contactLinks.whatsapp(buildWhatsAppInquiryMessage({ product: initialProduct, sourcePage }));
   return (
     <div className="min-h-screen bg-background pb-32 pt-40">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-20 px-4 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:px-8">
@@ -24,7 +27,7 @@ export default async function RFQPage({ searchParams }: RFQPageProps) {
           <div className="mt-16 space-y-12">
             <div><h2 className="mono-label mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Response Time</h2><p className="text-xl font-bold tracking-tight text-navy">{operationalClaims.response}</p></div>
             <div><h2 className="mono-label mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Sampling Policy</h2><p className="leading-relaxed text-muted">Sample availability, cost, and delivery time are confirmed according to the selected product and customization requirements.</p></div>
-            <div className="border-t border-border-warm pt-10"><h2 className="mono-label mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Direct Contact</h2><a href={contactLinks.email} data-analytics-location="rfq_direct_contact" className="block text-lg font-bold text-navy hover:text-accent">{companyFacts.contact.email}</a><a href={whatsappUrl} data-analytics-location="rfq_direct_contact" target="_blank" rel="noopener noreferrer" className="mt-3 block text-lg text-muted hover:text-accent">WhatsApp: {companyFacts.contact.whatsappDisplay}</a></div>
+            <div className="border-t border-border-warm pt-10"><h2 className="mono-label mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">Direct Contact</h2><a href={draft?.email ?? contactLinks.email} data-analytics-location="rfq_direct_contact" className="block text-lg font-bold text-navy hover:text-accent">{companyFacts.contact.email}</a><a href={whatsappUrl} data-analytics-location="rfq_direct_contact" target="_blank" rel="noopener noreferrer" className="mt-3 block text-lg text-muted hover:text-accent">WhatsApp: {companyFacts.contact.whatsappDisplay}</a></div>
           </div>
         </div>
 
